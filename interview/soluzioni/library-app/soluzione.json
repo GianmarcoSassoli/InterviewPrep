@@ -1,0 +1,29 @@
+{
+  "bug": [
+    {
+      "titolo": "La prenotazione cambia solo in memoria",
+      "file": "backend/src/main/java/com/library/service/LoanService.java",
+      "spiegazione": "`returnBook` non è in una transazione. Il prestito viene salvato in modo esplicito, la prenotazione no: `offerToNext` ne cambia lo stato su un oggetto che JPA non segue più, quindi nel database resta `WAITING`. Il log dice \"set aside\" e trae in inganno. Con `@Transactional` sul metodo, JPA salva anche la prenotazione alla fine. Va bene anche salvarla con `holds.save`."
+    },
+    {
+      "titolo": "La pagina non riceve mai `ready`",
+      "file": "backend/src/main/java/com/library/dto/HoldView.java",
+      "spiegazione": "Lo stato è un enum e veniva confrontato con il testo `\"READY\"`. `equals` tra tipi diversi compila, ma restituisce sempre `false`: anche con il database giusto, l'API rispondeva `ready: false`. Gli enum si confrontano con `==`: così, se il tipo è sbagliato, il codice non compila."
+    },
+    {
+      "titolo": "Il libro va all'ultimo della fila",
+      "file": "backend/src/main/java/com/library/repository/HoldRepository.java",
+      "spiegazione": "Il nome del metodo è la query: `OrderByRequestedAtDesc` mette per prima la richiesta più recente. La fila segue l'ordine delle richieste, quindi serve `Asc`. Per questo il libro va alla persona sbagliata solo a volte: con una sola persona in fila il risultato è lo stesso."
+    },
+    {
+      "titolo": "Chi ha il libro da parte non può ritirarlo",
+      "file": "backend/src/main/java/com/library/service/LoanService.java",
+      "spiegazione": "I numeri di tessera sono `Long`, e `!=` confronta gli oggetti, non i valori. Java riusa di sicuro gli stessi oggetti solo tra -128 e 127: con tessere come 20417, due numeri uguali risultano diversi e il prestito viene rifiutato. Serve `equals`. Il ticket non ne parlava: lo diceva solo il test."
+    },
+    {
+      "titolo": "Se qualcuno rinuncia, la fila si ferma",
+      "file": "backend/src/main/java/com/library/service/HoldService.java",
+      "spiegazione": "`cancel` controllava se la prenotazione era pronta dopo averla già messa a `CANCELLED`: la condizione non era mai vera e il libro non passava al successivo. Lo stato va letto prima di cambiarlo. Anche di questo il ticket non parlava."
+    }
+  ]
+}

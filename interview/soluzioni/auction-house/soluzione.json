@@ -1,0 +1,39 @@
+{
+  "bug": [
+    {
+      "titolo": "Il prezzo supera il massimo di chi vince",
+      "file": "backend/src/main/java/com/auction/service/BidRegister.java",
+      "spiegazione": "Quando arriva un'offerta più bassa, il prezzo diventa quell'offerta più uno scatto. Se le due offerte sono vicine, però, lo scatto può superare il massimo di chi sta vincendo. Il prezzo giusto è il più piccolo dei due: `steps.after(max).min(leaderMax)`. Nell'altro ramo c'era già."
+    },
+    {
+      "titolo": "A chi viene superato non tornano tutti i soldi",
+      "file": "backend/src/main/java/com/auction/service/BidRegister.java",
+      "spiegazione": "Quando fai un'offerta viene messo da parte il tuo massimo, ma quando qualcuno ti superava tornava indietro il prezzo, che è più basso. Quello che si restituisce deve essere uguale a quello che si era tolto: `leaderMax`."
+    },
+    {
+      "titolo": "Con la stessa offerta vince l'ultimo arrivato",
+      "file": "backend/src/main/java/com/auction/service/BidRegister.java",
+      "spiegazione": "Per scalzare chi sta vincendo bisogna offrire di più, non uguale. Con `>= 0` anche un'offerta pari cambiava il vincitore. Serve `> 0`."
+    },
+    {
+      "titolo": "Offerte contemporanee che si perdono",
+      "file": "backend/src/main/java/com/auction/service/LotLocks.java",
+      "spiegazione": "`synchronized` funziona solo se tutti i thread usano lo stesso oggetto. `getOrDefault` crea un oggetto nuovo ma non lo mette nella mappa, quindi ogni offerta aveva un lucchetto tutto suo e nessuna aspettava le altre: due transazioni leggevano la stessa asta e l'ultima cancellava il lavoro della prima. `computeIfAbsent` lo crea una volta sola e lo salva."
+    },
+    {
+      "titolo": "L'asta si allunga troppo",
+      "file": "backend/src/main/java/com/auction/service/BidRegister.java",
+      "spiegazione": "I due minuti si contano dall'offerta, non dalla vecchia fine. Il codice li aggiungeva a `endsAt`."
+    },
+    {
+      "titolo": "Le aste finite non si chiudono",
+      "file": "backend/src/main/java/com/auction/service/ClosingService.java",
+      "spiegazione": "Se un oggetto non ha ricevuto offerte, `getLeader()` e `getLeaderMax()` sono `null` e il metodo lanciava una `NullPointerException`. Siccome è tutto in una transazione, si annullava anche la chiusura delle altre aste. Senza vincitore non c'è niente da restituire."
+    },
+    {
+      "titolo": "Tra le ultime offerte ne compare una sola per oggetto",
+      "file": "backend/src/main/java/com/auction/service/FeedMerger.java",
+      "spiegazione": "Per unire tante liste già ordinate si tiene in una `PriorityQueue` il primo elemento di ognuna. Dopo averne preso uno bisogna inserire il successivo della stessa lista, altrimenti di ogni lista si vede solo il primo. È Merge K Sorted Lists. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "bug": [
+    {
+      "titolo": "I messaggi letti restano da leggere",
+      "file": "backend/src/main/java/com/teamchat/service/ReadMarks.java",
+      "spiegazione": "`Key` è la chiave di una mappa e aveva `equals` ma non `hashCode`. Una mappa hash cerca prima con `hashCode` e solo dopo con `equals`: senza ridefinirlo, due chiavi uguali hanno codici diversi. Il segno veniva salvato, ma la chiave creata per rileggerlo non lo trovava e tornava sempre 0. Chi ridefinisce `equals` deve ridefinire anche `hashCode`. Con un `record` li hai tutti e due senza scriverli: `private record Key(Long chatId, Long personId) {}`."
+    },
+    {
+      "titolo": "Una chat vuota in più ogni volta",
+      "file": "backend/src/main/java/com/teamchat/service/ChatService.java",
+      "spiegazione": "Java calcola gli argomenti prima di chiamare un metodo. Con `orElse(createDirect(me, other))` la chat nuova veniva creata e salvata sempre, anche quando quella giusta era già stata trovata. `orElseGet(() -> createDirect(me, other))` riceve una funzione e la esegue solo se l'`Optional` è vuoto. `orElse` va bene per un valore già pronto, non per qualcosa che ha effetti."
+    },
+    {
+      "titolo": "La @ arriva anche a chi ha un nome più corto",
+      "file": "backend/src/main/java/com/teamchat/model/Message.java",
+      "spiegazione": "`contains(\"@Leo\")` è vero anche per `@Leonard`, perché cerca un pezzo di testo e non una parola intera. Con `\\b` alla fine l'espressione regolare chiede che il nome finisca lì, quindi `@Leo!` va bene e `@Leonard` no. Dividere il testo sugli spazi non basta: `@Leo!` resterebbe diverso da `@Leo`. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

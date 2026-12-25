@@ -1,0 +1,29 @@
+{
+  "bug": [
+    {
+      "titolo": "Il controllo in più compare su tutti i telefoni",
+      "file": "backend/src/main/java/com/repairs/service/CheckLists.java",
+      "spiegazione": "`standard.get(device)` non dà una copia: dà proprio la lista tenuta nella mappa. Aggiungendo il controllo richiesto da un cliente si modificava la lista standard, e tutti i telefoni successivi lo trovavano. Con `new ArrayList<>(...)` si lavora su una copia. Vale ogni volta che si restituisce o si modifica una lista che appartiene a qualcun altro."
+    },
+    {
+      "titolo": "L'ordine della coda è giusto solo per il primo",
+      "file": "backend/src/main/java/com/repairs/service/QueueService.java",
+      "spiegazione": "Una `PriorityQueue` è un heap: garantisce solo che il primo elemento sia il più piccolo. Se la scorri o la copi in una lista, gli altri escono nell'ordine interno dell'heap, che non è ordinato. Per avere tutta la lista in ordine si usa `sorted`, oppure si tolgono gli elementi uno alla volta con `poll()`."
+    },
+    {
+      "titolo": "Dispositivo pronto dopo il primo controllo",
+      "file": "backend/src/main/java/com/repairs/model/Job.java",
+      "spiegazione": "\"Nessun controllo fallito\" non vuol dire \"tutti superati\": in mezzo ci sono quelli ancora da fare. Con `noneMatch(FAILED)` bastava il primo sì per risultare pronto. Serve `allMatch(PASSED)`. Con più di due stati conviene sempre chiedere quello che si vuole, non escludere quello che non si vuole."
+    },
+    {
+      "titolo": "La riparazione express costa come quella veloce",
+      "file": "backend/src/main/java/com/repairs/service/PriceService.java",
+      "spiegazione": "Nello `switch` vecchio stile, senza `break` l'esecuzione continua nel caso successivo: per EXPRESS il valore 2500 veniva subito sostituito da 1000. Lo `switch` con la freccia non ha questo problema, e con gli `enum` il compilatore controlla anche che ci siano tutti i casi."
+    },
+    {
+      "titolo": "Annullando due volte i pezzi si moltiplicano",
+      "file": "backend/src/main/java/com/repairs/service/JobService.java",
+      "spiegazione": "Il controllo fermava solo i lavori pronti, non quelli già annullati. Con un doppio clic i pezzi tornavano sullo scaffale due volte. Un'operazione che cambia una quantità deve sempre controllare di non essere già stata fatta. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

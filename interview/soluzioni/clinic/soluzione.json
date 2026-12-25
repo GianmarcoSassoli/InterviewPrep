@@ -1,0 +1,29 @@
+{
+  "bug": [
+    {
+      "titolo": "Chi ha pagato resta nell'elenco",
+      "file": "backend/src/main/java/com/clinic/model/Appointment.java",
+      "spiegazione": "`equals` di `BigDecimal` guarda anche quanti decimali ha il numero: `0.00` e `0` per lui sono diversi. Il prezzo ha due decimali, quindi il saldo è `0.00` e non era mai uguale a `BigDecimal.ZERO`. Per confrontare il valore si usa `compareTo(...) == 0`, oppure `signum() == 0` quando interessa solo lo zero."
+    },
+    {
+      "titolo": "Il medico risulta libero durante una visita",
+      "file": "backend/src/main/java/com/clinic/service/ScheduleService.java",
+      "spiegazione": "Scorrendo le visite, il momento in cui il medico torna libero diventava sempre la fine dell'ultima visita vista. Se una visita urgente sta dentro una più lunga, finisce prima: il tempo tornava indietro e l'altra visita veniva dimenticata. Va tenuta la fine più tarda tra le due. È lo stesso passaggio di Merge Intervals: `end = max(end, next.end)`."
+    },
+    {
+      "titolo": "Errore quando il medico è assente",
+      "file": "backend/src/main/java/com/clinic/model/Doctor.java",
+      "spiegazione": "Togliere elementi da una lista mentre la si scorre con un `for` provoca una `ConcurrentModificationException`: il ciclo si accorge che la lista è cambiata. A volte non dà nemmeno errore e salta un elemento, che è peggio. Prima si raccolgono gli elementi da togliere, poi si usa `removeAll`. In alternativa ci sono `removeIf` e `Iterator.remove`."
+    },
+    {
+      "titolo": "L'ultima visita della giornata non si può prenotare",
+      "file": "backend/src/main/java/com/clinic/service/ScheduleService.java",
+      "spiegazione": "Una visita può finire esattamente alla chiusura, o esattamente quando ne comincia un'altra. `isBefore` esclude l'uguaglianza, quindi quell'orario non veniva proposto. \"Prima o uguale\" con le date si scrive `!isAfter`."
+    },
+    {
+      "titolo": "Visite senza numero di telefono",
+      "file": "backend/src/main/java/com/clinic/controller/VisitController.java",
+      "spiegazione": "Le annotazioni come `@NotBlank` su `NewVisit` da sole non fanno niente: Spring le controlla solo se il parametro del controller ha `@Valid`. Senza, la richiesta passava così com'era. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

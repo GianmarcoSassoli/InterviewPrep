@@ -1,0 +1,19 @@
+{
+  "bug": [
+    {
+      "titolo": "Nella lista della spesa manca della farina",
+      "file": "backend/src/main/java/com/recipes/service/ShoppingService.java",
+      "spiegazione": "`put` sostituisce il valore che c'era già per quella chiave. Quando due ricette usano la farina restava solo la quantità dell'ultima. `merge` invece unisce il valore vecchio e quello nuovo, qui con `ShoppingItem::plus`."
+    },
+    {
+      "titolo": "La macedonia non si apre",
+      "file": "backend/src/main/java/com/recipes/service/RecipeService.java",
+      "spiegazione": "`cookMinutes` è un `Integer` e per le ricette che non si cuociono vale `null`. In una somma Java lo trasforma da solo in `int` (unboxing) e con `null` lancia una `NullPointerException`. Va controllato prima: se è `null`, i minuti di cottura sono 0."
+    },
+    {
+      "titolo": "Le ricette che puoi cucinare subito sono sbagliate",
+      "file": "backend/src/main/java/com/recipes/service/RecipeService.java",
+      "spiegazione": "`a.containsAll(b)` chiede se dentro `a` c'è tutto `b`. Era scritto al contrario: controllava che la ricetta contenesse tutto quello che hai in casa. La domanda giusta è se in casa c'è tutto quello che serve alla ricetta. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

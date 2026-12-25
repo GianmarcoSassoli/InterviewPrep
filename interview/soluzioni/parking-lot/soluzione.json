@@ -1,0 +1,19 @@
+{
+  "bug": [
+    {
+      "titolo": "Dopo ore di sosta non si paga",
+      "file": "backend/src/main/java/com/parking/service/PriceService.java",
+      "spiegazione": "`toMinutesPart()` non dà la durata in minuti: dà solo i minuti che avanzano dopo le ore intere. Per 3 ore e 5 minuti vale 5, che è meno di 15, quindi la sosta risultava gratuita. Con 3 ore e 30 il conto era giusto: per questo capitava solo ad alcuni. La durata completa è `toMinutes()`. Più sotto, in `lastDay`, `toMinutesPart()` invece è corretto, perché lì servono proprio i minuti che avanzano."
+    },
+    {
+      "titolo": "I veicoli finiscono lontano dall'ingresso",
+      "file": "backend/src/main/java/com/parking/service/SpotService.java",
+      "spiegazione": "I posti venivano confrontati per codice, che è un testo: in ordine alfabetico `C10` viene prima di `C2`, perché conta il primo carattere diverso. Con C1 occupato, l'auto andava al C10. Il numero del posto c'è già come `int`: basta confrontare quello, con `Spot::getNumber`."
+    },
+    {
+      "titolo": "I residenti pagano la tariffa intera",
+      "file": "backend/src/main/java/com/parking/service/PriceService.java",
+      "spiegazione": "`BigDecimal` è immutabile: `multiply` non cambia il numero, ne restituisce uno nuovo. Senza `price =` davanti il risultato andava perso. Vale anche per `String`, `LocalDate` e `Duration`. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "titolo": "Team Chat",
+  "livello": "E",
+  "descrizione": "La chat di una piccola azienda: gruppi, messaggi diretti, messaggi non letti e ricerca. Un ticket da chiudere, con tutti i test da far passare.",
+  "tecnologie": ["Java 21", "Spring Boot", "React"],
+  "anteprima": "http://localhost:5176",
+  "terminali": [
+    { "nome": "backend", "cartella": "backend" },
+    { "nome": "frontend", "cartella": "frontend" }
+  ],
+  "test": {
+    "cartella": "backend",
+    "comando": "./mvnw test",
+    "sorgenti": "backend/src/test",
+    "rapporti": "backend/target/surefire-reports",
+    "quanti": 15
+  }
+}

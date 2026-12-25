@@ -1,0 +1,145 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #1d2433;
+  background: #fff;
+}
+body {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #ccd2dd;
+}
+h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+main {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 2rem;
+}
+section + section {
+  margin-top: 1.75rem;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+button,
+input,
+select {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #8a94a8;
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  background: #eef1f8;
+}
+form {
+  display: flex;
+  gap: 0.5rem;
+}
+form input {
+  flex: 1;
+  min-width: 0;
+}
+.chats {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.chats button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  border-bottom: 1px solid #e2e6ee;
+  border-radius: 0;
+  text-align: left;
+}
+.chats [aria-pressed='true'] {
+  background: #e4e9f5;
+}
+.last,
+.found {
+  grid-column: 1 / -1;
+}
+.last {
+  overflow: hidden;
+  color: #566074;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.unread {
+  padding: 0 0.5rem;
+  border-radius: 1rem;
+  background: #274690;
+  color: #fff;
+  font-weight: 600;
+}
+.messages {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.messages li {
+  margin-bottom: 0.75rem;
+}
+.messages p {
+  width: fit-content;
+  max-width: 32rem;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  background: #eef1f8;
+  overflow-wrap: anywhere;
+}
+.messages .mine {
+  text-align: right;
+}
+.messages .mine p {
+  margin-left: auto;
+  background: #dcefe3;
+  text-align: left;
+}
+.hint {
+  color: #566074;
+  font-size: 0.9375rem;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.error {
+  padding: 0.75rem 1rem;
+  border: 1px solid #b3261e;
+  border-radius: 4px;
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+}

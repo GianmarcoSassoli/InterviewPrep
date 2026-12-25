@@ -1,0 +1,39 @@
+{
+  "bug": [
+    {
+      "titolo": "La riunione settimanale cambia orario",
+      "file": "backend/src/main/java/com/rooms/service/BookingService.java",
+      "spiegazione": "Un `Instant` è un momento assoluto e non sa niente di ora legale. Aggiungendo `Duration.ofDays(7)` si va avanti di 168 ore esatte, ma nella settimana in cui cambia l'ora l'orologio dell'ufficio ne segna 167 o 169: da lì in poi la riunione è un'ora prima o dopo. Le ripetizioni si calcolano sulla data (`plusWeeks`) e solo dopo si trasforma data e ora in un `Instant`."
+    },
+    {
+      "titolo": "Una serie rifiutata resta a metà nel calendario",
+      "file": "backend/src/main/java/com/rooms/service/BookingService.java",
+      "spiegazione": "`@Transactional` funziona perché Spring mette un proxy davanti al service. Se un metodo ne chiama un altro della stessa classe, la chiamata non passa dal proxy e l'annotazione viene ignorata. `book` chiamava `bookAll`, quindi ogni riunione si salvava per conto suo e quelle prima dell'errore restavano. L'annotazione va sul metodo chiamato da fuori."
+    },
+    {
+      "titolo": "Fermando una serie sparisce anche il passato",
+      "file": "backend/src/main/java/com/rooms/repository/MeetingRepository.java",
+      "spiegazione": "La cancellazione usava solo il codice della serie. Le riunioni già fatte vanno tenute, quindi serve anche la condizione sulla data: `deleteBySeriesAndStartsAtGreaterThanEqual(series, Instant.now())`."
+    },
+    {
+      "titolo": "Una richiesta urgente non passa davanti",
+      "file": "backend/src/main/java/com/rooms/service/WaitingList.java",
+      "spiegazione": "Una `PriorityQueue` decide la posizione di un elemento solo quando lo inserisci. Se poi ne cambi la priorità, la coda non se ne accorge. Bisogna toglierlo, modificarlo e rimetterlo. L'elenco a video sembrava giusto perché lì viene riordinato ogni volta, ma la stanza andava a qualcun altro."
+    },
+    {
+      "titolo": "Chi non entra nella stanza sparisce dalla lista",
+      "file": "backend/src/main/java/com/rooms/service/WaitingList.java",
+      "spiegazione": "`poll()` toglie l'elemento dalla coda. Le richieste scartate perché troppo grandi, o in un altro orario, venivano tolte e mai rimesse. Vanno messe da parte e reinserite alla fine della ricerca."
+    },
+    {
+      "titolo": "Il programma ha meno talk del possibile",
+      "file": "backend/src/main/java/com/rooms/service/TalkPlanner.java",
+      "spiegazione": "Per scegliere più intervalli possibile senza sovrapposizioni si prende sempre quello che finisce prima, perché lascia più spazio agli altri. Ordinando per inizio, un talk lungo che comincia presto ne esclude tanti corti. È Non-overlapping Intervals."
+    },
+    {
+      "titolo": "Una stanza in più quando le riunioni si susseguono",
+      "file": "backend/src/main/java/com/rooms/service/RoomCounter.java",
+      "spiegazione": "Quando una riunione finisce nello stesso minuto in cui ne comincia un'altra, va contata prima la fine. Ordinando solo per orario, a parità vince l'ordine in cui le riunioni arrivano, e a volte la stanza risultava occupata due volte. Con `thenComparing(Change::rooms)` il -1 viene prima del +1. È Meeting Rooms II. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

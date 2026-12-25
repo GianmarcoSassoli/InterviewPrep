@@ -1,0 +1,39 @@
+{
+  "bug": [
+    {
+      "titolo": "La carta è rifiutata ma l'ordine resta",
+      "file": "backend/src/main/java/com/store/service/CheckoutService.java",
+      "spiegazione": "`@Transactional` annulla tutto solo se esce una `RuntimeException`. `PaymentRefusedException` estende `Exception`, è una eccezione controllata, e in quel caso Spring salva comunque: restavano l'ordine e i pezzi già tolti dal magazzino. Con `rollbackFor = PaymentRefusedException.class` si annulla anche lì. In alternativa l'eccezione può estendere `RuntimeException`. È una delle domande più comuni su Spring."
+    },
+    {
+      "titolo": "Lo sconto passa al cliente successivo",
+      "file": "backend/src/main/java/com/store/service/QuoteService.java",
+      "spiegazione": "Spring crea un solo `QuoteService` per tutta l'applicazione, quindi i suoi campi sono condivisi da tutti i clienti. Il buono finiva in un campo e restava lì: chi arrivava dopo senza buono trovava quello del cliente prima. I dati di una richiesta vanno in variabili locali. Nei campi di un service ci stanno solo le dipendenze."
+    },
+    {
+      "titolo": "Il secondo magazzino manda troppi pezzi",
+      "file": "backend/src/main/java/com/store/service/ShippingService.java",
+      "spiegazione": "Per ogni magazzino va preso il minimo tra quello che c'è e quello che manca ancora. Il calcolo usava la quantità ordinata all'inizio, `quantity`, invece di `missing`: ogni magazzino ripartiva da capo e i pezzi uscivano due volte."
+    },
+    {
+      "titolo": "I più venduti a volte sono sbagliati",
+      "file": "backend/src/main/java/com/store/service/BestSellers.java",
+      "spiegazione": "Per tenere i 3 più grandi si usa un min-heap: si aggiunge il nuovo elemento e, se sono troppi, si toglie il più piccolo. Il codice toglieva il più piccolo prima di aggiungere, quindi il nuovo entrava sempre, anche se valeva meno di quello appena tolto. Il risultato dipendeva dall'ordine dei prodotti: per questo a volte era giusto. È lo stesso schema di Kth Largest Element e Top K Frequent Elements."
+    },
+    {
+      "titolo": "Cambiando un prezzo cambiano gli ordini vecchi",
+      "file": "backend/src/main/java/com/store/dto/OrderView.java",
+      "spiegazione": "La riga d'ordine salva il prezzo del giorno in `unitPrice`, ma la vista leggeva il prezzo attuale del prodotto. Negli ordini e nelle fatture si copia il valore del momento, e poi si usa quella copia."
+    },
+    {
+      "titolo": "Il buono non funziona nell'ultimo giorno",
+      "file": "backend/src/main/java/com/store/model/Coupon.java",
+      "spiegazione": "La regola dice \"ultimo giorno compreso\", ma `isBefore` esclude l'uguaglianza. \"Fino a quel giorno compreso\" si scrive `!day.isAfter(lastDay)`."
+    },
+    {
+      "titolo": "La consegna risponde con la quantità vecchia",
+      "file": "backend/src/main/java/com/store/repository/StockRepository.java",
+      "spiegazione": "Una query con `@Modifying` scrive direttamente nel database e non aggiorna gli oggetti che JPA ha già in memoria. Lo `Stock` era stato letto poco prima, quindi `findById` restituiva quello vecchio. `clearAutomatically = true` svuota la memoria dopo la query, e la lettura successiva torna al database. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

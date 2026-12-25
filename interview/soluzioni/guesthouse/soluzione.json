@@ -1,0 +1,29 @@
+{
+  "bug": [
+    {
+      "titolo": "Due prenotazioni per la stessa camera",
+      "file": "backend/src/main/java/com/guesthouse/model/StayDates.java",
+      "spiegazione": "Il controllo guardava solo se la prima o l'ultima notte dell'altra prenotazione cadevano dentro questa. Quando l'altra comincia prima e finisce dopo, nessuna delle due ci cade, eppure le notti sono le stesse. Due intervalli si sovrappongono quando ognuno comincia prima che l'altro finisca: `a.inizio < b.fine && b.inizio < a.fine`. Questa formula copre tutti i casi, compreso uno dentro l'altro."
+    },
+    {
+      "titolo": "La camera risulta occupata da chi la occupa",
+      "file": "backend/src/main/java/com/guesthouse/service/AvailabilityService.java",
+      "spiegazione": "Per cambiare le date si cercavano conflitti con tutte le prenotazioni della camera, compresa quella da spostare. Aggiungendo una notte, le date nuove si sovrappongono sempre a quelle vecchie. La prenotazione che si sta spostando va esclusa dal confronto. Capita in quasi tutte le modifiche con un controllo di unicità: vale anche per un nome utente o un'email."
+    },
+    {
+      "titolo": "Le percentuali valgono zero",
+      "file": "backend/src/main/java/com/guesthouse/service/PriceService.java",
+      "spiegazione": "Tra due `int` la divisione butta via i decimali: `20 / 100` fa 0, e moltiplicare per 0 cancella il supplemento del weekend e anche lo sconto. Moltiplicando prima e dividendo dopo, `amount * percent / 100`, il risultato è giusto."
+    },
+    {
+      "titolo": "Sette notti esatte senza sconto",
+      "file": "backend/src/main/java/com/guesthouse/service/PriceService.java",
+      "spiegazione": "`lowerEntry(7)` cerca una soglia strettamente minore di 7, quindi con 7 notti esatte non trova niente. `floorEntry(7)` accetta anche quella uguale. Allo stesso modo ci sono `higherEntry` e `ceilingEntry` per cercare verso l'alto."
+    },
+    {
+      "titolo": "Le camere proposte non sono le più economiche",
+      "file": "backend/src/main/java/com/guesthouse/service/AvailabilityService.java",
+      "spiegazione": "In uno stream l'ordine dei passaggi conta. Con `limit(3)` prima di `sorted` si prendevano tre camere qualsiasi e poi si mettevano in ordine quelle tre. Prima si ordina, poi si taglia. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

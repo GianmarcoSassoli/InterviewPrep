@@ -1,0 +1,29 @@
+{
+  "bug": [
+    {
+      "titolo": "Spostando un brano ne sparisce un altro",
+      "file": "backend/src/main/java/com/music/service/PlaylistService.java",
+      "spiegazione": "Il brano veniva prima copiato nel posto nuovo e poi tolto da quello vecchio. Ma dopo `add` tutti i brani successivi scalano di uno, quindi `remove(from)` toglieva quello sbagliato. Prima si toglie, tenendo da parte il brano, e poi si inserisce: `songs.add(to, songs.remove(from))`."
+    },
+    {
+      "titolo": "Indietro dal primo brano dà errore",
+      "file": "backend/src/main/java/com/music/service/PlayerService.java",
+      "spiegazione": "In Java il resto di un numero negativo è negativo: `-1 % 5` fa `-1`, che non è una posizione valida. `Math.floorMod(-1, 5)` fa 4, cioè l'ultimo brano. In alternativa si somma la lunghezza prima del resto."
+    },
+    {
+      "titolo": "Il casuale cambia la playlist",
+      "file": "backend/src/main/java/com/music/service/PlayerService.java",
+      "spiegazione": "`Collections.shuffle` mescola la lista che riceve. Qui era la lista dell'entità, dentro una transazione: Hibernate ha visto la modifica e l'ha salvata nel database. Bisogna mescolare una copia, `new ArrayList<>(...)`."
+    },
+    {
+      "titolo": "Un brano riascoltato non torna in cima",
+      "file": "backend/src/main/java/com/music/service/RecentSongs.java",
+      "spiegazione": "Un `LinkedHashSet` ricorda l'ordine del primo inserimento. Se l'elemento c'è già, `add` non fa niente e la posizione resta quella vecchia. Va tolto e rimesso, come in LRU Cache."
+    },
+    {
+      "titolo": "Due brani con lo stesso titolo contati insieme",
+      "file": "backend/src/main/java/com/music/service/HistoryService.java",
+      "spiegazione": "Gli ascolti erano raggruppati per titolo, ma due artisti possono avere una canzone con lo stesso nome. Per raggruppare serve qualcosa di unico, cioè l'id. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

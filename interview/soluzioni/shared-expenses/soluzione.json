@@ -1,0 +1,29 @@
+{
+  "bug": [
+    {
+      "titolo": "Dal viaggio sparisce la persona sbagliata",
+      "file": "backend/src/main/java/com/expenses/model/Trip.java",
+      "spiegazione": "Una `List` ha due metodi `remove`: `remove(int)` toglie l'elemento in quella posizione, `remove(Object)` toglie quell'elemento. `personId` è un `int`, quindi Java sceglieva la posizione: con Ugo numero 3 usciva la quarta persona dell'elenco. Con `Integer.valueOf(personId)` si toglie il valore. Succede solo con le liste di `Integer`."
+    },
+    {
+      "titolo": "Qualcuno riceve meno di quanto gli spetta",
+      "file": "backend/src/main/java/com/expenses/service/SettlementService.java",
+      "spiegazione": "Le due code tengono chi deve ricevere e chi deve dare. A ogni passaggio si pareggia il più piccolo dei due importi, e chi non è ancora pari deve tornare in coda con quello che gli resta. Per chi deve dare succedeva, per chi deve ricevere no: dopo il primo pagamento veniva dimenticato. È uno schema comune con gli heap: se togli un elemento e non l'hai consumato tutto, rimetti il resto."
+    },
+    {
+      "titolo": "Si perdono dei centesimi",
+      "file": "backend/src/main/java/com/expenses/service/SplitService.java",
+      "spiegazione": "11,00 € diviso 3 fa 3,66 e avanzano 2 centesimi. La divisione tra `int` li butta via, così la somma delle parti era più bassa della spesa. Il resto si ottiene con `%` e si distribuisce un centesimo alla volta."
+    },
+    {
+      "titolo": "Chi ha un debito può uscire dal viaggio",
+      "file": "backend/src/main/java/com/expenses/service/TripService.java",
+      "spiegazione": "La regola chiede un saldo uguale a zero, ma il controllo fermava solo chi doveva ricevere (`balance > 0`). Chi doveva dare ha un saldo negativo e passava. Ci vuole `balance != 0`."
+    },
+    {
+      "titolo": "Le spese dello stesso giorno sono al contrario",
+      "file": "backend/src/main/java/com/expenses/service/TripService.java",
+      "spiegazione": "`reversed()` rovescia tutto quello che ha prima, non solo l'ultimo criterio. In fondo alla catena rovesciava sia il giorno sia l'ordine di inserimento. Messo subito dopo il giorno, rovescia solo quello. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

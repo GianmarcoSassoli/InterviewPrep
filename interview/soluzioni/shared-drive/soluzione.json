@@ -1,0 +1,39 @@
+{
+  "bug": [
+    {
+      "titolo": "Una cartella può finire dentro una delle sue",
+      "file": "backend/src/main/java/com/drive/service/FolderService.java",
+      "spiegazione": "Si controllava solo che la destinazione non fosse la cartella stessa. Spostandola più in basso, dentro una sua sottocartella, si crea un anello staccato dal resto: non è più raggiungibile da Drive. Bisogna guardare tutte le cartelle sopra la destinazione: se tra quelle c'è la cartella da spostare, si rifiuta. `tree.up(parent)` le dà già tutte."
+    },
+    {
+      "titolo": "Lo spazio usato va sotto zero",
+      "file": "backend/src/main/java/com/drive/service/SpaceService.java",
+      "spiegazione": "Un `int` arriva a circa 2 miliardi, cioè 2 GB. Oltre, ricomincia dai numeri negativi senza dare errori. `used += version.getBytes()` compila anche se `getBytes()` è un `long`, perché `+=` converte di nascosto. Serve `long used`. Con il valore sbagliato non funzionava nemmeno il controllo del drive pieno."
+    },
+    {
+      "titolo": "Conta il permesso più lontano",
+      "file": "backend/src/main/java/com/drive/service/AccessService.java",
+      "spiegazione": "Salendo di cartella in cartella, ogni permesso trovato sostituiva quello prima, quindi alla fine vinceva quello di Drive. Deve vincere il più vicino: appena se ne trova uno ci si ferma con `return`."
+    },
+    {
+      "titolo": "Due versioni con lo stesso numero",
+      "file": "backend/src/main/java/com/drive/service/FileService.java",
+      "spiegazione": "Il numero nuovo era quante versioni ci sono più uno. Funziona finché non se ne cancella nessuna: da quando restano sempre cinque, il numero è sempre 6. Bisogna partire dal numero dell'ultima versione."
+    },
+    {
+      "titolo": "La copia di un file cambia estensione",
+      "file": "backend/src/main/java/com/drive/service/FileNames.java",
+      "spiegazione": "Con `indexOf('.')` si prende il primo punto, quindi `plan.v2.pdf` diventava `plan (1).v2.pdf`. L'estensione comincia dall'ultimo: `lastIndexOf`."
+    },
+    {
+      "titolo": "La cartella in comune è troppo grande",
+      "file": "backend/src/main/java/com/drive/service/SearchService.java",
+      "spiegazione": "La ricerca partiva dalla cartella sopra il primo file, saltando la sua. Se il secondo file sta più in basso, la risposta giusta è proprio quella. È Lowest Common Ancestor: un nodo conta anche come antenato di se stesso."
+    },
+    {
+      "titolo": "La ricerca trova file nel cestino",
+      "file": "backend/src/main/java/com/drive/service/SearchService.java",
+      "spiegazione": "Nel cestino finisce solo la cartella che hai scelto, e quelle dentro non hanno nessun segno. Guardando solo la cartella del file si perdono tutti i casi più profondi: bisogna controllare anche quelle sopra, con `tree.isInTrash`. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

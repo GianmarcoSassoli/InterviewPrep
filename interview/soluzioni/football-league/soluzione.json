@@ -1,0 +1,29 @@
+{
+  "bug": [
+    {
+      "titolo": "Le vittorie in trasferta non contano",
+      "file": "backend/src/main/java/com/league/service/StandingsCalculator.java",
+      "spiegazione": "`add` vuole prima i gol fatti e poi quelli subiti. Per la squadra in trasferta erano passati nell'ordine di quella di casa, quindi una vittoria diventava una sconfitta. Due parametri `int` vicini si scambiano facilmente: il compilatore non se ne accorge."
+    },
+    {
+      "titolo": "La classifica non segue le correzioni",
+      "file": "backend/src/main/java/com/league/service/MatchService.java",
+      "spiegazione": "`StandingsService` tiene la classifica già pronta in memoria e la rifà solo dopo `refresh()`. Qui veniva chiamato solo per il primo risultato di una partita, non per una correzione. Una cache va svuotata ogni volta che cambiano i dati da cui dipende."
+    },
+    {
+      "titolo": "Una squadra gioca due volte nello stesso giorno",
+      "file": "backend/src/main/java/com/league/service/MatchService.java",
+      "spiegazione": "Il controllo confrontava casa con casa e trasferta con trasferta. Non vedeva la squadra che gioca in casa una partita e fuori l'altra. Bisogna chiedere se la partita coinvolge una delle due squadre, da qualsiasi lato: c'era già `involves`."
+    },
+    {
+      "titolo": "La striscia più lunga ignora quella in corso",
+      "file": "backend/src/main/java/com/league/service/UnbeatenRun.java",
+      "spiegazione": "Il massimo veniva aggiornato solo quando arrivava una sconfitta. Se la striscia più lunga è l'ultima, nessuna sconfitta la chiude e non viene mai contata. Il massimo va aggiornato a ogni passo. È lo stesso schema di Maximum Subarray e Longest Consecutive Sequence."
+    },
+    {
+      "titolo": "La pagina di alcune squadre dà errore",
+      "file": "backend/src/main/java/com/league/service/TeamService.java",
+      "spiegazione": "`BigDecimal.divide` senza precisione lancia una `ArithmeticException` quando il risultato ha infiniti decimali, come 4 diviso 3. Bisogna sempre dire quanti decimali tenere e come arrotondare: `divide(b, 2, RoundingMode.HALF_UP)`. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

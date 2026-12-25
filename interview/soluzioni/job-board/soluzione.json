@@ -1,0 +1,29 @@
+{
+  "bug": [
+    {
+      "titolo": "Gli annunci più nuovi non si vedono",
+      "file": "backend/src/main/java/com/jobs/service/AdService.java",
+      "spiegazione": "In Spring Data le pagine partono da 0, mentre qui la prima pagina è la numero 1. Senza `page - 1` la pagina 1 mostrava in realtà la seconda, e i primi cinque annunci non comparivano mai."
+    },
+    {
+      "titolo": "Il candidato non passa alla fase successiva",
+      "file": "backend/src/main/java/com/jobs/service/ApplicationService.java",
+      "spiegazione": "La classe è annotata con `@Transactional(readOnly = true)`: in quelle transazioni Hibernate non controlla le modifiche e non le scrive nel database, senza dare errori. I metodi che cambiano qualcosa devono avere il proprio `@Transactional`, che vince su quello della classe. Su `moveOn` mancava."
+    },
+    {
+      "titolo": "I candidati sono in un ordine strano",
+      "file": "backend/src/main/java/com/jobs/service/ApplicationService.java",
+      "spiegazione": "La fase è salvata come testo, quindi il database la ordina in ordine alfabetico: Hired prima di Received. L'ordine giusto è quello dell'enum: basta ordinare in Java con `Comparator.comparing(Application::getStage)`, che usa la posizione."
+    },
+    {
+      "titolo": "Mancano dei suggerimenti",
+      "file": "backend/src/main/java/com/jobs/service/WordTree.java",
+      "spiegazione": "Questo albero di lettere è un Trie. Quando trovava una parola completa si fermava, ma una parola può essere l'inizio di un'altra: dopo `java` c'è anche `javascript`. Bisogna aggiungerla e continuare con i figli. È Implement Trie."
+    },
+    {
+      "titolo": "Chi è stato assunto risulta rifiutato",
+      "file": "backend/src/main/java/com/jobs/service/ApplicationService.java",
+      "spiegazione": "Chiudendo l'annuncio tutti passavano a Rejected, anche chi era già stato assunto. Vanno rifiutati solo quelli ancora in attesa: c'era già `isInProgress`. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

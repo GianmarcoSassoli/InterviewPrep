@@ -1,0 +1,124 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #1d2433;
+  background: #fff;
+}
+body {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #ccd2dd;
+}
+h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+button,
+input,
+select {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #8a94a8;
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:hover {
+  background: #eef1f8;
+}
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+}
+.hint {
+  color: #566074;
+  font-size: 0.9375rem;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.error {
+  padding: 0.75rem 1rem;
+  border: 1px solid #b3261e;
+  border-radius: 4px;
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+}
+section {
+  margin-bottom: 2rem;
+}
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem 1rem;
+}
+form label:not(.check) {
+  display: grid;
+  justify-items: start;
+}
+input[type='number'] {
+  width: 6rem;
+}
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid #e2e6ee;
+  text-align: left;
+}
+.actions {
+  text-align: right;
+  white-space: nowrap;
+}
+h3 {
+  margin: 1.2rem 0 0.4rem;
+  font-size: 1rem;
+}
+ul {
+  margin: 0.4rem 0 0.8rem;
+  padding-left: 1.25rem;
+}
+.bid {
+  flex-wrap: nowrap;
+  justify-content: end;
+  gap: 0.4rem;
+}

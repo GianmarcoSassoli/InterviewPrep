@@ -1,0 +1,28 @@
+# Installati o generati
+node_modules
+dist
+target
+*.log
+*.tsbuildinfo
+
+# I miei dati: progressi, interview, copie di backup
+/dati/
+/interview/lavoro/
+interview-prep-*.json
+import-iniziale.json
+
+# Accessi e chiavi
+.env
+.env.*
+.claude/
+.claude.json
+CLAUDE.local.md
+.credentials.json
+.npmrc
+*.pem
+*.key
+
+# Computer ed editor
+.DS_Store
+.idea/
+.vscode/

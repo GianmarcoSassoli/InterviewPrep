@@ -1,0 +1,39 @@
+{
+  "bug": [
+    {
+      "titolo": "Lo stesso biglietto entra due volte",
+      "file": "backend/src/main/java/com/entry/service/EntryService.java",
+      "spiegazione": "La ricerca del biglietto toglie gli spazi e mette tutto in maiuscolo, ma il controllo \"è già entrato?\" usava il codice così come era stato scritto. `JZ-A7K2` e `jz-a7k2` trovano lo stesso biglietto, però sembravano due ingressi diversi. Dopo la ricerca si usa sempre `ticket.getCode()`, sia per il controllo sia per salvare."
+    },
+    {
+      "titolo": "Dopo mezzanotte il biglietto risulta di un altro giorno",
+      "file": "backend/src/main/java/com/entry/service/EntryService.java",
+      "spiegazione": "Il giorno del festival va dalle 6 alle 6, ma qui si usava la data del calendario con `at.toLocalDate()`. A mezzanotte e mezza era già domani. Nel progetto c'era già la regola giusta, `FestivalDay.of(at)`: bastava usarla anche qui."
+    },
+    {
+      "titolo": "Più persone dei posti",
+      "file": "backend/src/main/java/com/entry/service/Hall.java",
+      "spiegazione": "`Hall` è una sola per tutta l'applicazione e ogni richiesta arriva su un thread diverso. `volatile` fa vedere a tutti l'ultimo valore, ma non unisce più passaggi in uno: tra il controllo `inside == places` e `inside++` può infilarsi un'altra porta, e anche `inside++` da solo è una lettura seguita da una scrittura. È una race condition. Controllo e modifica devono stare insieme, con `synchronized` su tutti i metodi che toccano il contatore. In alternativa va bene un `AtomicInteger` con `compareAndSet` in un ciclo."
+    },
+    {
+      "titolo": "Un gruppo seduto in due file",
+      "file": "backend/src/main/java/com/entry/service/SeatFinder.java",
+      "spiegazione": "Due posti sono vicini se il numero è quello dopo e la fila è la stessa. Mancava il controllo sulla fila, quindi A2 e B3 sembravano attaccati."
+    },
+    {
+      "titolo": "I 15 minuti più pieni sono sbagliati",
+      "file": "backend/src/main/java/com/entry/service/RushHour.java",
+      "spiegazione": "Gli arrivi venivano divisi in quarti d'ora fissi (21:00, 21:15, 21:30). Se tanti arrivano tra le 21:10 e le 21:20, il gruppo si spezza in due. Serve una finestra che scorre: aggiungi un arrivo a destra e, finché il primo è più vecchio di 15 minuti, lo togli da sinistra. È una Sliding Window."
+    },
+    {
+      "titolo": "Alcuni artisti non risultano mai sul palco",
+      "file": "backend/src/main/java/com/entry/service/StageClock.java",
+      "spiegazione": "In questa ricerca binaria `low` e `high` sono entrambi compresi, quindi quando sono uguali c'è ancora uno spettacolo da guardare. Con `while (low < high)` ci si fermava prima. Serve `low <= high`. È Binary Search."
+    },
+    {
+      "titolo": "La lista degli invitati si ferma alla prima riga vuota",
+      "file": "backend/src/main/java/com/entry/service/GuestListReader.java",
+      "spiegazione": "`takeWhile` prende le righe finché la condizione è vera e alla prima riga vuota si ferma, buttando via tutto il resto. Per saltare solo quelle vuote serve `filter`. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

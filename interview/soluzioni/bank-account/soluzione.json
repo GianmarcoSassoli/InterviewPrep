@@ -1,0 +1,29 @@
+{
+  "bug": [
+    {
+      "titolo": "Il bancomat rifiuta 60 euro",
+      "file": "backend/src/main/java/com/bank/service/CashMachine.java",
+      "spiegazione": "Il codice prendeva sempre prima la banconota più grande (strategia greedy): 50, e i 10 rimasti non si possono dare. Con 50 e 20 non basta: la risposta giusta è tre da 20. Serve la programmazione dinamica: per ogni cifra si calcola il numero minimo di banconote partendo dalle cifre più piccole. È Coin Change. Va bene anche provare quante banconote da 50 usare, dalla più alta a zero, finché il resto si divide per 20."
+    },
+    {
+      "titolo": "Nel limite del mese entrano le spese di un anno fa",
+      "file": "backend/src/main/java/com/bank/service/AccountService.java",
+      "spiegazione": "`getMonth()` dice solo il mese, senza l'anno: dicembre di quest'anno e dicembre dell'anno scorso sono uguali. Per confrontare un mese preciso c'è `YearMonth`."
+    },
+    {
+      "titolo": "I saldi accanto ai movimenti sono sbagliati",
+      "file": "backend/src/main/java/com/bank/service/AccountService.java",
+      "spiegazione": "Il saldo dopo ogni movimento si ottiene sommando dal più vecchio al più nuovo. Il codice sommava nell'ordine in cui li mostra, cioè al contrario. Prima si calcola in ordine di tempo, poi si gira la lista."
+    },
+    {
+      "titolo": "Il pagamento del 31 si sposta al 28",
+      "file": "backend/src/main/java/com/bank/service/PaymentCalendar.java",
+      "spiegazione": "31 gennaio più un mese fa 28 febbraio, e da lì ogni mese successivo resta al 28. Partendo ogni volta dal primo giorno, `firstDay.plusMonths(n)`, il taglio di un mese corto non si trascina sugli altri."
+    },
+    {
+      "titolo": "I doppi pagamenti non si vedono sempre",
+      "file": "backend/src/main/java/com/bank/service/DoublePaymentFinder.java",
+      "spiegazione": "Il confronto era solo tra movimenti uno accanto all'altro: bastava una spesa in mezzo per nascondere il doppione. Con una mappa che ricorda l'ultimo giorno di ogni pagamento (persona e cifra) si trovano tutti in un solo giro. È Contains Duplicate II. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

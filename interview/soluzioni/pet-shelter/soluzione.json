@@ -1,0 +1,19 @@
+{
+  "bug": [
+    {
+      "titolo": "Le visite restano dopo l'adozione",
+      "file": "backend/src/main/java/com/shelter/service/PetService.java",
+      "spiegazione": "`adopt` segnava chi ha adottato l'animale ma non toccava le visite già prenotate. Vanno cancellate nella stessa transazione: con Spring Data basta `deleteByPetId` nel repository, chiamato da un metodo `@Transactional`."
+    },
+    {
+      "titolo": "La ricerca mostra anche gli animali sbagliati",
+      "file": "backend/src/main/java/com/shelter/service/PetService.java",
+      "spiegazione": "Le due scelte erano unite con `||`, quindi bastava che ne valesse una: con cane e piccolo uscivano tutti i cani e tutti gli animali piccoli. Servono entrambe, quindi `&&`. Una scelta lasciata vuota va sempre bene."
+    },
+    {
+      "titolo": "Qualche animale risulta più vecchio",
+      "file": "backend/src/main/java/com/shelter/service/AgeCalculator.java",
+      "spiegazione": "La differenza tra gli anni non tiene conto del compleanno: chi è nato a dicembre avrebbe un anno già a gennaio. `Period.between` conta gli anni compiuti davvero. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

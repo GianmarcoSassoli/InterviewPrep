@@ -1,0 +1,39 @@
+{
+  "bug": [
+    {
+      "titolo": "Un treno risulta pieno anche se ci sono posti",
+      "file": "backend/src/main/java/com/trains/service/SeatCounter.java",
+      "spiegazione": "Il codice contava tutti i biglietti che toccano una parte del viaggio. Ma chi scende a Oakfield e chi sale a Oakfield usano lo stesso posto. Bisogna contare quante persone ci sono in ogni tratto e prendere il massimo. È lo stesso ragionamento di Car Pooling e di Meeting Rooms II."
+    },
+    {
+      "titolo": "Il treno di notte arriva prima di partire",
+      "file": "backend/src/main/java/com/trains/service/TrainRun.java",
+      "spiegazione": "`LocalTime` è un orologio senza data: dopo le 23:59 ricomincia da 00:00 e nessuno si accorge che il giorno è cambiato. I minuti vanno aggiunti a una data con l'ora: `day.atStartOfDay().plusMinutes(minutes)`."
+    },
+    {
+      "titolo": "Di notte non si trovano i treni partiti il giorno prima",
+      "file": "backend/src/main/java/com/trains/service/Timetable.java",
+      "spiegazione": "Un treno partito lunedì sera passa da Oakfield martedì alle 0:45. Cercando martedì si guardavano solo i treni che partono da martedì in poi. Va incluso anche il giorno prima."
+    },
+    {
+      "titolo": "Un treno compare anche nella direzione sbagliata",
+      "file": "backend/src/main/java/com/trains/service/TripService.java",
+      "spiegazione": "Si controllava solo che il treno fermasse in tutte e due le stazioni. Conta anche l'ordine: l'arrivo deve venire dopo la partenza, `end > start`."
+    },
+    {
+      "titolo": "Il viaggio trovato non è quello che arriva prima",
+      "file": "backend/src/main/java/com/trains/service/TripPlanner.java",
+      "spiegazione": "Questo è l'algoritmo di Dijkstra, con l'ora di arrivo al posto della distanza. Una stazione è definitiva quando esce dalla coda, non quando ci entra: segnandola subito restava il primo modo trovato, anche se poco dopo ne arrivava uno migliore. Il controllo con `done` va fatto dopo `poll`. È Network Delay Time."
+    },
+    {
+      "titolo": "Il ritardo sparisce alla stazione dopo",
+      "file": "backend/src/main/java/com/trains/service/TrainRun.java",
+      "spiegazione": "Si guardava solo il ritardo scritto per quella fermata. Un ritardo invece vale per tutte le fermate successive, finché non ne viene scritto un altro: serve l'ultimo scritto fino a quel punto."
+    },
+    {
+      "titolo": "Il viaggio conta su coincidenze che si perdono",
+      "file": "backend/src/main/java/com/trains/service/TripPlanner.java",
+      "spiegazione": "Per sapere se si fa in tempo a cambiare si usava `plannedArrival`, l'orario senza ritardi. Serve quello vero, `arrival`. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}

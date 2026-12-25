@@ -1,0 +1,29 @@
+{
+  "bug": [
+    {
+      "titolo": "Il corriere resta occupato dopo un ordine annullato",
+      "file": "backend/src/main/java/com/delivery/service/OrderService.java",
+      "spiegazione": "`cancel` cambiava lo stato dell'ordine ma non liberava il corriere, come invece fa `deliver`. A ogni ordine annullato se ne perdeva uno. Quando uno stato tocca due oggetti, tutte le strade che lo chiudono devono sistemarli entrambi."
+    },
+    {
+      "titolo": "Dopo mezzanotte il ristorante risulta chiuso",
+      "file": "backend/src/main/java/com/delivery/service/OpeningHours.java",
+      "spiegazione": "Un orario come 18:00-1:00 attraversa la mezzanotte. Il codice lo tagliava alla fine del giorno e perdeva l'ultima ora. In questi casi l'ora è valida se viene dopo l'apertura oppure prima della chiusura: `||` al posto di `&&`."
+    },
+    {
+      "titolo": "La strada non è la più corta",
+      "file": "backend/src/main/java/com/delivery/service/TownMap.java",
+      "spiegazione": "La visita in ampiezza (BFS) trova la strada più corta solo se le posizioni si prendono nell'ordine in cui sono arrivate: si aggiunge in fondo e si toglie dall'inizio. Con `pollLast` la coda diventa una pila, cioè una DFS, che trova una strada qualunque. I tempi erano sbagliati e a volte partiva il corriere sbagliato."
+    },
+    {
+      "titolo": "I piatti risultano cucinati uno dopo l'altro",
+      "file": "backend/src/main/java/com/delivery/service/OrderService.java",
+      "spiegazione": "I piatti di un ordine si cucinano insieme, quindi conta il più lento: serve il massimo, non la somma."
+    },
+    {
+      "titolo": "Il conto di un ordine cambia con il menu",
+      "file": "backend/src/main/java/com/delivery/service/OrderService.java",
+      "spiegazione": "Il totale usava il prezzo attuale del piatto invece di quello salvato nella riga dell'ordine. I dati di un acquisto vanno copiati al momento dell'acquisto e letti da lì. Il ticket non ne parlava: lo diceva solo il test."
+    }
+  ]
+}
