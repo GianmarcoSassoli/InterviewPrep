@@ -1,83 +1,76 @@
 # InterviewPrep
 
-Ripasso dei NeetCode 150 con ripetizione spaziata. Gira solo sul tuo computer.
+Review the NeetCode 150 with spaced repetition. Runs only on your computer.
 
-## Cosa fa
+## What it does
 
-- **Oggi:** revisioni arretrate, revisioni di oggi e un problema nuovo, in ordine di priorità. Finito tutto, propone il successivo.
-- **Problema:** prima indovini pattern e complessità, poi registri come è andata. Le risposte corrette compaiono solo dopo il salvataggio. Si può annullare l'ultimo tentativo.
-- **Problemi:** i 150 nel loro ordine, con ricerca, filtri, link a LeetCode e al video NeetCode. Il pattern non compare.
-- **Pattern:** 18 schede con segnali, idea, template e consigli in Java.
-- **Interview:** applicazioni Spring Boot con interfaccia web, ognuna con un ticket, un livello e un assistente AI. Codice, terminali, anteprima e test in una sola pagina, con cronometro.
-- **Progressi:** problemi fatti e solidi, ipotesi indovinate, errori più frequenti, risultati per pattern.
-- **Backup:** esporta e importa tutti i progressi, comprese le consegne delle interview.
+- **Today:** overdue reviews, today's reviews and one new problem, in priority order. Once you've finished them all, it suggests the next one.
+- **Problem:** first you guess the pattern and complexity, then you log how it went. The correct answers appear only after saving. You can undo the last attempt.
+- **Problems:** all 150 in their original order, with search, filters, and links to LeetCode and the NeetCode video. The pattern isn't shown.
+- **Patterns:** 18 cards with signals, the core idea, a template and tips in Java.
+- **Interview:** Spring Boot applications with a web interface, each with a ticket, a difficulty level and an AI assistant. Code, terminals, preview and tests on a single page, with a timer.
+- **Progress:** problems done and solid, correct guesses, most frequent mistakes, results by pattern.
+- **Backup:** export and import all your progress, including interview submissions.
 
-## Avvio
+## Getting started
 
-Serve Node.js 20.19 o successivo (con la versione 22, almeno 22.12).
+You need Node.js 20.19 or later.
 
-Per le interview servono anche:
+For the interviews you also need:
 
-- un JDK 21 o successivo (`java -version`);
-- Claude Code, con l'accesso fatto sul tuo abbonamento (`claude auth status --text`).
+- a JDK 21 or later (`java -version`);
+- Claude Code, signed in with your subscription (`claude auth status --text`).
 
 ```
-npm install     # la prima volta e dopo ogni aggiornamento
-npm run dev     # ogni volta che la usi
+npm install     # the first time and after every update
+npm run dev     # every time you use it
 ```
 
-Si apre da sola su http://localhost:5173. Per chiuderla premi Ctrl+C nel terminale.
+It opens at http://localhost:5173.
 
-## I tuoi dati
+## Your data
 
-I progressi stanno in `dati/progressi.json`, dentro questa cartella. Il file nasce al primo salvataggio.
+Your progress is stored in `dati/progressi.json`. The file is created on the first save.
 
-- Qualunque browser di questo computer vede gli stessi progressi, anche con due aperti insieme.
-- Cancellare i dati del browser non cancella nulla.
-- Se sposti o reinstalli l'app, porta con te la cartella `dati`.
-- L'app salva solo mentre `npm run dev` è attivo. Se lo chiudi per sbaglio, un avviso te lo dice.
+To make a backup, just copy that file, or use the Backup page.
 
-Per una copia di sicurezza basta copiare quel file, oppure usare la pagina Backup.
-
-La cartella `dati` e le copie esportate dalla pagina Backup sono escluse da Git: restano solo sul tuo computer.
+The `dati` folder and the copies exported from the Backup page are excluded from Git.
 
 ## Interview
 
-1. Dal menu apri Interview e premi Inizia. L'app copia il progetto in `interview/lavoro` e fa partire il cronometro.
-2. Leggi il README a destra: in fondo c'è il ticket.
-3. Avvia backend e frontend nei due terminali, con i comandi del README, e guarda il problema in Anteprima.
-4. Correggi il codice, chiedi all'assistente, lancia i test.
-5. Premi Consegna. Se passano tutti i test originali, il tempo viene salvato in `dati/interview.json`.
+1. Open Interview from the menu and press Start. The app copies the project into `interview/lavoro` and starts the timer.
+2. Read the README.
+3. Start the backend and frontend in the two terminals, using the commands in the README, and look at the problem in Preview.
+4. Fix the code, ask the assistant, run the tests.
+5. Press Submit. If all the original tests pass, your time is saved in `dati/interview.json`.
 
-- L'assistente sa quali file e funzioni ci sono e chi chiama chi. Legge il codice solo dei file che hai aperto (gli ultimi 7) e di quelli che citi con @ (al massimo 3). Non modifica nulla.
-- Se chiedi quali file attraversa un'azione, risponde solo con file e funzioni. Per sapere come funziona una parte, apri o cita il suo file.
-- I nomi di file e funzioni, il codice che legge e le ultime 200 righe del terminale vanno ad Anthropic: non stampare password nel terminale.
-- Puoi aprire lo stesso progetto in Eclipse: `interview/lavoro/<sfida>/progetto/backend`, come progetto Maven.
-- Non aprire `interview/soluzioni` prima di aver finito.
+- The assistant knows which files and functions exist and who calls whom. It reads the code only of files you've opened (the last 7) and files you mention with @ (up to 3). It doesn't modify anything.
+- If you ask which files an action goes through, it answers only with files and functions. To learn how a part works, open or mention its file.
+- File and function names, the code it reads and the last 200 lines of the terminal are sent to the chatbot.
 
-## Regole
+## Rules
 
-| Come l'hai risolto | Prossima volta |
+| How you solved it | Next time |
 | --- | --- |
-| Nuovo, da solo | dopo 3 giorni |
-| Revisione, da solo | intervallo successivo: 1, 3, 7, 21, 45 giorni, poi sempre 45 |
-| Con aiuto o soluzione letta | il giorno dopo, ricominciando da capo |
-| Da solo, prima della scadenza | non cambia nulla |
+| New, on your own | in 3 days |
+| Review, on your own | next interval: 1, 3, 7, 21, 45 days, then always 45 |
+| With help or after reading the solution | the next day, starting over |
+| On your own, before it was due | nothing changes |
 
-Pattern e complessità, giusti o sbagliati, non cambiano mai la data.
+Pattern and complexity guesses, right or wrong, never change the date.
 
-## Dove mettere le mani
+## Where to make changes
 
 ```
-src/data/        problemi.json   i 150 problemi, con le risposte: attenzione agli spoiler
-                 pattern.ts      le 18 schede in Java
-                 etichette.ts    categorie di errore ed elenco delle complessità
-src/logica/      le regole, senza interfaccia: applicaEsito, listaDiOggi, confrontaIpotesi
-src/db/          progressi in memoria, annullamento, backup
-server/          legge e scrive dati/progressi.json
-server/interview/  file, terminali, test, consegna e assistente (le sue regole sono in assistente.ts)
-interview/sfide/   i progetti di partenza delle interview
-src/schermate/   le pagine
-src/stile.css    colori e caratteri
+src/data/        problemi.json   the 150 problems, with the answers: beware of spoilers
+                 pattern.ts      the 18 cards in Java
+                 etichette.ts    error categories and list of complexities
+src/logica/      the rules, with no UI: applicaEsito, listaDiOggi, confrontaIpotesi
+src/db/          in-memory progress, undo, backup
+server/          reads and writes dati/progressi.json
+server/interview/  files, terminals, tests, submission and assistant (its rules are in assistente.ts)
+interview/sfide/   the starter projects for the interviews
+src/schermate/   the pages
+src/stile.css    colors and fonts
 tests/           npm test
 ```
