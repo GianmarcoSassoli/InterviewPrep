@@ -1,7 +1,5 @@
 # InterviewPrep
 
-Review the NeetCode 150 with spaced repetition. Runs only on your computer.
-
 ## What it does
 
 - **Today:** overdue reviews, today's reviews and one new problem, in priority order. Once you've finished them all, it suggests the next one.
