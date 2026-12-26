@@ -1,0 +1,17 @@
+{
+  "domande": [
+    "Cosa succede quando un negozio annulla un ordine?",
+    "E quando vuole meno scatole?",
+    "Le scatole devono tornare nello stesso posto?"
+  ],
+  "casi": [
+    {
+      "cartella": "due-scaffali",
+      "caso": "annullando un ordine ogni scatola torna al suo posto"
+    },
+    {
+      "cartella": "meno-scatole",
+      "caso": "diminuendo un ordine le scatole in più tornano libere"
+    }
+  ]
+}

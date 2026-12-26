@@ -1,0 +1,30 @@
+{
+  "titolo": "Newsletter",
+  "livello": "M",
+  "descrizione": "Il server di una newsletter: iscrizioni da confermare, numeri da scrivere e da spedire. Tre ticket in un piccolo progetto Spring Boot.",
+  "tecnologie": [
+    "Java 21",
+    "Spring Boot",
+    "JPA",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 7
+  },
+  "ticket": [
+    "Some readers get two copies of each issue, and one lady gets four. She thinks that we are laughing at her. When I look at the list, everybody seems to be there once. I think that the program that sends the emails presses the button twice.",
+    "On Thursday something went wrong while we were sending. We pressed Send again, twice, to be sure. Now some people have the same issue three times, and others have never seen it. I had to say sorry to everybody, and I do not want to do it again.",
+    "A man has left our newsletter three times, and it is still arriving. He says that he will call a lawyer. And we got an angry message from somebody who says that he has never asked for anything. Please find out what is happening, before the next issue."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "titolo": "Warehouse",
+  "livello": "H",
+  "descrizione": "Il magazzino che rifornisce i negozi di alimentari: scatole che arrivano, ordini che le prendono e persone che le contano. Quattro ticket su un progetto con più classi.",
+  "tecnologie": [
+    "Java 21",
+    "Spring Boot",
+    "JPA",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 8
+  },
+  "ticket": [
+    "Last week we threw away two hundred yoghurts, and in the same days a shop sent back a whole order because the food was too old. Both things in one week! I think the people in the warehouse do not read the dates, but they swear that they only follow the computer.",
+    "The computer and the shelves do not agree. On one shelf there should be thirty boxes and there are twelve, and next to it, it is the opposite. And some boxes are here, I can touch them, but nobody can sell them. It gets worse every time a shop changes its mind.",
+    "On Monday morning we promised the same boxes to two shops. They both ordered in the first minute, they always do. I had to choose which one to make unhappy. And a third one says that its order gave an error, for no reason. It cannot happen again next Monday.",
+    "On Friday we counted everything, all day long, by hand. On Saturday the numbers were wrong again. So what did we count for? My people are tired and they say that the computer changes the numbers during the night."
+  ]
+}

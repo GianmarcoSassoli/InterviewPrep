@@ -1,0 +1,34 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Le pagine si contano dall’inizio, ma l’inizio si muove",
+      "file": "src/main/java/com/photos/service/FeedService.java",
+      "spiegazione": "`next` era il numero della pagina. Se intanto arrivano due foto nuove, tutte le altre scendono di due posti e la pagina seguente ripete le ultime due; se qualcuna viene cancellata, altre si saltano. Bisogna ricordare l’ultima foto vista e chiedere quelle che vengono dopo. L’ora da sola non basta: le foto caricate insieme hanno la stessa, quindi serve anche l’`id` per decidere l’ordine. E la foto va descritta con i suoi valori, perché nel frattempo potrebbe essere stata cancellata."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Un contatore che nessuno controlla",
+      "file": "src/main/java/com/photos/service/LikeService.java",
+      "spiegazione": "Il numero stava in un campo della foto: più uno a ogni “mi piace”, meno uno a ogni ripensamento, senza guardare se la persona l’aveva già messo o tolto. Chi preme due volte conta due volte, chi toglie senza aver messo fa scendere sotto zero. I “mi piace” veri sono già righe di una tabella: basta contarle. Restano le richieste nello stesso istante: due persone insieme leggono lo stesso numero e ne scrivono uno solo in più, e la stessa persona da due telefoni passa due volte il controllo. Qui si risolve facendo aspettare chi arriva secondo sulla stessa foto, con in più un vincolo unico nella tabella."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Il blocco vale in una direzione sola",
+      "file": "src/main/java/com/photos/service/PhotoService.java",
+      "spiegazione": "Chi bloccava smetteva di vedere l’altro, ma l’altro continuava a seguirla, a vedere le foto e a scrivere. Un blocco riguarda due persone: va controllato da tutte e due le parti ogni volta che una vede qualcosa dell’altra, e i due “seguo” vanno tolti entrambi. Togliere solo quello esistente non basta, perché chi è bloccato potrebbe seguire di nuovo."
+    },
+    {
+      "ticket": 3,
+      "titolo": "I commenti non passano da nessun controllo",
+      "file": "src/main/java/com/photos/service/PhotoService.java",
+      "spiegazione": "Il controllo guardava l’autore della foto, non chi scriveva sotto. Sotto le foto degli amici in comune i due si leggevano ancora. I commenti si filtrano per chi guarda, non si cancellano: gli altri devono continuare a vederli."
+    },
+    {
+      "ticket": 4,
+      "titolo": "Un avviso per ogni gesto",
+      "file": "src/main/java/com/photos/service/NoticeService.java",
+      "spiegazione": "Ogni “mi piace” creava un avviso, anche il proprio, e anche quello tolto e rimesso dalla stessa persona. Per ogni foto basta un avviso non ancora letto, che raccoglie le persone. Bisogna decidere cosa succede dopo la lettura: chi è già stato annunciato non si annuncia di nuovo, e le persone nuove vanno in un avviso nuovo, perché quello letto non lo guarda più nessuno."
+    }
+  ]
+}

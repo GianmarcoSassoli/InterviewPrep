@@ -1,0 +1,25 @@
+{
+  "domande": [
+    "Dove è stata aggiunta la riga, nel mezzo o alla fine della lista?",
+    "Dove si trova il totale, sotto o sopra la lista?",
+    "Una riga aggiunta sopra la prima fa parte della lista?"
+  ],
+  "casi": [
+    {
+      "cartella": "nel-mezzo",
+      "caso": "una riga aggiunta nel mezzo entra nella lista"
+    },
+    {
+      "cartella": "totale-in-alto",
+      "caso": "anche le formule sopra la riga nuova si aggiornano"
+    },
+    {
+      "cartella": "prima-riga",
+      "caso": "una riga aggiunta sopra la lista non ne fa parte"
+    },
+    {
+      "cartella": "celle-sopra",
+      "caso": "le celle sopra la riga nuova mantengono il loro nome nelle formule"
+    }
+  ]
+}

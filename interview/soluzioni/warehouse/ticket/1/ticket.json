@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Quali scatole devono partire per prime?",
+    "Quanti giorni devono restare quando il cibo parte?",
+    "E le scatole senza una data?",
+    "Le scatole troppo vecchie si contano tra quelle libere?"
+  ],
+  "casi": [
+    {
+      "cartella": "scadenza",
+      "caso": "parte prima il cibo che scade prima"
+    },
+    {
+      "cartella": "troppo-vicina",
+      "caso": "il cibo che scade tra meno di tre giorni non parte"
+    },
+    {
+      "cartella": "senza-data",
+      "caso": "le scatole senza data si usano per ultime"
+    },
+    {
+      "cartella": "libere",
+      "caso": "il numero di scatole libere non conta quelle che non possono partire"
+    }
+  ]
+}

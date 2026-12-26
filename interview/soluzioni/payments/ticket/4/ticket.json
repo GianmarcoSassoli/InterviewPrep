@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Come si calcola la commissione e come si arrotonda?",
+    "Si arrotonda ogni pagamento o il totale?",
+    "Se il negozio restituisce i soldi, la commissione torna indietro?",
+    "Quali numeri confronta il contabile?"
+  ],
+  "casi": [
+    {
+      "cartella": "troncata",
+      "caso": "la commissione si arrotonda al centesimo più vicino"
+    },
+    {
+      "cartella": "dopo-il-rimborso",
+      "caso": "la commissione resta intera anche se si restituiscono i soldi"
+    },
+    {
+      "cartella": "sul-totale",
+      "caso": "ogni pagamento si arrotonda da solo"
+    },
+    {
+      "cartella": "estratto",
+      "caso": "l’estratto conto ha le stesse commissioni dei bonifici"
+    }
+  ]
+}

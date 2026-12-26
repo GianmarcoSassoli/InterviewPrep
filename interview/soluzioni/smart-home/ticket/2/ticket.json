@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "A che temperatura si deve accendere e a quale spegnere?",
+    "Tra le due cosa deve fare?",
+    "Quante finestre ha la stanza e quali erano aperte?",
+    "Quando riparte dopo aver chiuso?"
+  ],
+  "casi": [
+    {
+      "cartella": "mezzo-grado",
+      "caso": "vicino alla temperatura scelta il riscaldamento resta com’è"
+    },
+    {
+      "cartella": "due-finestre",
+      "caso": "con più finestre aperte si aspetta che siano tutte chiuse"
+    },
+    {
+      "cartella": "misura-a-finestra-aperta",
+      "caso": "una nuova misura non lo fa partire con una finestra aperta"
+    },
+    {
+      "cartella": "altra-stanza",
+      "caso": "conta solo la finestra della stessa stanza"
+    }
+  ]
+}

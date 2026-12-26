@@ -1,0 +1,26 @@
+{
+  "titolo": "Tennis Match",
+  "livello": "E",
+  "descrizione": "Il tabellone di un circolo di tennis: punti, giochi, set e chi serve. Un solo file Java e un ticket con più di una causa.",
+  "tecnologie": [
+    "Java 21",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 7
+  },
+  "ticket": [
+    "On Saturday the scoreboard made us look silly. The two players were still fighting for the last set, and the board had already chosen the winner. The referee went on with pen and paper. He also says that the little ball, the one that shows who serves, was on the wrong side for a while. Everybody at the club is talking about it."
+  ]
+}

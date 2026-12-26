@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Mentre aspettiamo il cliente, il tempo si ferma?",
+    "Quanto tempo resta dopo la sua risposta?",
+    "Le notti contano?",
+    "Se gli scriviamo due volte cosa cambia?"
+  ],
+  "casi": [
+    {
+      "cartella": "notte",
+      "caso": "l’attesa non regala ore di notte"
+    },
+    {
+      "cartella": "non-in-ritardo",
+      "caso": "mentre si aspetta il cliente non siamo in ritardo"
+    },
+    {
+      "cartella": "seconda-domanda",
+      "caso": "scrivere di nuovo mentre si aspetta non cambia nulla"
+    },
+    {
+      "cartella": "tempo-del-cliente",
+      "caso": "il tempo in cui si aspetta il cliente non conta"
+    }
+  ]
+}

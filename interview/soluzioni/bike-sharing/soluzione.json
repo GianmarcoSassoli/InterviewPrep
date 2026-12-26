@@ -1,0 +1,46 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Una prenotazione scaduta tiene ferma la bici per sempre",
+      "file": "src/main/java/com/bikes/model/Bike.java",
+      "spiegazione": "Il limite di dieci minuti veniva salvato ma nessuno lo guardava: `isReserved` controllava solo che ci fosse un nome. Le bici prenotate e mai prese sparivano dalla mappa per tutti. La scadenza va confrontata con l’ora attuale ogni volta che si chiede se la bici è libera: non serve un lavoro che ripulisca."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Chi prenota un’altra bici blocca anche la prima",
+      "file": "src/main/java/com/bikes/service/ReservationService.java",
+      "spiegazione": "Un cliente può avere una prenotazione sola. Cambiando idea, la prima bici restava prenotata per lui e nessuno poteva prenderla. Prima di prenotare quella nuova si lasciano le altre."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Chi arriva tardi non può prendere la sua bici",
+      "file": "src/main/java/com/bikes/service/RideService.java",
+      "spiegazione": "Dopo i dieci minuti la bici torna di tutti, quindi anche di chi l’aveva prenotata. `start` invece la rifiutava proprio a lui, e siccome la prenotazione non scadeva mai la bici non la prendeva più nessuno."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Si chiude la corsa sbagliata",
+      "file": "src/main/java/com/bikes/service/RideService.java",
+      "spiegazione": "`end` cercava la prima corsa aperta del cliente e ignorava quale bici era stata riportata. Con una bici funziona sempre, con quattro la bici riportata per prima pagava il tempo di un’altra. La corsa si trova con il cliente e la bici."
+    },
+    {
+      "ticket": 2,
+      "titolo": "La mezz’ora gratis va a chi torna per primo",
+      "file": "src/main/java/com/bikes/service/RideService.java",
+      "spiegazione": "La prima bici della giornata è la prima presa. Il codice guardava invece se c’erano già corse finite, quindi la mezz’ora gratis andava alla prima bici riportata e il totale cambiava con l’ordine di ritorno. Va confrontato l’ordine di partenza."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Il camion porta via le bici ma non libera il posto",
+      "file": "src/main/java/com/bikes/service/StationService.java",
+      "spiegazione": "Il numero di bici ferme era tenuto in un contatore da aggiornare a ogni movimento. Le corse lo facevano, il camion solo a metà: il posto di arrivo si occupava, quello di partenza non si liberava. Più bici si spostano, più la mappa sbaglia. Contare le bici che sono davvero nella stazione toglie il problema alla radice, perché non c’è più un numero da tenere allineato."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Una bici guasta sembra lasciare libero il posto",
+      "file": "src/main/java/com/bikes/service/StationService.java",
+      "spiegazione": "Segnalando un guasto il contatore scendeva, ma la bici resta attaccata finché qualcuno non la porta in officina. La mappa mostrava un posto libero che non c’era e la stazione accettava una bici in più."
+    }
+  ]
+}

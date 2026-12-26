@@ -1,0 +1,21 @@
+{
+  "domande": [
+    "Quando è aperto l’ufficio?",
+    "Una richiesta di venerdì pomeriggio quando scade?",
+    "E una scritta di sabato, o alle sette di mattina?"
+  ],
+  "casi": [
+    {
+      "cartella": "fine-settimana",
+      "caso": "il sabato e la domenica non contano"
+    },
+    {
+      "cartella": "di-sabato",
+      "caso": "una richiesta arrivata di sabato parte dal lunedì"
+    },
+    {
+      "cartella": "prima-delle-nove",
+      "caso": "prima delle nove il tempo non parte"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "titolo": "Bike Sharing",
+  "livello": "M",
+  "descrizione": "Il server delle biciclette in condivisione: prenotazioni, corse da pagare, stazioni e il camion che sposta le bici. Tre ticket in un piccolo progetto Spring Boot.",
+  "tecnologie": [
+    "Java 21",
+    "Spring Boot",
+    "JPA",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 10
+  },
+  "ticket": [
+    "This morning I was at the Park station: five bikes in front of me, and the app said that there was nothing to take. The same thing happens in the evening at the Harbour. People walk away and we lose money. Can you find out why?",
+    "A family took four bikes on Sunday and what they paid makes no sense. The bike that was out for ten minutes cost more than the one that was out for two hours. I think the clock of one of the bikes is wrong. Please check.",
+    "The map cannot be trusted. A man wanted to leave his bike where the app showed two free places, and it was full. At another station it says full and there is plenty of room. In the morning it is a bit wrong, by the evening it is a disaster."
+  ]
+}

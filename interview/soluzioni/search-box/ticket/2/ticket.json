@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Cosa ha scritto sua figlia per vederla?",
+    "Può tornare se qualcuno la cerca di nuovo?",
+    "Vale anche se è scritta con maiuscole o spazi diversi?",
+    "Le frasi più lunghe che la contengono restano?"
+  ],
+  "casi": [
+    {
+      "cartella": "inizio",
+      "caso": "la frase vietata sparisce anche scrivendo solo l’inizio"
+    },
+    {
+      "cartella": "posto-libero",
+      "caso": "al suo posto entra la frase seguente"
+    },
+    {
+      "cartella": "altra-scrittura",
+      "caso": "non torna se è scritta in un altro modo"
+    },
+    {
+      "cartella": "frasi-piu-lunghe",
+      "caso": "le frasi più lunghe con lo stesso inizio restano"
+    }
+  ]
+}

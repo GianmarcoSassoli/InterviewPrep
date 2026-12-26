@@ -1,13 +1,14 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Link, NavLink, Route, Routes, useLocation, useMatch } from 'react-router'
 import { archivio, useArchivio } from './db/archivio'
-import { Backup } from './schermate/Backup'
+import { Finale } from './schermate/Finale'
 import { Interview } from './schermate/Interview'
 import { Oggi } from './schermate/Oggi'
 import { Pattern } from './schermate/Pattern'
 import { Problema } from './schermate/Problema'
 import { Problemi } from './schermate/Problemi'
 import { Progressi } from './schermate/Progressi'
+import { RecapSalvato } from './schermate/RecapSalvato'
 import { Spiegazione } from './schermate/Spiegazione'
 
 // Editor e terminali pesano: si caricano solo aprendo una sfida.
@@ -19,7 +20,6 @@ const MENU = [
   ['/pattern', 'Pattern'],
   ['/interview', 'Interview'],
   ['/progressi', 'Progressi'],
-  ['/backup', 'Backup'],
 ]
 
 export function App() {
@@ -86,8 +86,9 @@ export function App() {
             <Route path="/pattern/:id?" element={<Pattern />} />
             <Route path="/interview" element={<Interview />} />
             <Route path="/interview/:id/soluzione" element={<Spiegazione />} />
+            <Route path="/interview/:id/fine" element={<Finale />} />
+            <Route path="/interview/recap/:risultato" element={<RecapSalvato />} />
             <Route path="/progressi" element={<Progressi />} />
-            <Route path="/backup" element={<Backup />} />
             <Route path="*" element={<NonTrovata />} />
           </Routes>
         )}

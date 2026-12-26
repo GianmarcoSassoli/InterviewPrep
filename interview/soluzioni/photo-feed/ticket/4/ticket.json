@@ -1,0 +1,30 @@
+{
+  "domande": [
+    "Quanti avvisi deve avere una foto?",
+    "Come deve essere scritto l’avviso con più persone?",
+    "Cosa succede se qualcuno toglie e rimette il “mi piace”?",
+    "Dopo averlo letto, cosa deve arrivare ancora?"
+  ],
+  "casi": [
+    {
+      "cartella": "raggruppati",
+      "caso": "per ogni foto c’è un avviso solo"
+    },
+    {
+      "cartella": "propri",
+      "caso": "nessuno riceve avvisi per i propri “mi piace”"
+    },
+    {
+      "cartella": "togli-e-rimetti",
+      "caso": "togliere e rimettere non crea altri avvisi"
+    },
+    {
+      "cartella": "ripensamento",
+      "caso": "chi toglie il “mi piace” sparisce dall’avviso non letto"
+    },
+    {
+      "cartella": "dopo-la-lettura",
+      "caso": "dopo la lettura si annunciano solo le persone nuove"
+    }
+  ]
+}

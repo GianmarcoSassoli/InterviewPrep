@@ -1,0 +1,22 @@
+{
+  "domande": [
+    "Come si decide a chi tocca?",
+    "Chi ha già avuto tanti video deve aspettare di più?",
+    "A parità, chi passa prima?",
+    "Un video che ha avuto un problema mantiene il posto?"
+  ],
+  "casi": [
+    {
+      "cartella": "cliente-storica",
+      "caso": "i video già pronti non fanno aspettare di più"
+    },
+    {
+      "cartella": "tanti-video",
+      "caso": "chi carica tanti video lascia spazio agli altri"
+    },
+    {
+      "cartella": "posto-perso",
+      "caso": "dopo un problema il video mantiene il suo posto"
+    }
+  ]
+}

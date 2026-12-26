@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Cosa è cambiato nella classe a gennaio?",
+    "Chi non ha ancora voti deve contare?",
+    "E chi ha cambiato scuola?",
+    "Ogni studente conta uguale?"
+  ],
+  "casi": [
+    {
+      "cartella": "senza-voti",
+      "caso": "chi non ha voti non entra nella media della classe"
+    },
+    {
+      "cartella": "aiuto",
+      "caso": "chi non ha voti non è tra chi ha bisogno di aiuto"
+    },
+    {
+      "cartella": "andati-via",
+      "caso": "chi ha cambiato scuola non conta più"
+    },
+    {
+      "cartella": "una-volta",
+      "caso": "ogni studente conta una volta, anche se ha più voti"
+    }
+  ]
+}

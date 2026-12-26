@@ -1,0 +1,22 @@
+{
+  "domande": [
+    "Come si calcola la temperatura della città?",
+    "Quando un sensore non conta più?",
+    "Cosa si mostra se tacciono tutti?",
+    "Una misura arrivata in ritardo conta come quella di adesso?"
+  ],
+  "casi": [
+    {
+      "cartella": "sensore-muto",
+      "caso": "un sensore che tace da mezz’ora non conta"
+    },
+    {
+      "cartella": "in-ritardo",
+      "caso": "una misura vecchia arrivata tardi non è quella di adesso"
+    },
+    {
+      "cartella": "una-volta",
+      "caso": "ogni sensore conta una volta sola"
+    }
+  ]
+}

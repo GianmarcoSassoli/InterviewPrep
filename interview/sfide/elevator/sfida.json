@@ -1,0 +1,26 @@
+{
+  "titolo": "Elevator",
+  "livello": "E",
+  "descrizione": "Il cervello dell’ascensore di un palazzo di uffici: pulsanti dentro, chiamate dai piani. Un solo file Java e un ticket con più di una causa.",
+  "tecnologie": [
+    "Java 21",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 5
+  },
+  "ticket": [
+    "The people on the upper floors say that the elevator forgets them. A lady on the seventh floor watched it go up and down between the lower floors for ten minutes, and then she took the stairs. Others say that it takes them for a ride: they want to go down, they get in, and it goes up. The company that built the elevator says that it is fine."
+  ]
+}

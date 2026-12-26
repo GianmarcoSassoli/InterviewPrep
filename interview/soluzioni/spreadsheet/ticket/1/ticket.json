@@ -1,0 +1,25 @@
+{
+  "domande": [
+    "Quale numero è rimasto vecchio, e cosa aveva cambiato?",
+    "Il totale usa direttamente quel prezzo o altri totali?",
+    "Vale anche per una cella prima vuota, o svuotata?"
+  ],
+  "casi": [
+    {
+      "cartella": "catena",
+      "caso": "un cambiamento arriva anche alle formule che usano altre formule"
+    },
+    {
+      "cartella": "tabella",
+      "caso": "il totale di una tabella segue tutte le colonne"
+    },
+    {
+      "cartella": "cella-riempita",
+      "caso": "una cella vuota riempita dopo entra nel totale"
+    },
+    {
+      "cartella": "cella-svuotata",
+      "caso": "una cella svuotata esce dal totale"
+    }
+  ]
+}

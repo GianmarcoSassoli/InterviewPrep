@@ -1,0 +1,34 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Conta anche quando l’ufficio è chiuso",
+      "file": "src/main/java/com/helpdesk/service/WorkingTime.java",
+      "spiegazione": "`after` saltava la notte ma non il sabato e la domenica: una richiesta del venerdì pomeriggio scadeva nel fine settimana, e il lunedì era già in ritardo. Lo stesso errore dall’altra parte della giornata: prima delle nove il tempo partiva subito. Il momento di partenza va portato alla prossima apertura vera, e `between`, che i giorni di lavoro li conosceva già, mostrava come."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Il tempo del cliente finisce nel nostro",
+      "file": "src/main/java/com/helpdesk/service/RequestService.java",
+      "spiegazione": "Quando il cliente risponde, la scadenza si allungava di tutte le ore passate, notti comprese: due ore di lavoro diventavano ventidue. Intanto, nella pagina dei ritardi, chi aspettava una risposta era contato come in ritardo. Mentre tocca al cliente il nostro tempo è fermo: si mette da parte il tempo di lavoro che restava e riparte dalla risposta."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Una seconda domanda sposta l’inizio dell’attesa",
+      "file": "src/main/java/com/helpdesk/service/RequestService.java",
+      "spiegazione": "Scrivendo di nuovo al cliente mentre lo si aspetta già, `askedAt` prendeva l’ora nuova e l’attesa precedente tornava a nostro carico. Conta la prima domanda: le altre sono solo messaggi."
+    },
+    {
+      "ticket": 3,
+      "titolo": "La risposta a una richiesta chiusa non la vede nessuno",
+      "file": "src/main/java/com/helpdesk/service/RequestService.java",
+      "spiegazione": "Il messaggio veniva salvato ma lo stato restava chiuso, quindi non compariva in nessun elenco. Una risposta entro due settimane riapre la richiesta, con una scadenza nuova; dopo, ne crea un’altra. Riaprendo bisogna anche guardare se il collega di prima c’è ancora."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Le richieste di chi è in ferie restano ferme",
+      "file": "src/main/java/com/helpdesk/service/Assignment.java",
+      "spiegazione": "Chi è via non riceveva richieste nuove, ma teneva quelle che aveva già, e nessun altro le vedeva. Quando un collega parte, le sue richieste aperte vanno divise tra chi c’è, una alla volta, così si contano anche quelle appena date."
+    }
+  ]
+}

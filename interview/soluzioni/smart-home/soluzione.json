@@ -1,0 +1,46 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Il primo conto alla rovescia non si ferma",
+      "file": "src/main/java/com/home/MotionLights.java",
+      "spiegazione": "Ogni movimento aggiungeva un nuovo spegnimento, ma quello precedente restava in lista e scattava lo stesso: la luce si spegneva cinque minuti dopo il primo movimento, non dopo l’ultimo. Prima di aggiungerne uno nuovo bisogna togliere quello vecchio della stessa luce."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Una luce accesa a mano viene spenta dal sensore",
+      "file": "src/main/java/com/home/MotionLights.java",
+      "spiegazione": "Se la luce era già accesa con il pulsante, passare davanti al sensore faceva partire uno spegnimento che nessuno aveva chiesto. Una luce accesa senza conto alla rovescia è stata voluta da qualcuno, quindi il sensore non la tocca."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Il pulsante non ferma lo spegnimento già partito",
+      "file": "src/main/java/com/home/SmartHome.java",
+      "spiegazione": "`onButton` cambiava la luce senza dire nulla a `MotionLights`, che dopo qualche minuto la spegneva comunque. Il pulsante deve anche fermare il conto alla rovescia: vale sia per tenere accesa la luce, sia perché dopo averla spenta il movimento seguente riparta da capo."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Il riscaldamento si ferma troppo presto e riparte subito",
+      "file": "src/main/java/com/home/HeatingControl.java",
+      "spiegazione": "Il margine serve a non cambiare idea a ogni decimo di grado: si accende mezzo grado sotto, si spegne mezzo grado sopra, e in mezzo resta com’è. Qui c’era un’unica soglia, mezzo grado sotto: appena superata si spegneva e appena tornava sotto si riaccendeva."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Chiudendo una finestra sembrano chiuse tutte",
+      "file": "src/main/java/com/home/RoomHeating.java",
+      "spiegazione": "La stanza ricordava solo l’ultima notizia, aperta o chiusa, e il nome della finestra si perdeva. Con due finestre aperte, chiuderne una faceva ripartire il riscaldamento. Serve ricordare quali sono aperte: un contatore non basta, perché la stessa finestra può mandare due volte lo stesso avviso."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Premendo due volte si dimenticano le luci di prima",
+      "file": "src/main/java/com/home/SceneControl.java",
+      "spiegazione": "All’avvio la scena salva i livelli da rimettere. Premendo di nuovo, salvava quelli appena abbassati dalla scena stessa, e alla fine “tornava” al buio. Lo stesso passando da una scena all’altra. Basta chiudere la scena in corso prima di avviarne una."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Alla fine si riaccende quello che qualcuno ha spento",
+      "file": "src/main/java/com/home/SceneControl.java",
+      "spiegazione": "`end` rimetteva tutte le luci, anche quelle cambiate a mano durante il film. Se il livello non è più quello della scena, qualcuno l’ha scelto: va lasciato."
+    }
+  ]
+}

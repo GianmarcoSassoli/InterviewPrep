@@ -1,0 +1,34 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Se la banca tace, il server dimentica il pagamento",
+      "file": "src/main/java/com/payments/service/PaymentService.java",
+      "spiegazione": "Pagamento e richiesta alla banca stavano nella stessa transazione. Se la risposta si perdeva, l’eccezione annullava tutto: per noi il pagamento non era mai esistito, ma la banca aveva già preso i soldi. Il negozio ripeteva la richiesta con la stessa chiave e la cliente pagava di nuovo. Prima di parlare con l’esterno si salva l’intenzione, in attesa; quando la richiesta torna, si chiede alla banca cosa è successo invece di ripetere."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Ogni rimborso si confronta con il pagamento intero",
+      "file": "src/main/java/com/payments/service/RefundService.java",
+      "spiegazione": "Il controllo guardava solo il rimborso nuovo, non quelli già fatti: due da 30 su un pagamento da 50 passavano entrambi. E anche confrontando la somma resta un secondo problema: due richieste nello stesso momento leggono lo stesso totale prima che l’altra lo aggiorni. Controllo e aggiornamento devono essere un passo solo, per esempio un `update` che riesce solo se i soldi bastano."
+    },
+    {
+      "ticket": 3,
+      "titolo": "I rimborsi arrivati dopo il bonifico non li paga nessuno",
+      "file": "src/main/java/com/payments/service/PayoutService.java",
+      "spiegazione": "Il bonifico toglieva solo i rimborsi dei pagamenti di quella sera. Se il pagamento era già stato trasferito, il suo rimborso restava a nostro carico. Un rimborso è un movimento come un altro: va contato una volta, nel primo bonifico dopo che è avvenuto. Se quella sera il totale non è positivo non si manda niente, e tutto aspetta la sera dopo."
+    },
+    {
+      "ticket": 4,
+      "titolo": "La commissione si taglia invece di arrotondarsi",
+      "file": "src/main/java/com/payments/service/Fees.java",
+      "spiegazione": "Il cast a `int` butta via i decimali: 29,85 centesimi diventavano 29. Per di più si calcolava su quello che restava dopo i rimborsi, mentre il nostro lavoro si paga lo stesso. Con i `double` un mezzo centesimo può finire dalla parte sbagliata: con i numeri interi il conto è esatto."
+    },
+    {
+      "ticket": 4,
+      "titolo": "L’estratto conto rifà il conto a modo suo",
+      "file": "src/main/java/com/payments/service/StatementService.java",
+      "spiegazione": "`StatementService` aveva la propria percentuale e la applicava al totale del mese, una volta sola. La somma di tanti arrotondamenti non è l’arrotondamento della somma: ogni mese ballava qualche centesimo, in più o in meno. La regola deve stare in un posto solo, `Fees`, e usarla chiunque mostri una commissione."
+    }
+  ]
+}

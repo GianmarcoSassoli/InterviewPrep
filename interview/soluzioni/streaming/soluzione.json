@@ -1,0 +1,52 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Il piano più grande si paga per tutto il mese",
+      "file": "src/main/java/com/streaming/service/PlanService.java",
+      "spiegazione": "Chi passa a un piano più grande paga la differenza solo per i giorni che mancano al rinnovo. Qui si pagava la differenza intera, giusta solo il primo giorno del mese: per questo i test passavano. Serve la proporzione tra i giorni rimasti e i trenta del mese."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Il piano più piccolo toglie subito gli schermi",
+      "file": "src/main/java/com/streaming/model/Account.java",
+      "spiegazione": "Il cambio verso il basso vale dal mese dopo, e `PlanService` lo faceva bene. Era `Account.screens` a guardare già il piano futuro, quindi gli schermi diminuivano la sera stessa. L’effetto si vede in `StreamService`, che è lontano dalla causa."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Il cambio già programmato non viene dimenticato",
+      "file": "src/main/java/com/streaming/service/PlanService.java",
+      "spiegazione": "Chi sceglie un piano più piccolo e poi uno più grande ha cambiato idea, ma `nextPlan` restava scritto: al rinnovo tornava quello piccolo. Ogni scelta nuova cancella quella precedente."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Un dispositivo spento conta per sempre",
+      "file": "src/main/java/com/streaming/service/StreamService.java",
+      "spiegazione": "Uno schermo usciva dal conto solo premendo stop. Chiudendo la custodia del tablet nessuno preme niente: smettono solo di arrivare i segnali, e nessuno guardava da quanto tempo. Uno schermo è attivo se l’ultimo segnale è recente. C’è una conseguenza facile da dimenticare: se il tablet si risveglia dopo che il suo posto è stato preso, il suo segnale deve rifare il controllo, altrimenti gli schermi diventano uno di troppo."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Lo stesso dispositivo occupa due posti",
+      "file": "src/main/java/com/streaming/service/StreamService.java",
+      "spiegazione": "Avviando un altro film sulla stessa TV, il primo restava aperto e contava come un altro schermo. Un dispositivo guarda una cosa sola: prima di controllare i posti si chiude quello che stava guardando."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Una notizia vecchia cancella quella nuova",
+      "file": "src/main/java/com/streaming/service/KeepWatchingService.java",
+      "spiegazione": "Un telefono senza rete manda più tardi quello che è successo prima. `save` riceveva l’ora in cui era successo, la salvava, ma non la confrontava: il punto della mattina sostituiva quello della sera e la serie tornava indietro. Si aggiorna solo se la notizia non è più vecchia di quella che c’è."
+    },
+    {
+      "ticket": 3,
+      "titolo": "I titoli di coda tengono il film nella lista",
+      "file": "src/main/java/com/streaming/service/KeepWatchingService.java",
+      "spiegazione": "Un film risultava finito solo all’ultimo minuto esatto, ma nessuno guarda i titoli di coda. Quando restano cinque minuti o meno va considerato finito: sparisce, oppure si passa all’episodio dopo."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Dopo l’ultimo episodio della stagione la serie sparisce",
+      "file": "src/main/java/com/streaming/service/KeepWatchingService.java",
+      "spiegazione": "Il prossimo episodio veniva cercato nella stessa stagione, con il numero più uno. Alla fine della stagione non c’è, e la serie usciva dalla lista. L’episodio seguente è quello dopo nell’elenco ordinato per stagione e numero."
+    }
+  ]
+}

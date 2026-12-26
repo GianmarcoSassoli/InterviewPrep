@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Cosa avevano fatto prima di annullare?",
+    "Cosa conta come una sola modifica quando si scrive?",
+    "Una sostituzione di tante parole si annulla in una volta?",
+    "Quando non deve più essere possibile ripetere?"
+  ],
+  "casi": [
+    {
+      "cartella": "cursore-spostato",
+      "caso": "chi scrive in un altro punto fa una modifica nuova"
+    },
+    {
+      "cartella": "sostituisci-tutto",
+      "caso": "una sostituzione di più parole si annulla in una volta"
+    },
+    {
+      "cartella": "ripeti-vecchio",
+      "caso": "dopo qualunque modifica nuova non c’è più niente da ripetere"
+    },
+    {
+      "cartella": "una-lettera",
+      "caso": "le lettere scritte di fila si annullano insieme"
+    }
+  ]
+}

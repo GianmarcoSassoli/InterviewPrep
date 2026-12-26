@@ -1,0 +1,25 @@
+{
+  "domande": [
+    "Cosa scrive esattamente sua madre?",
+    "Quando due scritture sono la stessa ricerca?",
+    "Quale delle due si mostra nella lista?"
+  ],
+  "casi": [
+    {
+      "cartella": "accenti",
+      "caso": "gli accenti non fanno differenza"
+    },
+    {
+      "cartella": "spazi",
+      "caso": "gli spazi in più non fanno differenza"
+    },
+    {
+      "cartella": "maiuscole",
+      "caso": "si possono digitare le maiuscole"
+    },
+    {
+      "cartella": "prima-scrittura",
+      "caso": "si mostra come è stata scritta la prima volta"
+    }
+  ]
+}

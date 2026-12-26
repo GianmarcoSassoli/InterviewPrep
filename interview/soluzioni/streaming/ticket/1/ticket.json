@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Quanto deve pagare chi passa a un piano più grande a metà mese?",
+    "Il piano più piccolo da quando vale?",
+    "Cosa succede fino ad allora, per esempio con gli schermi?",
+    "Se uno cambia idea prima del rinnovo, cosa vale?"
+  ],
+  "casi": [
+    {
+      "cartella": "giorni-rimasti",
+      "caso": "il piano più grande si paga solo per i giorni che restano"
+    },
+    {
+      "cartella": "schermi-subito",
+      "caso": "fino al rinnovo valgono gli schermi del piano vecchio"
+    },
+    {
+      "cartella": "piu-grande-dopo",
+      "caso": "passare a un piano più grande cancella quello più piccolo già scelto"
+    },
+    {
+      "cartella": "stesso-piano",
+      "caso": "scegliere di nuovo il proprio piano annulla il cambio"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Ogni quanto mandano una misura i sensori?",
+    "Cosa fanno quando la temperatura cambia in fretta?",
+    "Quanto deve contare ogni misura?",
+    "Da quale temperatura parte la notte, se la prima misura è di mattina?"
+  ],
+  "casi": [
+    {
+      "cartella": "tante-insieme",
+      "caso": "tante misure in poco tempo non pesano di più"
+    },
+    {
+      "cartella": "fino-a-mezzanotte",
+      "caso": "l’ultima misura vale fino a mezzanotte"
+    },
+    {
+      "cartella": "notte",
+      "caso": "la notte inizia con l’ultima misura del giorno prima"
+    },
+    {
+      "cartella": "giorno-vuoto",
+      "caso": "un giorno senza misure non ha una media"
+    }
+  ]
+}

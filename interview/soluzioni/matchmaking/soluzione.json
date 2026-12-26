@@ -1,0 +1,58 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Il primo che non trova un avversario ferma tutti",
+      "file": "src/main/java/com/matchmaking/service/MatchmakingService.java",
+      "spiegazione": "`runRound` parte da chi aspetta da più tempo. Se per lui non c’era nessuno del livello giusto, `break` usciva dal ciclo: anche gli altri restavano in sala, giro dopo giro. Bastava un giocatore fortissimo in cima alla lista. Con `continue` si passa al prossimo."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Chi aspetta da molto resta legato a chi è appena arrivato",
+      "file": "src/main/java/com/matchmaking/service/MatchmakingService.java",
+      "spiegazione": "Ogni minuto di attesa allarga la distanza accettata, ma `canPlay` prendeva la più stretta delle due. Chi aspettava da dieci minuti poteva giocare solo con chi aspettava da altrettanto. Conta la più larga: `Math.max`."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Due richieste insieme creano due posti in fila",
+      "file": "src/main/java/com/matchmaking/model/LobbyEntry.java",
+      "spiegazione": "`join` guarda se il giocatore è già in attesa e poi salva: due richieste nello stesso momento guardano prima che l’altra abbia salvato, e passano tutte e due. Con un solo clic alla volta non si vede mai. La garanzia deve darla il database con un vincolo unico sul giocatore; chi arriva secondo trova il vincolo e risponde con il posto già preso. Anche un blocco nel codice funziona, finché il server è uno solo."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Chi sta giocando può rimettersi in attesa",
+      "file": "src/main/java/com/matchmaking/service/LobbyService.java",
+      "spiegazione": "Nessuno controllava le partite in corso: chi premeva di nuovo durante la partita tornava in sala e il giro dopo gli dava un secondo avversario. Il controllo guarda solo le partite senza vincitore, così dopo la fine si può giocare ancora."
+    },
+    {
+      "ticket": 3,
+      "titolo": "La pagina prepara tutti i giocatori e poi ne mostra venti",
+      "file": "src/main/java/com/matchmaking/service/RankingService.java",
+      "spiegazione": "`page` leggeva tutti, calcolava posizione e vittorie di ognuno e solo alla fine tagliava la pagina. Con pochi amici non si nota, con migliaia sì. Ordine e taglio vanno fatti dal database, con `Pageable`."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Per ogni posizione si rileggono tutti i giocatori",
+      "file": "src/main/java/com/matchmaking/service/RankingService.java",
+      "spiegazione": "`positionOf` caricava l’intera tabella per contare chi ha più punti: per un giocatore va bene, dentro la classifica vuol dire rileggere tutti una volta per ogni riga. Basta contare con una query. Contare chi ha più punti tiene anche la regola dei pari merito e funziona su ogni pagina, a differenza di un numero progressivo."
+    },
+    {
+      "ticket": 4,
+      "titolo": "Lo stesso risultato vale due volte",
+      "file": "src/main/java/com/matchmaking/service/ResultService.java",
+      "spiegazione": "I telefoni dei due giocatori mandano entrambi il risultato e `report` spostava i punti ogni volta. Chi vinceva li prendeva doppi, e non protestava. Una partita con un vincitore è chiusa: lo stesso risultato si ignora, uno diverso si rifiuta con 409."
+    },
+    {
+      "ticket": 4,
+      "titolo": "I punti di chi perde si calcolano dopo aver cambiato quelli di chi vince",
+      "file": "src/main/java/com/matchmaking/service/ResultService.java",
+      "spiegazione": "Il secondo `forWin` leggeva il punteggio del vincitore già aumentato, quindi chi perdeva lasciava qualche punto in meno di quelli guadagnati dall’altro. I punti da spostare si calcolano una volta sola, prima di toccare i punteggi."
+    },
+    {
+      "ticket": 4,
+      "titolo": "Chi resta in partita non riceve niente",
+      "file": "src/main/java/com/matchmaking/service/ResultService.java",
+      "spiegazione": "`leave` toglieva i punti a chi abbandona ma non li dava all’avversario. Per il gioco un abbandono è una sconfitta come le altre: conviene passare dallo stesso metodo che chiude le partite, così vale anche la regola del risultato contato una volta."
+    }
+  ]
+}

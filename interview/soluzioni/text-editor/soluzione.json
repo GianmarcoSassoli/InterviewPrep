@@ -1,0 +1,22 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Lettere scritte in punti diversi diventano una sola modifica",
+      "file": "src/main/java/com/editor/TextEditor.java",
+      "spiegazione": "Le lettere scritte di fila si uniscono in una sola modifica, così “annulla” toglie una parola e non una lettera. Il controllo però guardava solo se erano due scritture, non se la seconda continuava dove finiva la prima. Dopo aver spostato il cursore, annullare toglieva il numero giusto di lettere ma nel punto sbagliato, e ripetere rimetteva insieme un testo mai scritto."
+    },
+    {
+      "ticket": 1,
+      "titolo": "“Sostituisci tutto” si annulla una parola alla volta",
+      "file": "src/main/java/com/editor/TextEditor.java",
+      "spiegazione": "Ogni parola sostituita era una modifica a sé: con dieci parole, un solo “annulla” ne sistemava una e lasciava un testo a metà. Per chi scrive è un’azione sola, quindi deve essere una modifica sola."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Dopo una cancellazione si può ancora ripetere il passato",
+      "file": "src/main/java/com/editor/TextEditor.java",
+      "spiegazione": "“Ripeti” ha senso solo se dopo “annulla” non è cambiato nulla. La lista si svuotava quando si scriveva, ma non quando si cancellava o si sostituiva: ripetendo, il vecchio pezzo entrava in un testo diverso, nel punto sbagliato. Svuotarla dove passano tutte le modifiche copre anche quelle che verranno."
+    }
+  ]
+}

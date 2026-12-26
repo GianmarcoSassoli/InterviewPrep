@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Quando il numero comincia a essere sbagliato, dopo cosa?",
+    "Cosa fa il camion con le bici?",
+    "Una bici guasta occupa un posto?",
+    "E una prenotata?"
+  ],
+  "casi": [
+    {
+      "cartella": "spostata",
+      "caso": "il camion libera il posto da cui prende la bici"
+    },
+    {
+      "cartella": "guasta",
+      "caso": "una bici guasta occupa il posto finché non viene portata via"
+    },
+    {
+      "cartella": "officina",
+      "caso": "portare una bici in officina libera il posto"
+    },
+    {
+      "cartella": "prenotata",
+      "caso": "una bici prenotata occupa ancora il suo posto"
+    }
+  ]
+}

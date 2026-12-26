@@ -2,10 +2,12 @@ import type {
   Contesto,
   InfoTerminale,
   MessaggioChat,
+  Modo,
   Notizia,
   Ordine,
   StatoSfida,
   StatoTest,
+  VistaAgent,
 } from '../../tipiInterview'
 import { Documenti } from './documenti'
 import { Schermo } from './schermo'
@@ -24,6 +26,8 @@ export interface StatoBanco {
   chat: MessaggioChat[]
   inArrivo: string | null
   rifiuto: string // perché l'ultima domanda all'AI non è partita
+  rifiutoPm: string // lo stesso, per il PM
+  agent: VistaAgent | null // null: sfida chatbot
   avviso: string
   tempo: { ms: number; scorre: boolean; ricevuto: number }
 }
@@ -41,6 +45,8 @@ const VUOTO: StatoBanco = {
   chat: [],
   inArrivo: null,
   rifiuto: '',
+  rifiutoPm: '',
+  agent: null,
   avviso: '',
   tempo: { ms: 0, scorre: false, ricevuto: 0 },
 }
@@ -141,7 +147,9 @@ export class Banco {
       case 'pezzo':
         return this.cambia({ inArrivo: (this.stato.inArrivo ?? '') + n.testo })
       case 'senza-risposta':
-        return this.cambia({ rifiuto: n.motivo })
+        return this.cambia(n.pm ? { rifiutoPm: n.motivo } : { rifiuto: n.motivo })
+      case 'agent':
+        return this.cambia({ agent: n.agent })
       case 'avviso':
         return this.cambia({ avviso: n.testo })
     }
@@ -221,9 +229,20 @@ export class Banco {
     }
   }
 
-  async chiedi(testo: string) {
+  async chiedi(testo: string, modo?: Modo) {
     this.cambia({ rifiuto: '' })
     await this.documenti.salvaTutto()
-    this.manda({ t: 'chiedi', testo, contesto: this.contesto() })
+    this.manda({ t: 'chiedi', testo, contesto: this.contesto(), modo })
+  }
+
+  chiediPm(testo: string) {
+    this.cambia({ rifiutoPm: '' })
+    this.manda({ t: 'chiedi-pm', testo })
+  }
+
+  /** Accetta o rifiuta la modifica proposta dall'agente. */
+  async decidi(id: string, accetta: boolean, motivo = '') {
+    await this.documenti.salvaTutto() // la modifica si applica al file com'è adesso
+    this.manda({ t: 'decidi', id, accetta, motivo })
   }
 }

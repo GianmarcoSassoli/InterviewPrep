@@ -1,0 +1,28 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Ogni iscrizione crea una persona nuova",
+      "file": "src/main/java/com/newsletter/service/SubscriptionService.java",
+      "spiegazione": "L’unico controllo cercava un iscritto già attivo con lo stesso identico testo. Una maiuscola o uno spazio bastavano per passare, e lo stesso valeva per chi premeva due volte prima di confermare: due righe, due link, due copie. Un indirizzo è una persona: si toglie ciò che non fa differenza, si cerca quella che c’è già in qualunque stato e si riusa. Il vincolo unico nel database lo garantisce."
+    },
+    {
+      "ticket": 2,
+      "titolo": "La spedizione è tutta o niente",
+      "file": "src/main/java/com/newsletter/service/SendingService.java",
+      "spiegazione": "I messaggi partivano uno alla volta, ma il fatto di averli spediti si scriveva solo alla fine, in una transazione unica. Un indirizzo rotto o un’interruzione cancellava tutto ciò che si sapeva, mentre le email erano già partite: premendo di nuovo si ricominciava da capo. Ogni consegna va registrata appena avviene, un errore non deve fermare gli altri, e una nuova spedizione salta chi l’ha già ricevuta."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Un vecchio link riporta dentro chi se n’è andato",
+      "file": "src/main/java/com/newsletter/service/SubscriptionService.java",
+      "spiegazione": "Il link di conferma metteva la persona tra gli attivi in qualunque momento. Molti programmi di posta aprono da soli i link dei messaggi, anche vecchi: chi se n’era andato tornava senza saperlo. Il link vale solo per chi sta aspettando di confermare; per chi è già attivo non cambia nulla, chi se n’è andato resta fuori."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Riceve anche chi non ha mai confermato",
+      "file": "src/main/java/com/newsletter/service/SendingService.java",
+      "spiegazione": "La lista dei lettori era “tutti tranne chi se n’è andato”, quindi comprendeva chi non aveva ancora aperto il link. Se qualcuno scrive l’indirizzo di un altro, quell’altro riceveva tutto. Meglio dire chi deve ricevere, cioè chi è attivo, che elencare chi escludere."
+    }
+  ]
+}

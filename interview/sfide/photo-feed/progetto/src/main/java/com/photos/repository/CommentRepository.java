@@ -1,0 +1,12 @@
+package com.photos.repository;
+
+import com.photos.model.Comment;
+import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface CommentRepository extends JpaRepository<Comment, Long> {
+
+    List<Comment> findByPhotoIdOrderById(long photoId);
+
+    void deleteByPhotoId(long photoId);
+}

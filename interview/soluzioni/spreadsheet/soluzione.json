@@ -1,0 +1,34 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Il cambiamento si ferma alla prima formula",
+      "file": "src/main/java/com/sheets/Sheet.java",
+      "spiegazione": "Ogni valore calcolato si tiene da parte, e quando una cella cambia si buttano i valori delle formule che la usano. Si buttavano solo quelli delle formule dirette: il totale dei totali restava vecchio. Serve ripetere il passo per ogni formula toccata, finché ce ne sono con un valore da buttare. Riaprendo il foglio non c’era niente da parte, per questo tornava giusto."
+    },
+    {
+      "ticket": 1,
+      "titolo": "I totali di una tabella seguono solo la prima colonna",
+      "file": "src/main/java/com/sheets/Range.java",
+      "spiegazione": "`Range.contains` controllava le righe ma, per le colonne, solo la prima. Con una lista su una colonna funziona, con un blocco come `A1:C9` le altre colonne non risultavano usate e il loro cambiamento non arrivava al totale. Il calcolo era giusto perché passa da `addresses`, che le colonne le guarda tutte."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Una formula che usa sé stessa non finisce mai",
+      "file": "src/main/java/com/sheets/Sheet.java",
+      "spiegazione": "Il totale messo in fondo comprendeva anche la propria cella: per calcolarlo serviva il suo valore, che serviva calcolare, e così via fino a esaurire la memoria delle chiamate. Si segnano le celle in corso di calcolo: se ne serve una già segnata, c’è un giro e si mostra `#LOOP`. La cella va tolta dai segni quando il calcolo finisce, altrimenti anche una cella usata due volte sembra un giro."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Una lista non si allunga quando la riga entra nel mezzo",
+      "file": "src/main/java/com/sheets/Range.java",
+      "spiegazione": "`Range.afterNewRow` spostava il blocco solo quando iniziava sotto la riga nuova. Se la riga entrava tra la prima e l’ultima, il blocco restava com’era e l’ultima cella finiva fuori. I due estremi vanno spostati ognuno per conto suo: così il blocco si allunga da solo."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Le formule sopra la riga nuova non vengono aggiornate",
+      "file": "src/main/java/com/sheets/Sheet.java",
+      "spiegazione": "`insertRow` riscriveva solo le formule delle celle che si spostano. Una formula che sta più in alto resta al suo posto, ma quello che usa si è mosso: un totale in cima alla pagina continuava a guardare le righe di prima. Vanno riscritte tutte."
+    }
+  ]
+}

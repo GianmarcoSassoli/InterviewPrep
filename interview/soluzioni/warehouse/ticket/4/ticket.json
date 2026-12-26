@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Quando si contano le scatole e quando si scrive il numero?",
+    "Cosa succede nel frattempo?",
+    "Se due persone contano lo stesso scaffale, quale numero vale?",
+    "Le scatole messe da parte per un ordine si contano?"
+  ],
+  "casi": [
+    {
+      "cartella": "nel-frattempo",
+      "caso": "le scatole uscite dopo il conteggio restano fuori"
+    },
+    {
+      "cartella": "piu-vecchio",
+      "caso": "un conteggio più vecchio non cancella quello più nuovo"
+    },
+    {
+      "cartella": "due-conteggi",
+      "caso": "il secondo conteggio tiene conto del primo"
+    },
+    {
+      "cartella": "storia",
+      "caso": "la differenza resta scritta tra i movimenti"
+    }
+  ]
+}

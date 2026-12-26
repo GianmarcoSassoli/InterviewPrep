@@ -1,4 +1,3 @@
-import { spawn } from 'node:child_process'
 import { type FSWatcher, watch } from 'node:fs'
 import { cp, readFile, rm, stat } from 'node:fs/promises'
 import { connect } from 'node:net'
@@ -18,10 +17,11 @@ import {
   type Soluzione,
   type StatoSfida,
   type StatoTest,
+  type VistaAgent,
 } from '../../src/tipiInterview.ts'
 import { scrivi } from '../salvaSuFile.ts'
-import { ambiente } from './ambiente.ts'
-import { chiedi, componi, trovaCitati } from './assistente.ts'
+import { componi, REGOLE, trovaCitati } from './assistente.ts'
+import { chiedi, HAIKU } from './claude.ts'
 import {
   copiaProgetto,
   daMostrare,
@@ -33,28 +33,24 @@ import {
   versioneDi,
 } from './file.ts'
 import { mappaDi, scriviMappa } from './mappa.ts'
+import { type ComandoTest, lanciaTest } from './maven.ts'
 import { leggiRapporti } from './rapporti.ts'
 import { Terminali } from './terminali.ts'
 
 /** interview/sfide/<id>/sfida.json */
-interface Descrizione {
+export interface Descrizione {
   titolo: string
   livello: Difficolta
   descrizione: string
   tecnologie: string[]
   anteprima: string | null // null: la sfida non ha interfaccia
   terminali: { nome: string; cartella: string }[]
-  test: {
-    cartella: string
-    comando: string
-    sorgenti: string // questi file, alla consegna, tornano quelli originali
-    rapporti: string
-    quanti: number
-  }
+  test: ComandoTest
+  ticket?: string[] // solo nelle sfide agent, nell'ordine in cui arrivano
 }
 
 /** interview/lavoro/<id>/sessione.json */
-interface Sessione {
+export interface Sessione {
   stato: Exclude<StatoSfida, 'nuova'>
   ms: number // tempo del cronometro
   chat: MessaggioChat[]
@@ -64,58 +60,60 @@ const NESSUN_TEST: StatoTest = { inCorso: false, quando: null, nonPartiti: false
 const TEST = 'test' // nome del terminale dei test
 const OGNI = 500 // ms tra un controllo e l'altro di terminali e test
 const SALVA_TEMPO = 5000
-const TEMPO_MASSIMO_CONSEGNA = 10 * 60_000
+
+/** Scrive in dati/interview.json una consegna riuscita e ne restituisce l'id. */
+export type Registra = (r: Omit<Risultato, 'id'>) => Promise<string>
+
+export interface Cartelle {
+  sfida: string
+  soluzione: string
+  lavoro: string
+}
+
+export interface RispostaInArrivo {
+  testo: string
+  interruttore: AbortController
+}
 
 /** Una sfida: il progetto su cui lavori, i terminali, il cronometro e la chat. */
 export class Sfida {
-  private sessione: Sessione | null = null
+  protected sessione: Sessione | null = null
   private pagine = new Set<WebSocket>()
   private terminali = new Terminali(
     (id, dati) => this.annuncia({ t: 'uscita', id, dati }),
     () => this.annuncia({ t: 'terminali', terminali: this.terminali.elenco() }),
   )
-  private test = NESSUN_TEST
+  protected test = NESSUN_TEST
   private prova: { id: string; dalle: number; partita: boolean } | null = null
   private acceso: number | null = null // da quando corre il cronometro
   private guardiano: FSWatcher | null = null
   private cambiati = new Set<string>()
-  private elenco: string[] = []
+  protected elenco: string[] = []
   private controllo: NodeJS.Timeout | null = null
-  private risposta: { testo: string; interruttore: AbortController } | null = null
+  protected risposta: RispostaInArrivo | null = null
   private consegnaInCorso = false
   private coda: Promise<unknown> = Promise.resolve()
 
-  private constructor(
-    private id: string,
-    private cartelle: { sfida: string; soluzione: string; lavoro: string },
-    private descrizione: Descrizione,
-    private registra: (r: Omit<Risultato, 'id'>) => Promise<void>,
+  constructor(
+    protected id: string,
+    protected cartelle: Cartelle,
+    protected descrizione: Descrizione,
+    protected registra: Registra,
   ) {}
 
-  static async apri(
-    radice: string,
-    id: string,
-    registra: (r: Omit<Risultato, 'id'>) => Promise<void>,
-  ) {
-    const cartelle = {
-      sfida: join(radice, 'sfide', id),
-      soluzione: join(radice, 'soluzioni', id),
-      lavoro: join(radice, 'lavoro', id),
-    }
-    const descrizione = JSON.parse(await readFile(join(cartelle.sfida, 'sfida.json'), 'utf8'))
-    const sfida = new Sfida(id, cartelle, descrizione, registra)
-    const salvata = await leggiSeEsiste(sfida.fileSessione)
-    if (salvata) sfida.sessione = JSON.parse(salvata)
-    return sfida
+  /** Riprende la prova salvata, se c'è. */
+  async carica() {
+    const salvata = await leggiSeEsiste(this.fileSessione)
+    if (salvata) this.sessione = JSON.parse(salvata)
   }
 
-  private get progetto() {
+  protected get progetto() {
     return join(this.cartelle.lavoro, 'progetto')
   }
-  private get partenza() {
+  protected get partenza() {
     return join(this.cartelle.sfida, 'progetto')
   }
-  private get fileSessione() {
+  protected get fileSessione() {
     return join(this.cartelle.lavoro, 'sessione.json')
   }
 
@@ -123,21 +121,39 @@ export class Sfida {
     const { titolo, livello, descrizione, tecnologie } = this.descrizione
     return {
       id: this.id,
+      modalita: 'chatbot',
       titolo,
       livello,
       descrizione,
       tecnologie,
       stato: this.sessione?.stato ?? 'nuova',
       secondi: Math.floor(this.ms() / 1000),
+      ticket: null,
     }
   }
+
+  // ---------- Ciò che cambia nelle sfide agent ----------
+
+  protected nuovaSessione(): Sessione {
+    return { stato: 'in-corso', ms: 0, chat: [] }
+  }
+  /** Ferma ciò che l'AI sta facendo. */
+  protected fermaAi() {
+    this.risposta?.interruttore.abort()
+    this.risposta = null
+  }
+  protected vista(): VistaAgent | null {
+    return null
+  }
+  protected async suNuovaProva() {}
+  protected suFileCambiati(_percorsi: string[]) {}
+  protected suTestFiniti(_test: StatoTest) {}
 
   // ---------- Inizio, fine e cronometro ----------
 
   /** Crea una copia pulita del progetto e azzera chat e cronometro. */
   async ricomincia() {
-    this.risposta?.interruttore.abort()
-    this.risposta = null
+    this.fermaAi()
     this.terminali.chiudiTutti()
     this.smettiDiGuardare()
     this.prova = null
@@ -145,7 +161,8 @@ export class Sfida {
     // I programmi appena chiusi possono scrivere ancora per un attimo.
     await rm(this.cartelle.lavoro, { recursive: true, force: true, maxRetries: 10 })
     await copiaProgetto(this.partenza, this.progetto)
-    this.sessione = { stato: 'in-corso', ms: 0, chat: [] }
+    this.sessione = this.nuovaSessione()
+    await this.suNuovaProva()
     this.acceso = this.pagine.size > 0 ? performance.now() : null
     await this.salva()
     if (this.pagine.size > 0) await this.prepara()
@@ -160,30 +177,30 @@ export class Sfida {
     if (this.sessione?.stato === 'in-corso') await this.chiudi('arresa', this.ms())
   }
 
-  private ms() {
+  protected ms() {
     const corre = this.acceso === null ? 0 : performance.now() - this.acceso
     return (this.sessione?.ms ?? 0) + corre
   }
 
-  private accendi() {
+  protected accendi() {
     if (this.sessione?.stato === 'in-corso' && this.acceso === null) this.acceso = performance.now()
   }
 
-  private spegni() {
+  protected spegni() {
     if (this.sessione) this.sessione.ms = this.ms()
     this.acceso = null
   }
 
-  private async chiudi(stato: 'risolta' | 'arresa', ms: number) {
+  protected async chiudi(stato: 'risolta' | 'arresa' | 'finita', ms: number) {
     this.acceso = null
-    this.sessione = { ...this.sessione!, stato, ms }
+    Object.assign(this.sessione!, { stato, ms })
     await this.salva()
     this.annuncia({ t: 'stato', stato })
     this.annuncia({ t: 'tempo', ms, scorre: false })
   }
 
   /** Scrive sessione.json. Una scrittura alla volta. */
-  private salva() {
+  protected salva() {
     const turno = this.coda.then(async () => {
       if (!this.sessione) return
       const dati = { ...this.sessione, ms: Math.round(this.ms()) }
@@ -195,12 +212,12 @@ export class Sfida {
 
   // ---------- Pagine collegate ----------
 
-  private annuncia(notizia: Notizia) {
+  protected annuncia(notizia: Notizia) {
     const testo = JSON.stringify(notizia)
     for (const pagina of this.pagine) pagina.send(testo)
   }
 
-  private avvisa(testo: string) {
+  protected avvisa(testo: string) {
     this.annuncia({ t: 'avviso', testo })
   }
 
@@ -231,7 +248,7 @@ export class Sfida {
   }
 
   /** Prima di mostrare la sfida: file, risultati dei test e terminali pronti. */
-  private async prepara() {
+  protected async prepara() {
     this.elenco = await elencoFile(this.progetto)
     await this.aggiornaTest()
     this.guarda()
@@ -242,7 +259,7 @@ export class Sfida {
     }
   }
 
-  private presenta(pagina: WebSocket) {
+  protected presenta(pagina: WebSocket) {
     if (!this.sessione) return
     const manda = (notizia: Notizia) => pagina.send(JSON.stringify(notizia))
     void readFile(join(this.partenza, 'README.md'), 'utf8').then((readme) => {
@@ -258,6 +275,7 @@ export class Sfida {
         test: this.test,
         chat: this.sessione!.chat,
         inArrivo: this.risposta?.testo ?? null,
+        agent: this.vista(),
       })
       for (const { id, uscita } of this.terminali.uscite()) {
         manda({ t: 'uscita', id, dati: uscita, daCapo: true })
@@ -265,7 +283,7 @@ export class Sfida {
     })
   }
 
-  private esegui(ordine: Ordine) {
+  protected esegui(ordine: Ordine) {
     switch (ordine.t) {
       case 'apri':
         this.terminali.apri(this.terminali.nomeLibero(), this.progetto)
@@ -288,13 +306,15 @@ export class Sfida {
       case 'ferma':
         this.risposta?.interruttore.abort()
         break
+      default:
+        throw new Error('Questa sfida non ha questa azione.')
     }
   }
 
   // ---------- File ----------
 
   /** Segue il progetto sul disco e i terminali, finché c'è una pagina aperta. */
-  private guarda() {
+  protected guarda() {
     if (this.guardiano) return
     this.guardiano = watch(this.progetto, { recursive: true }, (_, nome) => {
       const percorso = nome?.split(sep).join('/')
@@ -314,7 +334,7 @@ export class Sfida {
     }, OGNI)
   }
 
-  private smettiDiGuardare() {
+  protected smettiDiGuardare() {
     this.guardiano?.close()
     this.guardiano = null
     if (this.controllo) clearInterval(this.controllo)
@@ -322,7 +342,7 @@ export class Sfida {
     this.cambiati.clear()
   }
 
-  private async raccontaCambiati() {
+  protected async raccontaCambiati() {
     const percorsi = [...this.cambiati]
     this.cambiati.clear()
     const elenco = await elencoFile(this.progetto).catch(() => this.elenco)
@@ -337,6 +357,7 @@ export class Sfida {
       }),
     )
     this.annuncia({ t: 'cambiati', file })
+    this.suFileCambiati(percorsi)
   }
 
   leggi(percorso: string) {
@@ -364,7 +385,7 @@ export class Sfida {
 
   // ---------- Test ----------
 
-  private async avviaTest() {
+  protected async avviaTest() {
     const { cartella, comando, rapporti } = this.descrizione.test
     this.terminali.controlla()
     const aperto = this.terminali.perNome(TEST)
@@ -382,7 +403,7 @@ export class Sfida {
   }
 
   /** Aggiorna i risultati quando Maven scrive nuovi rapporti, anche se lanci i test a mano. */
-  private async seguiTest() {
+  protected async seguiTest() {
     if (this.prova) {
       const terminale = this.terminali.elenco().find((t) => t.id === this.prova!.id)
       if (terminale?.occupato) this.prova.partita = true
@@ -392,7 +413,7 @@ export class Sfida {
     await this.aggiornaTest()
   }
 
-  private async aggiornaTest() {
+  protected async aggiornaTest() {
     const letti = await leggiRapporti(join(this.progetto, this.descrizione.test.rapporti)).catch(
       () => null,
     )
@@ -405,8 +426,10 @@ export class Sfida {
       prove: letti?.prove ?? [],
     }
     if (JSON.stringify(test) === JSON.stringify(this.test)) return
+    const nuovi = test.quando !== null && test.quando !== this.test.quando
     this.test = test
     this.annuncia({ t: 'test', test })
+    if (nuovi) this.suTestFiniti(test)
   }
 
   /**
@@ -419,15 +442,14 @@ export class Sfida {
     this.consegnaInCorso = true
     const ms = this.ms()
     const sessione = this.sessione
-    const { cartella, comando, sorgenti, rapporti, quanti } = this.descrizione.test
+    const { test } = this.descrizione
     const copia = join(this.cartelle.lavoro, 'consegna')
     try {
-      await copiaProgetto(join(this.progetto, cartella), join(copia, cartella))
-      await rm(join(copia, sorgenti), { recursive: true, force: true })
-      await cp(join(this.partenza, sorgenti), join(copia, sorgenti), { recursive: true })
-      const log = await lancia(comando, join(copia, cartella))
-      const prove = (await leggiRapporti(join(copia, rapporti)))?.prove ?? []
-      const riuscita = prove.length === quanti && prove.every((p) => p.passata)
+      await copiaProgetto(join(this.progetto, test.cartella), join(copia, test.cartella))
+      await rm(join(copia, test.sorgenti), { recursive: true, force: true })
+      await cp(join(this.partenza, test.sorgenti), join(copia, test.sorgenti), { recursive: true })
+      const { prove, errore } = await lanciaTest(copia, test)
+      const riuscita = prove.length === test.quanti && prove.every((p) => p.passata)
       const secondi = Math.floor(ms / 1000)
       // Se nel frattempo hai ricominciato, questa consegna non conta più.
       if (riuscita && this.sessione === sessione) {
@@ -440,7 +462,7 @@ export class Sfida {
         })
         await this.chiudi('risolta', ms)
       }
-      return { riuscita, secondi, prove, errore: prove.length === 0 ? motivo(log, copia) : '' }
+      return { riuscita, secondi, prove, errore }
     } finally {
       this.consegnaInCorso = false
       await rm(copia, { recursive: true, force: true }).catch(() => {})
@@ -450,12 +472,31 @@ export class Sfida {
   // ---------- Assistente ----------
 
   /** Il testo di un file per l'AI. Il README è quello che vedi nella pagina. */
-  private async codice(percorso: string) {
+  protected async codice(percorso: string) {
     const radice = percorso === 'README.md' ? this.partenza : this.progetto
     return (await leggiSeEsiste(dentro(radice, percorso))) ?? ''
   }
 
-  private async rispondi({ testo, contesto }: Extract<Ordine, { t: 'chiedi' }>) {
+  /** Tutto ciò che l'AI legge insieme alla tua domanda. */
+  protected async preparaMessaggio(
+    { testo, contesto }: Extract<Ordine, { t: 'chiedi' }>,
+    chat: MessaggioChat[],
+  ) {
+    const citati = trovaCitati(testo, ['README.md', ...this.elenco])
+    const leggiTutti = (nomi: string[]) =>
+      Promise.all(nomi.map(async (percorso) => ({ percorso, testo: await this.codice(percorso) })))
+    const { file, altri } = contesto
+    return componi({
+      mappa: scriviMappa(mappaDi(await leggiTutti(this.elenco))),
+      chat,
+      domanda: testo,
+      contesto,
+      aperti: await leggiTutti([...(file ? [file.percorso] : []), ...altri.slice(-ALTRI_APERTI)]),
+      citati: await leggiTutti(citati),
+    })
+  }
+
+  protected async rispondi(ordine: Extract<Ordine, { t: 'chiedi' }>) {
     const { sessione } = this
     if (!sessione || this.risposta) return
     const prima = sessione.chat
@@ -463,24 +504,18 @@ export class Sfida {
     const mostra = () =>
       this.annuncia({ t: 'chat', chat: sessione.chat, inArrivo: this.risposta?.testo ?? null })
     try {
-      const percorsi = trovaCitati(testo, ['README.md', ...this.elenco])
       this.risposta = risposta
-      sessione.chat = [...prima, { da: 'tu', testo }]
+      sessione.chat = [...prima, { da: 'tu', testo: ordine.testo }]
       mostra()
-      const leggiTutti = (nomi: string[]) =>
-        Promise.all(nomi.map(async (percorso) => ({ percorso, testo: await this.codice(percorso) })))
-      const { file, altri } = contesto
-      const messaggio = componi({
-        mappa: scriviMappa(mappaDi(await leggiTutti(this.elenco))),
-        chat: prima,
-        domanda: testo,
-        contesto,
-        aperti: await leggiTutti([...(file ? [file.percorso] : []), ...altri.slice(-ALTRI_APERTI)]),
-        citati: await leggiTutti(percorsi),
-      })
-      const finale = await chiedi(messaggio, risposta.interruttore, (pezzo) => {
-        risposta.testo += pezzo
-        if (this.sessione === sessione) this.annuncia({ t: 'pezzo', testo: pezzo })
+      const finale = await chiedi({
+        modello: HAIKU,
+        regole: REGOLE,
+        messaggio: await this.preparaMessaggio(ordine, prima),
+        interruttore: risposta.interruttore,
+        suPezzo: (pezzo) => {
+          risposta.testo += pezzo
+          if (this.sessione === sessione) this.annuncia({ t: 'pezzo', testo: pezzo })
+        },
       })
       if (finale) sessione.chat = [...sessione.chat, { da: 'ai', testo: finale }]
     } catch (errore) {
@@ -516,12 +551,12 @@ export class Sfida {
     }
     // Prima i file con un bug.
     confronti.sort((a, b) => Number(b.riferimento !== null) - Number(a.riferimento !== null))
-    return { titolo: this.descrizione.titolo, bug, confronti }
+    return { titolo: this.descrizione.titolo, ticket: this.descrizione.ticket ?? [], bug, confronti }
   }
 
   /** Il server si chiude: ferma i programmi nei terminali e salva il tempo. */
   async spegniTutto() {
-    this.risposta?.interruttore.abort()
+    this.fermaAi()
     this.terminali.chiudiTutti()
     this.smettiDiGuardare()
     this.spegni()
@@ -532,32 +567,4 @@ export class Sfida {
   async verifica() {
     if (this.sessione && !(await stat(this.progetto).catch(() => null))) this.sessione = null
   }
-}
-
-/** Esegue un comando fino alla fine e ne restituisce il log. */
-function lancia(comando: string, cartella: string): Promise<string> {
-  const [programma, ...argomenti] = comando.split(' ')
-  return new Promise((ok, no) => {
-    const processo = spawn(programma, argomenti, {
-      cwd: cartella,
-      env: ambiente(),
-      timeout: TEMPO_MASSIMO_CONSEGNA,
-    })
-    let log = ''
-    const aggiungi = (dati: Buffer) => (log += dati)
-    processo.stdout.on('data', aggiungi)
-    processo.stderr.on('data', aggiungi)
-    processo.on('error', no)
-    processo.on('close', () => ok(log))
-  })
-}
-
-/** Dal log di Maven, perché i test non sono partiti: di solito il codice non compila. */
-function motivo(log: string, cartella: string) {
-  const righe = log
-    .replaceAll(cartella + sep, '')
-    .split('\n')
-    .filter((r) => /^\[ERROR\] (?!COMPILATION ERROR|Failed to execute|->|\[Help)\S/.test(r))
-    .map((r) => r.slice(8))
-  return righe.slice(0, 6).join('\n') || log.trim().split('\n').slice(-6).join('\n')
 }

@@ -5,10 +5,9 @@ target
 *.log
 *.tsbuildinfo
 
-# I miei dati: progressi, interview, copie di backup
+# I miei dati: progressi e interview
 /dati/
 /interview/lavoro/
-interview-prep-*.json
 import-iniziale.json
 
 # Accessi e chiavi

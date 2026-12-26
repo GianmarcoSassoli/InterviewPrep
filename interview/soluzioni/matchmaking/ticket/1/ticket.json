@@ -1,0 +1,27 @@
+{
+  "domande": [
+    "Quali partite sarebbero dovute partire e non sono partite?",
+    "Quanto possono essere lontani di livello due giocatori?",
+    "Aspettare di più cambia qualcosa? Vale quello che aspetta di più o di meno?",
+    "Chi viene servito per primo?",
+    "C’è una distanza massima?"
+  ],
+  "casi": [
+    {
+      "cartella": "ferma-tutti",
+      "caso": "nello stesso giro partono tutte le partite possibili, anche se il primo della fila non trova nessuno"
+    },
+    {
+      "cartella": "distanza-stretta",
+      "caso": "chi aspetta da molto può giocare con chi è appena arrivato"
+    },
+    {
+      "cartella": "senza-limite",
+      "caso": "la distanza ha un massimo, anche dopo una lunga attesa"
+    },
+    {
+      "cartella": "ultimo-arrivato",
+      "caso": "sceglie per primo chi aspetta da più tempo"
+    }
+  ]
+}

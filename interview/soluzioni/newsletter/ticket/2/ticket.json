@@ -1,0 +1,21 @@
+{
+  "domande": [
+    "Cosa è andato storto giovedì, a metà spedizione?",
+    "Se un indirizzo non funziona, gli altri devono ricevere lo stesso?",
+    "Premendo di nuovo Send, chi deve ricevere?"
+  ],
+  "casi": [
+    {
+      "cartella": "indirizzo-rotto",
+      "caso": "un indirizzo che non funziona non ferma gli altri"
+    },
+    {
+      "cartella": "solo-chi-manca",
+      "caso": "spedendo di nuovo arriva solo a chi manca"
+    },
+    {
+      "cartella": "interruzione",
+      "caso": "dopo un’interruzione improvvisa si riparte da dove si era arrivati"
+    }
+  ]
+}

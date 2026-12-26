@@ -1,0 +1,21 @@
+{
+  "domande": [
+    "Quante scatole c’erano e quante ne volevano i due negozi?",
+    "Un ordine si può accettare in parte?",
+    "Cosa c’era nell’ordine che ha dato errore?"
+  ],
+  "casi": [
+    {
+      "cartella": "ultime-scatole",
+      "caso": "due ordini nello stesso momento non ricevono le stesse scatole"
+    },
+    {
+      "cartella": "incrociati",
+      "caso": "ordini con gli stessi prodotti in ordine diverso non si bloccano"
+    },
+    {
+      "cartella": "tutto-o-niente",
+      "caso": "se manca un prodotto, l’ordine non prende nulla"
+    }
+  ]
+}

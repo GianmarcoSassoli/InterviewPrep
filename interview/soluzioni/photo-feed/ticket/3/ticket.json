@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Chi è bloccato cosa può ancora vedere?",
+    "Vale in tutte e due le direzioni?",
+    "E i commenti sotto le foto degli altri?",
+    "Dopo lo sblocco si torna a seguirsi?"
+  ],
+  "casi": [
+    {
+      "cartella": "altra-direzione",
+      "caso": "chi è bloccato non vede più niente dell’altra persona"
+    },
+    {
+      "cartella": "commenti",
+      "caso": "i due non si leggono nemmeno sotto le foto degli altri"
+    },
+    {
+      "cartella": "segue-di-nuovo",
+      "caso": "chi è bloccato non può seguire di nuovo"
+    },
+    {
+      "cartella": "sblocco",
+      "caso": "dopo lo sblocco nessuno segue l’altro da solo"
+    }
+  ]
+}

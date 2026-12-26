@@ -1,0 +1,25 @@
+{
+  "domande": [
+    "Allo stesso prezzo, chi viene servito per primo?",
+    "Se un ordine viene servito solo in parte, tiene il suo posto?",
+    "Se qualcuno cambia la quantità di un ordine in fila, tiene il suo posto?"
+  ],
+  "casi": [
+    {
+      "cartella": "venditori-stesso-prezzo",
+      "caso": "due venditori allo stesso prezzo, passa prima chi è arrivato prima"
+    },
+    {
+      "cartella": "servito-in-parte",
+      "caso": "un ordine servito solo in parte tiene il suo posto"
+    },
+    {
+      "cartella": "chiede-meno",
+      "caso": "chi abbassa la quantità tiene il suo posto"
+    },
+    {
+      "cartella": "chiede-di-piu",
+      "caso": "chi aumenta la quantità va dietro a chi ha lo stesso prezzo"
+    }
+  ]
+}

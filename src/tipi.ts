@@ -89,7 +89,6 @@ export interface Dati {
   versioneSchema: number
   revisione: number // cresce di 1 a ogni salvataggio
   salvatoIl: string // data e ora ISO
-  ultimoBackup: string | null
   stati: Stato[]
   tentativi: Tentativo[] // dal più vecchio al più recente
   bozze: Bozza[]

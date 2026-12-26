@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Quando deve cambiare direzione?",
+    "Chi vuole scendere deve essere preso mentre l’ascensore sale?",
+    "E se le porte si aprono lo stesso a quel piano, chi va dall’altra parte cosa fa?",
+    "Quante volte si aprono le porte se qualcuno scende e qualcuno sale allo stesso piano?"
+  ],
+  "casi": [
+    {
+      "cartella": "il-piu-vicino",
+      "caso": "finisce la corsa in una direzione prima di tornare indietro"
+    },
+    {
+      "cartella": "altra-direzione",
+      "caso": "non si ferma per chi va dalla parte opposta"
+    },
+    {
+      "cartella": "dimenticato",
+      "caso": "chi va dalla parte opposta viene preso al ritorno"
+    },
+    {
+      "cartella": "porte-due-volte",
+      "caso": "le porte si aprono una volta sola per chi scende e chi sale"
+    }
+  ]
+}

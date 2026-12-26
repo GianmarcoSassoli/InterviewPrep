@@ -1,0 +1,21 @@
+{
+  "domande": [
+    "Quanti rimborsi sono stati fatti su quel pagamento, e di quanto?",
+    "Qual è il massimo che si può restituire?",
+    "I rimborsi erano arrivati nello stesso momento?"
+  ],
+  "casi": [
+    {
+      "cartella": "somma",
+      "caso": "tutti i rimborsi insieme non superano il pagamento"
+    },
+    {
+      "cartella": "contemporanei",
+      "caso": "due rimborsi nello stesso momento"
+    },
+    {
+      "cartella": "fino-in-fondo",
+      "caso": "si può restituire tutto, fino all’ultimo centesimo"
+    }
+  ]
+}

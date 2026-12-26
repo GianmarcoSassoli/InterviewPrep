@@ -1,0 +1,22 @@
+{
+  "domande": [
+    "Cosa cambia per il cliente quando una società cambia le azioni?",
+    "Vale anche per gli avvisi che hanno già scritto?",
+    "Come si arrotonda il nuovo prezzo?",
+    "Quali altri cambi possono fare le società?"
+  ],
+  "casi": [
+    {
+      "cartella": "gia-partiti",
+      "caso": "anche gli avvisi già partiti seguono il cambio di azioni"
+    },
+    {
+      "cartella": "azioni-vecchie",
+      "caso": "cambi diversi da “una diventa tante”, come due in tre o quattro in una"
+    },
+    {
+      "cartella": "centesimi",
+      "caso": "il prezzo nuovo si arrotonda al centesimo più vicino"
+    }
+  ]
+}

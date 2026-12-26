@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Una persona quante volte può contare?",
+    "Cosa succede se si preme due volte?",
+    "E se si toglie un “mi piace” mai messo?",
+    "E se tante persone premono nello stesso secondo?"
+  ],
+  "casi": [
+    {
+      "cartella": "due-volte",
+      "caso": "una persona conta una volta sola"
+    },
+    {
+      "cartella": "senza-averlo-messo",
+      "caso": "chi non ha messo “mi piace” non può toglierlo agli altri"
+    },
+    {
+      "cartella": "tanti-insieme",
+      "caso": "contano tutti, anche nello stesso secondo"
+    },
+    {
+      "cartella": "stessa-persona-insieme",
+      "caso": "la stessa persona da due telefoni conta una volta sola"
+    }
+  ]
+}

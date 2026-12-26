@@ -1,0 +1,21 @@
+{
+  "domande": [
+    "Cosa vuol dire popolare: tante ricerche o tante persone?",
+    "Chi è già nella lista deve salire?",
+    "Quanti suggerimenti si mostrano, e a parità chi viene prima?"
+  ],
+  "casi": [
+    {
+      "cartella": "sale",
+      "caso": "una frase già presente sale quando diventa popolare"
+    },
+    {
+      "cartella": "stessa-persona",
+      "caso": "la stessa persona conta una volta"
+    },
+    {
+      "cartella": "lista-piena",
+      "caso": "una frase nuova può entrare in una lista già piena"
+    }
+  ]
+}

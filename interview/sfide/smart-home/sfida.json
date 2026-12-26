@@ -1,0 +1,28 @@
+{
+  "titolo": "Smart Home",
+  "livello": "M",
+  "descrizione": "Una casa che si gestisce da sola: luci che seguono le persone, riscaldamento e scene come “Movie”. Tre ticket su cose che si accendono e si spengono al momento sbagliato.",
+  "tecnologie": [
+    "Java 21",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 12
+  },
+  "ticket": [
+    "My mother says that the light in the hall goes off while she is still there looking for her keys. We told her it stays on for five minutes, and she says it is much less. I timed it and it was exactly five minutes, so maybe the sensor is old. Please have a look before I buy a new one.",
+    "The heating in the living room starts and stops all evening, and you can hear it from the bedroom. My husband wants to call somebody to repair it. And last week it was running with a window open, which is like burning money.",
+    "After the film the living room stays dark. When my daughter starts the film it always happens, when I do it, never. And sometimes a lamp that we turned off on purpose comes back on. Can you sort this out?"
+  ]
+}

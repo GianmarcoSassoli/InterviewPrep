@@ -1,0 +1,26 @@
+{
+  "titolo": "Text Editor",
+  "livello": "E",
+  "descrizione": "Il cuore di un’app per scrivere: testo, cursore, annulla e ripeti. Un solo file Java e un ticket con più di una causa.",
+  "tecnologie": [
+    "Java 21",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 9
+  },
+  "ticket": [
+    "People do not trust the back button any more, the one that takes back a mistake. Most of the time it works, but now and then they press it and find a text they have never written. A writer lost half a page and is very angry. Can you make it safe?"
+  ]
+}

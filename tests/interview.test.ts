@@ -1,34 +1,24 @@
-import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
-import { createServer, type Server } from 'node:http'
-import type { AddressInfo } from 'node:net'
+import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { WebSocket } from 'ws'
 import { componi, trovaCitati } from '../server/interview/assistente'
 import { dentro, elencoFile, leggiFile, salvaFile } from '../server/interview/file'
-import { creaInterview, paginaDellApp } from '../server/interview/index'
+import { paginaDellApp } from '../server/interview/index'
 import { mappaDi, scriviMappa } from '../server/interview/mappa'
 import { leggiRapporto } from '../server/interview/rapporti'
-import { leggiBackup, creaBackup } from '../src/db/backup'
 import { alberoDi } from '../src/logica/albero'
 import { differenze, punti } from '../src/logica/differenze'
 import { leggiRisultati, tempo } from '../src/logica/risultati'
-import type { EsitoConsegna, Notizia, Ordine, Risultato } from '../src/tipiInterview'
-import { datiProva } from './datiProva'
+import type { EsitoConsegna, Risultato } from '../src/tipiInterview'
+import { crea, ServerProva } from './serverProva'
 
 let cartella: string
 beforeEach(async () => {
   cartella = await realpath(await mkdtemp(join(tmpdir(), 'interview-')))
 })
 afterEach(() => rm(cartella, { recursive: true, force: true, maxRetries: 10 }))
-
-async function crea(file: Record<string, string>, radice = cartella) {
-  for (const [percorso, testo] of Object.entries(file)) {
-    await mkdir(dirname(join(radice, percorso)), { recursive: true })
-    await writeFile(join(radice, percorso), testo)
-  }
-}
 
 describe('file del progetto', () => {
   it('non si esce dalla cartella', () => {
@@ -38,13 +28,13 @@ describe('file del progetto', () => {
     }
   })
   it("l'elenco salta README, file nascosti e cartelle generate", async () => {
-    await crea({ 'README.md': '', 'a/README.md': '', '.git/x': '', 'a/target/x': '', 'a/B.java': '' })
+    await crea({ 'README.md': '', 'a/README.md': '', '.git/x': '', 'a/target/x': '', 'a/B.java': '' }, cartella)
     expect(await elencoFile(cartella)).toEqual(['a/B.java', 'a/README.md'])
   })
   it('una modifica fatta fuori non viene sovrascritta', async () => {
-    await crea({ 'A.java': 'uno' })
+    await crea({ 'A.java': 'uno' }, cartella)
     const { versione } = await leggiFile(cartella, 'A.java')
-    await crea({ 'A.java': 'da Eclipse' })
+    await crea({ 'A.java': 'da Eclipse' }, cartella)
     expect(await salvaFile(cartella, 'A.java', 'mio', versione)).toBeNull()
     expect((await leggiFile(cartella, 'A.java')).testo).toBe('da Eclipse')
     const nuova = (await leggiFile(cartella, 'A.java')).versione
@@ -221,13 +211,9 @@ describe('risultati', () => {
   it('scrive il tempo', () => {
     expect([5, 767, 2292, 3909].map(tempo)).toEqual(['00:05', '12:47', '38:12', '1:05:09'])
   })
-  it('entrano nel backup, che resta valido anche senza', () => {
-    const backup = creaBackup(datiProva(), [riga])
-    expect(leggiBackup(JSON.stringify(backup)).interview).toEqual([riga])
-    const { interview: _, ...vecchio } = backup
-    expect(leggiBackup(JSON.stringify(vecchio)).interview).toBeUndefined()
-    const rotto = { ...backup, interview: [{ ...riga, secondi: -1 }] }
-    expect(() => leggiBackup(JSON.stringify(rotto))).toThrow('Riga 1')
+  it('se il file è rovinato lo dice', () => {
+    expect(leggiRisultati([riga])).toEqual([riga])
+    expect(() => leggiRisultati([{ ...riga, secondi: -1 }])).toThrow('Riga 1')
     expect(() => leggiRisultati({})).toThrow('elenco')
   })
 })
@@ -275,76 +261,26 @@ echo "<testcase name=\\"va\\" classname=\\"FintoTest\\">$esito</testcase>" > tar
 }
 
 describe('una sfida dall’inizio alla fine', () => {
-  let server: Server
-  let base: string
-  let interview: ReturnType<typeof creaInterview>
-  const risultati = () => join(cartella, 'dati/interview.json')
+  let server: ServerProva
   const lavoro = (f: string) => join(cartella, 'lavoro/finta/progetto', f)
+  const pagina = () => server.pagina('finta')
+  const chiama: ServerProva['chiama'] = (...dati) => server.chiama(...dati)
 
-  async function accendi() {
-    interview = creaInterview(cartella, risultati())
-    server = createServer((rq, rs) => {
-      rq.url = rq.url!.replace('/api/interview', '') // come fa Vite
-      void interview.gestisci(rq, rs)
-    })
-    server.on('upgrade', interview.collega)
-    await new Promise<void>((ok) => server.listen(0, '127.0.0.1', ok))
-    base = `127.0.0.1:${(server.address() as AddressInfo).port}`
-  }
-  async function spegni() {
-    await interview.chiudi()
-    server.closeAllConnections()
-    server.close()
-  }
   beforeEach(async () => {
-    await crea(SFIDA)
-    await accendi()
+    await crea(SFIDA, cartella)
+    server = new ServerProva(cartella)
+    await server.accendi()
   })
-  afterEach(spegni)
-
-  async function chiama<T>(metodo: string, percorso: string, dati?: unknown) {
-    const r = await fetch(`http://${base}/api/interview/${percorso}`, {
-      method: metodo,
-      headers: { Origin: `http://${base}` },
-      body: dati === undefined ? undefined : JSON.stringify(dati),
-    })
-    return { codice: r.status, corpo: (await r.json()) as T }
-  }
+  afterEach(() => server.spegni())
 
   it('elenca le sfide dalla più facile alla più difficile', async () => {
     const finta = JSON.parse(SFIDA['sfide/finta/sfida.json'])
     for (const [id, livello] of [['a', 'H'], ['b', 'E'], ['c', 'M']]) {
-      await crea({ [`sfide/${id}/sfida.json`]: JSON.stringify({ ...finta, titolo: id, livello }) })
+      await crea({ [`sfide/${id}/sfida.json`]: JSON.stringify({ ...finta, titolo: id, livello }) }, cartella)
     }
     const { corpo } = await chiama<{ titolo: string }[]>('GET', 'sfide')
     expect(corpo.map((s) => s.titolo)).toEqual(['b', 'c', 'Finta', 'a'])
   })
-
-  /** Una pagina collegata: raccoglie le notizie e aspetta quella che interessa. */
-  async function pagina() {
-    const presa = new WebSocket(`ws://${base}/api/interview/collegamento?sfida=finta`, {
-      origin: `http://${base}`,
-    })
-    const notizie: Notizia[] = []
-    presa.on('message', (d) => notizie.push(JSON.parse(String(d))))
-    const aspetta = async <T extends Notizia['t']>(
-      t: T,
-      va: (n: Extract<Notizia, { t: T }>) => boolean = () => true,
-    ) => {
-      for (let i = 0; i < 200; i++) {
-        const trovata = notizie.findLast((n) => n.t === t && va(n as never))
-        if (trovata) return trovata as Extract<Notizia, { t: T }>
-        await new Promise((ok) => setTimeout(ok, 50))
-      }
-      throw new Error(`Notizia mai arrivata: ${t}`)
-    }
-    return {
-      aspetta,
-      notizie,
-      manda: (o: Ordine) => presa.send(JSON.stringify(o)),
-      chiudi: () => new Promise((ok) => (presa.on('close', ok), presa.close())),
-    }
-  }
 
   it('terminale, test, consegna, risultato e soluzione', async () => {
     expect((await chiama('GET', 'sfide')).corpo).toMatchObject([{ id: 'finta', stato: 'nuova' }])
@@ -380,7 +316,7 @@ describe('una sfida dall’inizio alla fine', () => {
     const si = await chiama<EsitoConsegna>('POST', 'sfide/finta/consegna')
     expect(si.corpo.riuscita).toBe(true)
     await p.aspetta('stato', (n) => n.stato === 'risolta')
-    const salvati = JSON.parse(await readFile(risultati(), 'utf8')) as Risultato[]
+    const salvati = JSON.parse(await readFile(server.risultati, 'utf8')) as Risultato[]
     expect(salvati).toMatchObject([{ sfida: 'finta', secondi: si.corpo.secondi, messaggi: 0 }])
     expect((await chiama('GET', 'sfide/finta/soluzione')).corpo).toMatchObject({
       bug: [{ titolo: 'T' }],
@@ -409,15 +345,15 @@ describe('una sfida dall’inizio alla fine', () => {
     expect(ms).toBeLessThan(1300)
     await due.chiudi()
 
-    await spegni()
-    await accendi()
+    await server.spegni()
+    await server.accendi()
     const tre = await pagina()
     expect((await tre.aspetta('inizio')).ms).toBeGreaterThanOrEqual(Math.floor(ms))
   }, 20_000)
 
   it('una pagina non ammessa non apre terminali', async () => {
     await chiama('POST', 'sfide/finta/inizia')
-    const presa = new WebSocket(`ws://${base}/api/interview/collegamento?sfida=finta`, {
+    const presa = new WebSocket(`ws://${server.base}/api/interview/collegamento?sfida=finta`, {
       origin: 'https://sito.example',
     })
     const esito = await new Promise((ok) => {

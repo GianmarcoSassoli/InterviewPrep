@@ -1,0 +1,16 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Il tie-break finisce a sette, anche se manca il distacco",
+      "file": "src/main/java/com/tennis/TennisMatch.java",
+      "spiegazione": "Un gioco normale si vince con due punti di vantaggio, e il codice lo sapeva. Per il tie-break bastava arrivare a sette: sul 7-6 il tabellone dava il set mentre i giocatori continuavano. La regola dei due punti vale anche lì, quindi conviene usare la stessa condizione e cambiare solo il numero da raggiungere."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Nel tie-break il servizio cambia nel momento sbagliato",
+      "file": "src/main/java/com/tennis/TennisMatch.java",
+      "spiegazione": "Nel tie-break il primo giocatore serve un punto solo, poi si cambia ogni due. Il codice cambiava dopo il secondo, il quarto e così via: sbagliava un punto sì e uno no. Inoltre spostava davvero `server`, quindi il set dopo poteva iniziare con il giocatore sbagliato, a seconda di quanto era durato il tie-break. Meglio calcolare chi serve dal numero di punti e lasciare fermo chi ha iniziato."
+    }
+  ]
+}

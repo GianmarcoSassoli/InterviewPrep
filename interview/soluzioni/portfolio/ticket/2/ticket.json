@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Quali operazioni mancano, hanno qualcosa in comune?",
+    "Il numero dell’operazione è unico tra banche e clienti diversi?",
+    "Cosa succede se la banca corregge un’operazione?",
+    "Una riga sbagliata deve fermare tutto il file?"
+  ],
+  "casi": [
+    {
+      "cartella": "altro-cliente",
+      "caso": "due clienti possono avere operazioni con lo stesso numero"
+    },
+    {
+      "cartella": "altra-banca",
+      "caso": "due banche possono usare lo stesso numero"
+    },
+    {
+      "cartella": "correzione",
+      "caso": "un’operazione corretta dalla banca prende il posto della vecchia"
+    },
+    {
+      "cartella": "riga-sbagliata",
+      "caso": "una riga sbagliata non ferma le altre"
+    }
+  ]
+}

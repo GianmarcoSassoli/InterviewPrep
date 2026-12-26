@@ -1,0 +1,21 @@
+{
+  "domande": [
+    "Cosa fa il signore dopo essersene andato?",
+    "Il link di conferma può funzionare anche mesi dopo?",
+    "Chi non ha mai confermato deve ricevere qualcosa?"
+  ],
+  "casi": [
+    {
+      "cartella": "link-vecchio",
+      "caso": "un vecchio link di conferma non riporta dentro chi se n’è andato"
+    },
+    {
+      "cartella": "mai-confermato",
+      "caso": "chi non ha confermato non riceve nulla"
+    },
+    {
+      "cartella": "due-aperture",
+      "caso": "aprire due volte il link di conferma non è un errore"
+    }
+  ]
+}

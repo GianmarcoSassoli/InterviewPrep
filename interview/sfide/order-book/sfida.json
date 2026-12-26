@@ -1,0 +1,26 @@
+{
+  "titolo": "Order Book",
+  "livello": "E",
+  "descrizione": "Il registro degli ordini di una piccola borsa: chi vuole comprare e chi vuole vendere si mettono in fila. Un solo file Java e un ticket con più di una causa.",
+  "tecnologie": [
+    "Java 21",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 9
+  },
+  "ticket": [
+    "Some traders say they were first in line, but somebody who came after them got the deal. It is not every time, and most days nobody complains. Can you make sure that everyone gets their turn?"
+  ]
+}

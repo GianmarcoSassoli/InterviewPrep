@@ -1,0 +1,22 @@
+{
+  "domande": [
+    "I messaggi ripetuti arrivano nello stesso momento o a distanza?",
+    "Un video può essere affidato a due macchine?",
+    "Cosa succede se una macchina ripete che ha finito?",
+    "E se una macchina creduta spenta risponde tardi?"
+  ],
+  "casi": [
+    {
+      "cartella": "insieme",
+      "caso": "macchine che chiedono nello stesso momento ricevono video diversi"
+    },
+    {
+      "cartella": "due-volte",
+      "caso": "la stessa notizia mandata due volte produce un solo messaggio"
+    },
+    {
+      "cartella": "macchina-vecchia",
+      "caso": "una macchina che ha perso il video non conta più"
+    }
+  ]
+}

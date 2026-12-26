@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Quando un film è finito?",
+    "Come è successo che la serie è tornata indietro, su quali dispositivi guardava?",
+    "Cosa viene dopo l’ultimo episodio di una stagione?",
+    "Una serie può comparire più volte?"
+  ],
+  "casi": [
+    {
+      "cartella": "in-ritardo",
+      "caso": "una notizia arrivata in ritardo non cancella quella più nuova"
+    },
+    {
+      "cartella": "titoli-di-coda",
+      "caso": "un film lasciato ai titoli di coda è finito"
+    },
+    {
+      "cartella": "altra-stagione",
+      "caso": "dopo l’ultimo episodio di una stagione viene la stagione dopo"
+    },
+    {
+      "cartella": "una-per-serie",
+      "caso": "ogni serie compare una volta sola, con l’ultimo episodio visto"
+    }
+  ]
+}

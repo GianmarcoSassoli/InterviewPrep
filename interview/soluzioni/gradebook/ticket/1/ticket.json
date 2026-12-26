@@ -1,0 +1,22 @@
+{
+  "domande": [
+    "Quanto vale una verifica rispetto a un compito?",
+    "Vale per ogni voto o per il gruppo intero?",
+    "Come si arrotonda la pagella, e a partire da quale numero?",
+    "Che voti avevano questi due studenti?"
+  ],
+  "casi": [
+    {
+      "cartella": "tanti-compiti",
+      "caso": "ogni verifica vale come due compiti, anche quando i compiti sono tanti"
+    },
+    {
+      "cartella": "doppio-arrotondamento",
+      "caso": "la pagella si arrotonda una volta sola"
+    },
+    {
+      "cartella": "mezzo-voto",
+      "caso": "mezzo voto in pagella va verso l’alto"
+    }
+  ]
+}

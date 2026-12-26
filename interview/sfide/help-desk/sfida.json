@@ -1,0 +1,30 @@
+{
+  "titolo": "Help Desk",
+  "livello": "M",
+  "descrizione": "Il server di chi risponde ai clienti di una piccola azienda: richieste, scadenze e colleghi in ferie. Tre ticket in un piccolo progetto Spring Boot.",
+  "tecnologie": [
+    "Java 21",
+    "Spring Boot",
+    "JPA",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 8
+  },
+  "ticket": [
+    "Every Monday morning the page is full of red lines: ten or twenty requests that are late before anybody has drunk a coffee. My people are good, and they feel bad about it. Also who comes in early finds things that are more urgent than they should be. Can you fix the page?",
+    "We ask a customer for a photo, he sends it after two days, and we are the ones who are late. It is not fair. My colleague says that sometimes the opposite happens: after an answer, a request that was urgent has suddenly a lot of time.",
+    "Two customers say that we do not answer them. I have checked: they did write, and nobody has seen it. One had written about something that we had already finished. The other one is a client of Nora, who is lying on a beach until next Tuesday."
+  ]
+}

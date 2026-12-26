@@ -1,0 +1,21 @@
+{
+  "domande": [
+    "Cosa deve apparire quando i 31 gradi hanno più di un giorno?",
+    "Se il sensore tace, la massima deve sparire lo stesso?",
+    "Le misure possono arrivare in ritardo?"
+  ],
+  "casi": [
+    {
+      "cartella": "seconda",
+      "caso": "quando la massima scade, vale la seconda più alta"
+    },
+    {
+      "cartella": "sensore-muto",
+      "caso": "la massima scade anche se non arrivano altre misure"
+    },
+    {
+      "cartella": "in-ritardo",
+      "caso": "una misura arrivata in ritardo conta, se è delle ultime 24 ore"
+    }
+  ]
+}

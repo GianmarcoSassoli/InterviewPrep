@@ -1,0 +1,22 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Va sempre dal più vicino",
+      "file": "src/main/java/com/elevator/Elevator.java",
+      "spiegazione": "A ogni passo l’ascensore sceglieva la richiesta più vicina. Finché ne arrivano di nuove ai piani bassi, chi sta in alto non è mai il più vicino e aspetta per sempre. Un ascensore finisce prima la corsa nella sua direzione, poi torna indietro: così nessuno può essere superato all’infinito."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Fa salire anche chi va dall’altra parte",
+      "file": "src/main/java/com/elevator/Elevator.java",
+      "spiegazione": "Chi chiama dice se vuole salire o scendere, ma l’ascensore si fermava per qualunque chiamata del piano. Chi voleva scendere saliva a bordo e finiva in alto. Mentre va in una direzione conta solo chi va da quella parte; gli altri si prendono al ritorno."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Aprendo le porte cancella tutte le chiamate del piano",
+      "file": "src/main/java/com/elevator/Elevator.java",
+      "spiegazione": "`openDoors` toglieva sia la chiamata per salire sia quella per scendere. Finché si fermava per tutti andava bene; appena si corregge la direzione, chi aspetta per andare dall’altra parte viene dimenticato. Va tolta solo la chiamata servita."
+    }
+  ]
+}

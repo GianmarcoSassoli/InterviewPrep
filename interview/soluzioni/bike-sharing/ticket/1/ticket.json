@@ -1,0 +1,22 @@
+{
+  "domande": [
+    "Le bici alla stazione erano prenotate da qualcuno?",
+    "Quanto dura una prenotazione, e cosa succede dopo?",
+    "Si può avere più di una prenotazione?",
+    "Chi arriva in ritardo può ancora prenderla?"
+  ],
+  "casi": [
+    {
+      "cartella": "scaduta",
+      "caso": "dopo dieci minuti la bici prenotata torna libera per tutti"
+    },
+    {
+      "cartella": "una-sola",
+      "caso": "una nuova prenotazione lascia libera la bici di prima"
+    },
+    {
+      "cartella": "in-ritardo",
+      "caso": "chi arriva tardi può prendere la bici, se è ancora lì"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "titolo": "Spreadsheet",
+  "livello": "M",
+  "descrizione": "Un piccolo foglio di calcolo con numeri, testi e formule. Tre ticket su totali, formule e righe nuove.",
+  "tecnologie": [
+    "Java 21",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 22
+  },
+  "ticket": [
+    "Some totals are old. A shop owner changed a price and the final number at the bottom stayed the same as yesterday. She closed the sheet, opened it again, and then it was right. It happens in big sheets, small ones look fine to me.",
+    "One customer cannot open his sheet any more: the program closes at once. He only remembers that he was adding a total at the end of a list. He has a year of work in there, so please do not tell me to throw it away.",
+    "When people add a row to a list, the totals forget it. A customer found out at the end of the month and now she does not believe any number. She thinks that long lists are the problem, but I am not sure."
+  ]
+}

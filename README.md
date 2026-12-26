@@ -8,9 +8,9 @@ Review the NeetCode 150 with spaced repetition. Runs only on your computer.
 - **Problem:** first you guess the pattern and complexity, then you log how it went. The correct answers appear only after saving. You can undo the last attempt.
 - **Problems:** all 150 in their original order, with search, filters, and links to LeetCode and the NeetCode video. The pattern isn't shown.
 - **Patterns:** 18 cards with signals, the core idea, a template and tips in Java.
-- **Interview:** Spring Boot applications with a web interface, each with a ticket, a difficulty level and an AI assistant. Code, terminals, preview and tests on a single page, with a timer.
+- **Interview Chatbot:** Spring Boot applications with a web interface, each with a ticket, a difficulty level and an AI assistant. Code, terminals, preview and tests on a single page, with a timer.
+- **Interview Agent:** Java backends with vague tickets, one at a time. You ask a product manager, write a failing test and fix the code by hand or with a coding agent. At the end an interviewer reviews how you worked.
 - **Progress:** problems done and solid, correct guesses, most frequent mistakes, results by pattern.
-- **Backup:** export and import all your progress, including interview submissions.
 
 ## Getting started
 
@@ -28,25 +28,31 @@ npm run dev     # every time you use it
 
 It opens at http://localhost:5173.
 
-## Your data
-
-Your progress is stored in `dati/progressi.json`. The file is created on the first save.
-
-To make a backup, just copy that file, or use the Backup page.
-
-The `dati` folder and the copies exported from the Backup page are excluded from Git.
-
-## Interview
+## Interview Chatbot
 
 1. Open Interview from the menu and press Start. The app copies the project into `interview/lavoro` and starts the timer.
 2. Read the README.
 3. Start the backend and frontend in the two terminals, using the commands in the README, and look at the problem in Preview.
 4. Fix the code, ask the assistant, run the tests.
-5. Press Submit. If all the original tests pass, your time is saved in `dati/interview.json`.
+5. Press Submit. If all the original tests pass, your time is saved.
 
 - The assistant knows which files and functions exist and who calls whom. It reads the code only of files you've opened (the last 7) and files you mention with @ (up to 3). It doesn't modify anything.
 - If you ask which files an action goes through, it answers only with files and functions. To learn how a part works, open or mention its file.
 - File and function names, the code it reads and the last 200 lines of the terminal are sent to the chatbot.
+
+## Interview Agent
+
+1. Open Interview, choose Interview Agent and press Start. All the tests pass: the problem is in the ticket.
+2. Ask the PM about anything the ticket doesn't say.
+3. Write a test that fails, then fix the code, by hand or with the agent.
+4. Press Submit ticket and explain in two or three sentences what was wrong. The app checks that your test failed before and passes now, that nothing else broke, and that the request is complete. Then the next ticket arrives. You can also skip one.
+5. After the last ticket, answer up to three questions and read the recap, which is saved.
+
+- The agent has three modes: Ask and Plan only read; Agent also edits. It can read, search, edit and create files under `src/` and run the tests. You accept or reject every change.
+- The agent never sees the ticket, the PM chat or the solution. If you only write "fix it", it asks for details.
+- The PM knows how the product should work, not the code.
+- To see what your tests cover, the app runs them against versions of the code with one mistake each.
+- Your messages, the files the agent reads and, for the recap, your changes are sent to Claude with your subscription: Haiku for the PM and the agent, Sonnet for the interviewer.
 
 ## Rules
 
@@ -66,10 +72,12 @@ src/data/        problemi.json   the 150 problems, with the answers: beware of s
                  pattern.ts      the 18 cards in Java
                  etichette.ts    error categories and list of complexities
 src/logica/      the rules, with no UI: applicaEsito, listaDiOggi, confrontaIpotesi
-src/db/          in-memory progress, undo, backup
-server/          reads and writes dati/progressi.json
+src/db/          in-memory progress, undo
+server/          reads and writes your progress
 server/interview/  files, terminals, tests, submission and assistant (its rules are in assistente.ts)
+                 for Interview Agent: agente.ts, pm.ts, interviewer.ts (their rules), controlli.ts (ticket checks)
 interview/sfide/   the starter projects for the interviews
+interview/soluzioni/  the solutions, hidden tests and PM notes: beware of spoilers
 src/schermate/   the pages
 src/stile.css    colors and fonts
 tests/           npm test

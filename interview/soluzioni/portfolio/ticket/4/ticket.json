@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Quando arrivano i cambi, e quale vale nel fine settimana?",
+    "Con quale cambio si calcola quello che ha speso?",
+    "Come si calcola il guadagno?",
+    "Per le azioni già vendute i conti tornano?"
+  ],
+  "casi": [
+    {
+      "cartella": "cambio-di-oggi",
+      "caso": "il costo usa il cambio del giorno dell’acquisto"
+    },
+    {
+      "cartella": "sabato",
+      "caso": "senza un cambio per quel giorno vale l’ultimo prima"
+    },
+    {
+      "cartella": "cambio-dopo",
+      "caso": "un cambio pubblicato dopo non conta"
+    },
+    {
+      "cartella": "vendite",
+      "caso": "anche nelle vendite ogni giorno ha il suo cambio"
+    }
+  ]
+}

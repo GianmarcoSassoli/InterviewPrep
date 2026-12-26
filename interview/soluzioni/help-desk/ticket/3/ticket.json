@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Cosa deve succedere se un cliente risponde a una richiesta chiusa?",
+    "Vale anche dopo mesi?",
+    "Chi prende le richieste di chi è in ferie?",
+    "E una richiesta riaperta di chi è in ferie?"
+  ],
+  "casi": [
+    {
+      "cartella": "chiusa",
+      "caso": "una risposta riapre una richiesta chiusa da poco"
+    },
+    {
+      "cartella": "dopo-due-settimane",
+      "caso": "dopo due settimane una risposta crea una richiesta nuova"
+    },
+    {
+      "cartella": "ferie",
+      "caso": "chi va in ferie lascia le sue richieste agli altri"
+    },
+    {
+      "cartella": "riaperta-in-ferie",
+      "caso": "una richiesta riaperta non torna a chi è via"
+    }
+  ]
+}

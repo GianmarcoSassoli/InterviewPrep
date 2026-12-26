@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Cosa succede sul tablet quando i bambini finiscono?",
+    "Dopo quanto tempo senza notizie un dispositivo non conta più?",
+    "E se poi si risveglia?",
+    "Lo stesso dispositivo che cambia film conta due volte?"
+  ],
+  "casi": [
+    {
+      "cartella": "spento",
+      "caso": "un dispositivo spento senza premere stop lascia il posto"
+    },
+    {
+      "cartella": "stesso-dispositivo",
+      "caso": "lo stesso dispositivo può avviare un altro film"
+    },
+    {
+      "cartella": "chi-torna",
+      "caso": "un dispositivo che si risveglia ha bisogno di un posto libero"
+    },
+    {
+      "cartella": "film-lungo",
+      "caso": "chi manda segnali conta anche dopo molto tempo"
+    }
+  ]
+}

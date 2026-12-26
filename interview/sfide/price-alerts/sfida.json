@@ -1,0 +1,28 @@
+{
+  "titolo": "Price Alerts",
+  "livello": "M",
+  "descrizione": "I clienti di una banca chiedono di essere avvisati quando un titolo raggiunge un prezzo. Tre ticket che riguardano avvisi, ore di silenzio e cambi di azioni.",
+  "tecnologie": [
+    "Java 21",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 12
+  },
+  "ticket": [
+    "Customers say that we write to them again and again about the same stock. One of them came back from lunch and found twenty messages. They want to know when their price is reached, not to be chased all day. Can you calm it down?",
+    "People can choose the hours when they do not want to be disturbed, but some of them are still woken up at night. And those who do have a quiet time tell me that afterwards something is missing.",
+    "ACME changed its shares yesterday, and since then some alerts make no sense. Most people are fine. I think it only happens to new customers, but I have not checked. Other companies will do the same next month, so please have a look."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "titolo": "Portfolio",
+  "livello": "H",
+  "descrizione": "Un’app per chi possiede azioni: legge i file delle banche e mostra valore, guadagni e vendite. Quattro ticket su un progetto con più classi, prezzi da un servizio esterno e valute diverse.",
+  "tecnologie": [
+    "Java 21",
+    "Spring Boot",
+    "JPA",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 11
+  },
+  "ticket": [
+    "Customers say that the numbers for their taxes are wrong when they sell only a part of their shares. My accountant did mine on paper and he got something else. I compared two other customers and they were perfect. And one man, who has just come from another bank, does not see that page at all.",
+    "Trades are missing after a file is loaded. Last week a man loaded the file of his bank and half of it was not there. He tried three more times, always the same. His wife uses the same bank and has no problems. I think his file is broken, but the bank says no.",
+    "The first page takes forever for our best customers. Mine opens at once, so maybe it is their computer. For one of them it does not open at all any more, not even in the morning. Can you look at it before the big meeting on Monday?",
+    "A customer with American shares becomes rich every Saturday, and on Monday he is poor again. I think that the market gives strange prices when it is closed. He also says that his gain is wrong on the other days, but I would look at Saturdays first."
+  ]
+}

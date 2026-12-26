@@ -1,0 +1,28 @@
+{
+  "titolo": "Search Box",
+  "livello": "M",
+  "descrizione": "I suggerimenti che appaiono mentre si scrive nella casella di ricerca del sito di una città. Tre ticket su ordine, parole vietate e modi diversi di scrivere.",
+  "tecnologie": [
+    "Java 21",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 7
+  },
+  "ticket": [
+    "The suggestions are in a strange order. The things that everybody searches this week are at the bottom, and the first one is something that nobody has wanted since spring. And the owner of a small pizza place is very happy, because his name is always at the top.",
+    "A newspaper wrote about us, because our search box suggested something terrible. We removed it at once with the button for the staff. This morning my daughter showed me that it is still there. Please make it disappear, today.",
+    "My mother says that the search box does not work. She never writes the accents, and she gets nothing. Other people see the same thing twice in the list. I tried on my computer and it was fine, so maybe it depends on the telephone."
+  ]
+}

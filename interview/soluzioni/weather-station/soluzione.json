@@ -1,0 +1,22 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Ogni misura pesa uguale, non per quanto dura",
+      "file": "src/main/java/com/weather/DayAverage.java",
+      "spiegazione": "La media sommava le misure e divideva per il loro numero. Funziona se arrivano a intervalli regolari, ma i sensori ne mandano molte di più quando la temperatura cambia in fretta: un’ora di sole contava come mezza giornata. Ogni valore deve pesare per il tempo che passa fino al successivo. Restano da sistemare i bordi: la notte inizia con l’ultimo valore del giorno prima, e l’ultimo vale fino a mezzanotte."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Si ricorda solo la massima, senza le altre",
+      "file": "src/main/java/com/weather/Highs.java",
+      "spiegazione": "Di ogni sensore si teneva solo la misura più alta. Quando scade, al suo posto dovrebbe andare la seconda, che però non era stata ricordata: ci finiva l’ultima arrivata, anche se fredda. E la scadenza si controllava solo all’arrivo di una nuova misura, quindi con un sensore muto la vecchia massima restava. La risposta va cercata tra le misure delle ultime 24 ore nel momento in cui qualcuno la chiede."
+    },
+    {
+      "ticket": 3,
+      "titolo": "L’ultima misura arrivata non è quella di adesso",
+      "file": "src/main/java/com/weather/CurrentWeather.java",
+      "spiegazione": "Per ogni sensore si teneva l’ultima misura ricevuta, senza guardare a quando risaliva. Un sensore spento da ore continuava a pesare sulla media della città, e una misura arrivata in ritardo prendeva il posto di quella più recente. Conta l’ora in cui è stata presa: vale la più recente di ogni sensore, e solo se non ha più di mezz’ora."
+    }
+  ]
+}

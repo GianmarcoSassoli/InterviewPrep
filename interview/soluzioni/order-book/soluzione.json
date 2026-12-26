@@ -1,0 +1,22 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "I venditori allo stesso prezzo finiscono in fila al contrario",
+      "file": "src/main/java/com/orderbook/OrderBook.java",
+      "spiegazione": "`goesBefore` dice chi passa davanti. Per chi compra confronta con `>`, per chi vende con `<=`: a parità di prezzo il venditore appena arrivato risulta “prima” degli altri e si mette davanti a tutti. Con `<` chi ha lo stesso prezzo resta dietro a chi c’era già. Succedeva solo ai venditori, e solo a parità di prezzo: per questo le proteste erano poche."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Chi viene servito solo in parte perde il posto",
+      "file": "src/main/java/com/orderbook/OrderBook.java",
+      "spiegazione": "Quando il primo della fila vende o compra solo una parte delle azioni, il resto passava da `joinLine`, che lo tratta come un ordine nuovo: finiva dietro a tutti quelli con lo stesso prezzo. Il resto deve rimanere primo, quindi `addFirst`. Tra i venditori all’inizio non si vedeva, perché l’errore su `goesBefore` lo rimetteva davanti per caso: compare solo dopo aver corretto quello."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Chi chiede meno azioni torna in fondo",
+      "file": "src/main/java/com/orderbook/OrderBook.java",
+      "spiegazione": "`changeQuantity` toglieva sempre l’ordine e lo rimetteva in fila. Il PM dice che chi chiede di meno tiene il posto, mentre chi chiede di più va dietro a chi offre lo stesso prezzo. Servono quindi due strade diverse: `set` nel primo caso, `remove` e `joinLine` nel secondo."
+    }
+  ]
+}

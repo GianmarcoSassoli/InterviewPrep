@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Cosa fa sua figlia di diverso quando avvia il film?",
+    "Che luci devono tornare alla fine?",
+    "E quelle cambiate durante il film?",
+    "Cosa succede passando da una scena a un’altra?"
+  ],
+  "casi": [
+    {
+      "cartella": "due-volte",
+      "caso": "avviare la scena più volte è come avviarla una volta"
+    },
+    {
+      "cartella": "altra-scena",
+      "caso": "una scena avviata durante un’altra prende il suo posto"
+    },
+    {
+      "cartella": "a-mano",
+      "caso": "una luce cambiata durante la scena resta come l’hanno lasciata"
+    },
+    {
+      "cartella": "fine-due-volte",
+      "caso": "finire una scena già finita non cambia nulla"
+    }
+  ]
+}

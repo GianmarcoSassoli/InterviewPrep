@@ -1,0 +1,30 @@
+{
+  "titolo": "Streaming",
+  "livello": "M",
+  "descrizione": "Il server di un servizio di film e serie: abbonamenti, schermi accesi e “continua a guardare”. Tre ticket in un piccolo progetto Spring Boot.",
+  "tecnologie": [
+    "Java 21",
+    "Spring Boot",
+    "JPA",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 10
+  },
+  "ticket": [
+    "People who change plan are not happy. One went from Basic to Family on the last day of the month and says that we robbed him. A woman chose a cheaper plan and the same evening her husband was thrown out in the middle of a film. And somebody who changed his mind twice ended up with a plan he does not want.",
+    "The TV says that too many people are watching, but I am alone on the sofa. It happens at my house too, usually in the evening, after the children have watched their cartoons on the tablet. I suspect that somebody has stolen my password.",
+    "The row called Keep watching is a mess. Films that I have finished are still there, my series went back to an episode that I had already seen, and another series disappeared when I got to the best part. My son says that it was better without it."
+  ]
+}

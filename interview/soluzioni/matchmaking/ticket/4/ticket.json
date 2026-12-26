@@ -1,0 +1,27 @@
+{
+  "domande": [
+    "In quali partite i punti sono sbagliati, e di quanto?",
+    "Chi manda il risultato, uno o tutti e due i giocatori?",
+    "Cosa succede se dicono cose diverse?",
+    "Come vale un abbandono?",
+    "Quanto deve perdere chi perde rispetto a chi vince?"
+  ],
+  "casi": [
+    {
+      "cartella": "due-volte",
+      "caso": "lo stesso risultato mandato due volte conta una volta"
+    },
+    {
+      "cartella": "altro-risultato",
+      "caso": "un secondo risultato diverso dal primo si rifiuta"
+    },
+    {
+      "cartella": "abbandono",
+      "caso": "chi resta prende i punti di chi abbandona"
+    },
+    {
+      "cartella": "punti-diversi",
+      "caso": "chi vince guadagna quanto perde l’altro"
+    }
+  ]
+}

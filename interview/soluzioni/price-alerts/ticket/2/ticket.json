@@ -1,0 +1,21 @@
+{
+  "domande": [
+    "Chi viene svegliato: che orari aveva scelto?",
+    "Cosa deve succedere ai messaggi arrivati durante il silenzio?",
+    "All’ora esatta di fine si può già scrivere?"
+  ],
+  "casi": [
+    {
+      "cartella": "mezzanotte",
+      "caso": "le ore di silenzio che passano la mezzanotte"
+    },
+    {
+      "cartella": "piu-messaggi",
+      "caso": "finito il silenzio arrivano tutti i messaggi persi, in ordine"
+    },
+    {
+      "cartella": "ora-di-fine",
+      "caso": "all’ora di fine il silenzio è già finito"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "In che ordine hanno preso e riportato le bici?",
+    "Come si calcola il prezzo di una corsa?",
+    "La mezz’ora gratis vale per tutte le bici? A quale va?",
+    "I minuti iniziati si pagano?"
+  ],
+  "casi": [
+    {
+      "cartella": "bici-giusta",
+      "caso": "con più bici, ognuna paga la sua corsa"
+    },
+    {
+      "cartella": "prima-presa",
+      "caso": "la mezz’ora gratis va alla prima bici presa, non alla prima riportata"
+    },
+    {
+      "cartella": "una-al-giorno",
+      "caso": "la mezz’ora gratis vale una volta al giorno, e il giorno dopo torna"
+    },
+    {
+      "cartella": "minuto-iniziato",
+      "caso": "un minuto iniziato si paga"
+    }
+  ]
+}

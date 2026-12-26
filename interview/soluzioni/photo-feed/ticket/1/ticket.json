@@ -1,0 +1,22 @@
+{
+  "domande": [
+    "Cosa succede mentre la persona scorre: arrivano foto nuove?",
+    "Le foto nuove devono comparire in mezzo?",
+    "Come aveva caricato le foto il fotografo?",
+    "E se una foto viene cancellata intanto?"
+  ],
+  "casi": [
+    {
+      "cartella": "foto-nuove",
+      "caso": "le foto nuove non fanno rivedere quelle già viste"
+    },
+    {
+      "cartella": "stesso-momento",
+      "caso": "le foto caricate insieme ci sono tutte"
+    },
+    {
+      "cartella": "cancellata",
+      "caso": "si continua anche se l’ultima foto vista è stata cancellata"
+    }
+  ]
+}

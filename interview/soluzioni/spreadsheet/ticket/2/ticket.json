@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Che formula stava scrivendo e dove?",
+    "Cosa vuoi vedere nella cella che usa sé stessa?",
+    "E nelle celle che dipendono da quella?",
+    "Dopo la correzione i valori devono tornare?"
+  ],
+  "casi": [
+    {
+      "cartella": "se-stessa",
+      "caso": "un totale che comprende la propria cella"
+    },
+    {
+      "cartella": "giro-lungo",
+      "caso": "un giro che passa da più celle"
+    },
+    {
+      "cartella": "chi-dipende",
+      "caso": "anche chi usa una cella del giro mostra #LOOP"
+    },
+    {
+      "cartella": "due-volte",
+      "caso": "una cella usata due volte non è un giro"
+    }
+  ]
+}

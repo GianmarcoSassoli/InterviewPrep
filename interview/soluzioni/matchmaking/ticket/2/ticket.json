@@ -1,0 +1,22 @@
+{
+  "domande": [
+    "Cosa ha fatto il giocatore prima di trovarsi in due partite?",
+    "Se preme due volte, cosa deve succedere?",
+    "Chi sta già giocando può mettersi in attesa?",
+    "Quando può giocare di nuovo?"
+  ],
+  "casi": [
+    {
+      "cartella": "insieme",
+      "caso": "due richieste dello stesso giocatore nello stesso momento"
+    },
+    {
+      "cartella": "sta-giocando",
+      "caso": "chi sta giocando non può mettersi in attesa"
+    },
+    {
+      "cartella": "dopo-la-fine",
+      "caso": "finita la partita si può giocare ancora"
+    }
+  ]
+}

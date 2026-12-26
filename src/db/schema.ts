@@ -13,21 +13,19 @@ export function datiIniziali(): Dati {
     versioneSchema: VERSIONE_SCHEMA,
     revisione: 0,
     salvatoIl: new Date().toISOString(),
-    ultimoBackup: null,
     stati: [],
     tentativi: [],
     bozze: [],
   }
 }
 
-// ---------- Controlli su ciò che arriva da un file ----------
+// ---------- Controlli su ciò che arriva dal file ----------
 
 type Oggetto = Record<string, unknown>
 const oggetto = (x: unknown): x is Oggetto =>
   typeof x === 'object' && x !== null && !Array.isArray(x)
 const testo = (x: unknown): x is string => typeof x === 'string'
 const problemaNoto = (x: unknown) => testo(x) && PROBLEMA_PER_ID.has(x)
-export const dataOra = (x: unknown): x is string => testo(x) && !Number.isNaN(Date.parse(x))
 
 const statoOk = (x: unknown) =>
   oggetto(x) &&
@@ -66,8 +64,8 @@ const bozzaOk = (x: unknown) =>
   erroreOk(x.modulo.errore) &&
   testo(x.modulo.nota)
 
-/** Controlla le parti comuni a progressi e backup. Lancia un errore leggibile se qualcosa non torna. */
-export function controlla(contenuto: string): Oggetto {
+/** Legge il file dei progressi. Lancia un errore leggibile se qualcosa non torna. */
+export function leggiDati(contenuto: string): Dati {
   let dati: unknown
   try {
     dati = JSON.parse(contenuto)
@@ -75,7 +73,7 @@ export function controlla(contenuto: string): Oggetto {
     throw new Error('Il file non è un JSON valido.')
   }
   if (!oggetto(dati) || dati.app !== APP) {
-    throw new Error('Il file non è un backup di InterviewPrep.')
+    throw new Error('Il file non è di InterviewPrep.')
   }
   if (dati.versioneSchema !== VERSIONE_SCHEMA) {
     throw new Error(
@@ -96,11 +94,8 @@ export function controlla(contenuto: string): Oggetto {
       throw new Error(`Righe doppie nella sezione "${nome}".`)
     }
   }
-  return dati
-}
-
-export function leggiDati(contenuto: string): Dati {
-  const dati = controlla(contenuto)
   if (!Number.isInteger(dati.revisione)) throw new Error('Nel file manca la revisione.')
-  return { ultimoBackup: null, ...dati } as unknown as Dati
+  // Solo i campi che servono: i file delle versioni precedenti ne hanno altri.
+  const { app, versioneSchema, revisione, salvatoIl, stati, tentativi, bozze } = dati
+  return { app, versioneSchema, revisione, salvatoIl, stati, tentativi, bozze } as unknown as Dati
 }

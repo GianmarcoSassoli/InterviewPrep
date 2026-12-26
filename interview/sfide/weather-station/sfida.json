@@ -1,0 +1,28 @@
+{
+  "titolo": "Weather Station",
+  "livello": "M",
+  "descrizione": "I sensori di temperatura di una città e le domande a cui risponde il sito: media del giorno, massima, temperatura di adesso. Tre ticket su numeri che non convincono.",
+  "tecnologie": [
+    "Java 21",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 6
+  },
+  "ticket": [
+    "The average of the day is too high. On grey days it is right to the last number, but on days with sun and clouds a farmer says that we are two or three degrees over, and he uses it to decide how much water his plants need. I think that the sensors get hot in the sun.",
+    "The page says that the highest temperature of the last 24 hours is 31 degrees. That was on Monday, and today is Wednesday, with rain. A bit later it changed by itself to a number that was too low, colder than this morning. People write to us to laugh.",
+    "The page of the town says 9 degrees, and I am at the lake in a T-shirt. Last week it was the opposite. My colleague says that one of the sensors is broken and that we should buy new ones for the whole town. They are not cheap, so first please have a look."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Come si era iscritta la signora: più volte, con lo stesso indirizzo?",
+    "Maiuscole e spazi fanno un indirizzo diverso?",
+    "Cosa succede a chi si iscrive di nuovo dopo essersene andato?",
+    "E a chi è già iscritto?"
+  ],
+  "casi": [
+    {
+      "cartella": "scritto-diverso",
+      "caso": "maiuscole e spazi non creano un altro iscritto"
+    },
+    {
+      "cartella": "premuto-due-volte",
+      "caso": "chi si iscrive due volte prima di confermare resta una persona"
+    },
+    {
+      "cartella": "torna",
+      "caso": "chi se n’è andato può tornare e riceve una copia"
+    },
+    {
+      "cartella": "gia-iscritto",
+      "caso": "chi è già iscritto non riceve un’altra richiesta di conferma"
+    }
+  ]
+}

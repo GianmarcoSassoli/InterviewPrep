@@ -1,0 +1,52 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Due macchine ricevono lo stesso video",
+      "file": "src/main/java/com/videos/service/WorkService.java",
+      "spiegazione": "`next` legge il primo video in attesa e poi lo segna come preso. Due macchine che chiedono nello stesso momento leggono lo stesso video prima che l’altra lo abbia segnato: lo convertono tutte e due e il conto delle macchine sale. Leggere e prendere devono diventare un passo solo, per esempio un `update` che cambia lo stato solo se è ancora in attesa: chi modifica zero righe prova con il prossimo."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Ogni “fatto” viene creduto",
+      "file": "src/main/java/com/videos/service/WorkService.java",
+      "spiegazione": "`done` non guardava né lo stato né chi parlava. Una macchina che ripete la notizia faceva partire un secondo messaggio, e una che aveva perso il video poteva dichiarare pronto quello che un’altra stava ancora convertendo. Vale solo la macchina che ha il video adesso, e la notizia già ricevuta si ignora senza errori."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Un video lungo sembra abbandonato",
+      "file": "src/main/java/com/videos/service/Rescue.java",
+      "spiegazione": "Il recupero guardava quando era iniziata la conversione, non l’ultimo segno di vita. Un film di due ore superava i cinque minuti anche se la macchina lavorava, tornava in fila e ricominciava. `lastSign` veniva salvato ma nessuno lo leggeva. Una volta che conta, deve arrivare dalla macchina giusta: il segno di quella vecchia terrebbe in vita un video fermo."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Dopo il terzo tentativo nessuno decide più niente",
+      "file": "src/main/java/com/videos/service/Rescue.java",
+      "spiegazione": "Con tre tentativi già fatti il recupero saltava il video, che restava per sempre in conversione. Il caso era gestito solo quando era la macchina a dire di aver fallito. Le due strade devono passare dallo stesso metodo, così un video finito male viene chiuso e il cliente lo sa."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Si contano tutti i video mai caricati",
+      "file": "src/main/java/com/videos/service/Line.java",
+      "spiegazione": "Tra i clienti in attesa tocca a chi ha meno video in conversione in questo momento. Il codice contava invece tutti i video del cliente, anche quelli pronti da anni: chi usa il servizio da più tempo finiva sempre in fondo. Basta contare solo quelli in conversione."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Dopo un problema il video perde il posto",
+      "file": "src/main/java/com/videos/model/Video.java",
+      "spiegazione": "Tornando in fila, il video ripartiva dall’ultimo segno della macchina invece che dal momento in cui era stato caricato: chi era arrivato dopo gli passava davanti. Il cliente aspetta da quando ha caricato il video, un problema nostro non cambia questo momento."
+    },
+    {
+      "ticket": 4,
+      "titolo": "Cancellando un video sparisce il file di un altro",
+      "file": "src/main/java/com/videos/service/VideoService.java",
+      "spiegazione": "I file con lo stesso contenuto si conservano una volta sola, quindi più video possono usare lo stesso file, anche di clienti diversi. `delete` lo toglieva sempre. Va tolto solo quando nessun altro video lo usa."
+    },
+    {
+      "ticket": 4,
+      "titolo": "I trenta giorni partono dal primo caricamento",
+      "file": "src/main/java/com/videos/service/Storage.java",
+      "spiegazione": "Se il file c’era già, `save` non faceva nulla: la data restava quella del primo caricamento, magari di un altro cliente e di un mese prima. La pulizia notturna lo toglieva pochi giorni dopo. Un nuovo caricamento deve aggiornare la data."
+    }
+  ]
+}

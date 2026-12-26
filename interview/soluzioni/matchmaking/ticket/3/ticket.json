@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Quanti giocatori ci sono e quanto deve metterci la pagina?",
+    "Come funziona la posizione a pari punti?",
+    "La classifica deve essere aggiornata subito dopo una partita?",
+    "Chi guarda le pagine dopo la prima?"
+  ],
+  "casi": [
+    {
+      "cartella": "lenta",
+      "caso": "la classifica resta veloce con migliaia di giocatori"
+    },
+    {
+      "cartella": "pari-merito",
+      "caso": "a pari punti la posizione è la stessa e quella dopo si salta"
+    },
+    {
+      "cartella": "altre-pagine",
+      "caso": "le posizioni sono giuste anche dopo la prima pagina"
+    },
+    {
+      "cartella": "vecchia",
+      "caso": "la classifica cambia subito dopo una partita"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "titolo": "Video Converter",
+  "livello": "H",
+  "descrizione": "Un servizio che converte i video: una fila, tante macchine che lavorano insieme e i file da conservare. Quattro ticket su un progetto con più classi.",
+  "tecnologie": [
+    "Java 21",
+    "Spring Boot",
+    "JPA",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 10
+  },
+  "ticket": [
+    "Some customers get the same message two or three times: your video is ready, your video is ready. They laugh about it. I laugh less, because the bill for the machines is much higher than the number of videos. I think the program for the messages is old, maybe we should change it.",
+    "Some videos stay on Converting for days and nobody tells the customer anything. And there is a film of a wedding, two hours long, that has never become ready: it starts again and again. When I try with my videos everything is fine.",
+    "A customer who has been with us for years says that she always waits longer than the others. She sees new people arrive, and their videos are ready before hers. I think we forgot to write somewhere that she is important. Can you give her a better place?",
+    "We are losing files! A woman deleted an old video, and another one that she needs does not open any more. And yesterday a man called: the video he uploaded last week is gone, and we promise to keep them for a month. Maybe the disk is broken."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "titolo": "Photo Feed",
+  "livello": "H",
+  "descrizione": "Una piccola rete di amici che si scambiano foto: chi segue chi, foto da scorrere, mi piace, commenti e avvisi. Quattro ticket su un progetto con più classi.",
+  "tecnologie": [
+    "Java 21",
+    "Spring Boot",
+    "JPA",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 7
+  },
+  "ticket": [
+    "People say that while they scroll down, they see again photos that they have just seen. And a photographer is sad, because he has put all the pictures of a wedding and he thinks that nobody sees some of them. On my telephone everything is fine, but I follow only three people.",
+    "There is a photo with minus one likes. Minus one! People take pictures of it and laugh at us. And a boy who has eleven friends got two hundred likes in a minute. He is very proud of it. Please make this number serious again.",
+    "A woman has blocked a man, and yesterday he wrote to her about a photo that she had put in the morning. She also finds his words under the photos of their friends. She is afraid and she is right. Please do this today, before anything else.",
+    "Our users are switching off the notices. One got a hundred and forty in one evening, for a photo of his dog. Another one says that we have told him that he likes his own photo. And somebody has used them to disturb a girl for a whole night, always with the same photo."
+  ]
+}

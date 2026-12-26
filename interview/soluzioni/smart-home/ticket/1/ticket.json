@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Cosa stava facendo sua madre: si muoveva mentre la luce era accesa?",
+    "I cinque minuti partono dal primo movimento o dall’ultimo?",
+    "Cosa succede se qualcuno accende la luce con il pulsante?",
+    "E se la spegne a mano?"
+  ],
+  "casi": [
+    {
+      "cartella": "ultimo-movimento",
+      "caso": "i cinque minuti ripartono a ogni movimento"
+    },
+    {
+      "cartella": "accesa-a-mano",
+      "caso": "una luce già accesa con il pulsante non viene spenta dal sensore"
+    },
+    {
+      "cartella": "tenuta-accesa",
+      "caso": "il pulsante tiene accesa una luce che stava per spegnersi"
+    },
+    {
+      "cartella": "spenta-a-mano",
+      "caso": "spenta a mano, il movimento dopo la riaccende per tutto il tempo"
+    }
+  ]
+}

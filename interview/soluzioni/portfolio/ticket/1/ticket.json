@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Quando si vende una parte, quali azioni si considerano vendute?",
+    "Le commissioni contano, e come si dividono?",
+    "Una vendita può usare azioni comprate in momenti diversi?",
+    "Cosa ha di diverso il file di quell’altra banca?"
+  ],
+  "casi": [
+    {
+      "cartella": "ultime-comprate",
+      "caso": "le prime azioni comprate sono le prime vendute"
+    },
+    {
+      "cartella": "ordine-del-file",
+      "caso": "le operazioni si leggono per data, anche se il file parte dalle più recenti"
+    },
+    {
+      "cartella": "piu-acquisti",
+      "caso": "una vendita che usa più acquisti prende il costo di ognuno"
+    },
+    {
+      "cartella": "commissioni",
+      "caso": "la commissione dell’acquisto si divide tra le azioni"
+    }
+  ]
+}

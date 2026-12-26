@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PROBLEMI } from '../src/data/catalogo'
 import { PATTERN } from '../src/data/pattern'
-import { creaBackup, leggiBackup, ripristina } from '../src/db/backup'
 import { datiIniziali, leggiDati } from '../src/db/schema'
 import {
   aggiornaModulo,
@@ -74,34 +73,27 @@ describe('tentativi', () => {
   })
 })
 
-describe('backup', () => {
-  it('esporta e importa: progressi identici', () => {
+describe('file dei progressi', () => {
+  it('si rilegge identico', () => {
     let dati = fai(datiProva(), '3sum', { nota: 'Duplicati\n"salta"' })
     dati = confermaIpotesi(dati, 'two-sum', IPOTESI)
-    const file = JSON.stringify(creaBackup(dati, []))
-    const { stati, tentativi, bozze } = ripristina(datiProva(), leggiBackup(file))
-    expect({ stati, tentativi, bozze }).toEqual({
-      stati: dati.stati,
-      tentativi: dati.tentativi,
-      bozze: dati.bozze,
-    })
+    expect(leggiDati(JSON.stringify(dati))).toEqual(dati)
   })
-  it('accetta anche una copia di progressi.json', () => {
-    const dati = fai(datiProva(), '3sum')
-    expect(leggiBackup(JSON.stringify(dati)).tentativi).toEqual(dati.tentativi)
+  it('accetta un file di una versione precedente e lascia fuori i campi che non servono più', () => {
+    const vecchio = { ultimoBackup: null, ...datiProva() }
+    expect(leggiDati(JSON.stringify(vecchio))).toEqual(datiProva())
   })
   it('rifiuta i file sbagliati con un messaggio chiaro', () => {
-    const buono = creaBackup(datiProva(), [])
-    const con = (modifica: object) => () => leggiBackup(JSON.stringify({ ...buono, ...modifica }))
-    expect(() => leggiBackup('ciao')).toThrow('JSON')
-    expect(con({ app: 'altro' })).toThrow('non è un backup')
+    const buono = datiProva()
+    const con = (modifica: object) => () => leggiDati(JSON.stringify({ ...buono, ...modifica }))
+    expect(() => leggiDati('ciao')).toThrow('JSON')
+    expect(con({ app: 'altro' })).toThrow('non è di InterviewPrep')
     expect(con({ versioneSchema: 9 })).toThrow('versione 9')
     expect(con({ tentativi: undefined })).toThrow('tentativi')
     expect(con({ stati: [{ ...buono.stati[0], livello: 7 }] })).toThrow('Riga 1')
     expect(con({ stati: [{ ...buono.stati[0], scadenza: '2026-02-31' }] })).toThrow('Riga 1')
     expect(con({ stati: [buono.stati[0], buono.stati[0]] })).toThrow('doppie')
-    expect(con({ esportatoIl: undefined })).toThrow('data')
-    expect(() => leggiDati(JSON.stringify(buono))).toThrow('revisione')
+    expect(con({ revisione: undefined })).toThrow('revisione')
   })
 })
 

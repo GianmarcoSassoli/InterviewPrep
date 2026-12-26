@@ -6,9 +6,10 @@ import { join } from 'node:path'
 import type { Plugin } from 'vite'
 import { WebSocketServer } from 'ws'
 import { leggiRisultati } from '../../src/logica/risultati.ts'
-import type { Risultato, SchedaSfida } from '../../src/tipiInterview.ts'
+import type { Recap, Risultato, SchedaSfida } from '../../src/tipiInterview.ts'
 import { corpo, scrivi, stessaOrigine } from '../salvaSuFile.ts'
-import { Sfida } from './sfida.ts'
+import { type Descrizione, Sfida } from './sfida.ts'
+import { SfidaAgent } from './sfidaAgent.ts'
 
 export const INDIRIZZO = '/api/interview'
 
@@ -58,14 +59,35 @@ export function creaInterview(radice: string, fileRisultati: string) {
     return turno
   }
 
-  const registra = (r: Omit<Risultato, 'id'>) =>
-    modifica((prima) => [...prima, { id: randomUUID(), ...r }])
+  async function registra(r: Omit<Risultato, 'id'>) {
+    const id = randomUUID()
+    await modifica((prima) => [...prima, { id, ...r }])
+    return id
+  }
+  const completa = (id: string, recap: Recap) =>
+    modifica((prima) => prima.map((r) => (r.id === id ? { ...r, recap } : r)))
+
+  async function apri(id: string): Promise<Sfida> {
+    const cartelle = {
+      sfida: join(radice, 'sfide', id),
+      soluzione: join(radice, 'soluzioni', id),
+      lavoro: join(radice, 'lavoro', id),
+    }
+    const descrizione: Descrizione = JSON.parse(
+      await readFile(join(cartelle.sfida, 'sfida.json'), 'utf8'),
+    )
+    const sfida = descrizione.ticket
+      ? new SfidaAgent(completa, id, cartelle, descrizione, registra)
+      : new Sfida(id, cartelle, descrizione, registra)
+    await sfida.carica()
+    return sfida
+  }
 
   async function trova(id: string): Promise<Sfida> {
     if (!/^[\w-]+$/.test(id)) throw new Rifiuto(404, 'Questa sfida non esiste.')
     let sfida = sfide.get(id)
     if (!sfida) {
-      sfida = Sfida.apri(radice, id, registra)
+      sfida = apri(id)
       sfide.set(id, sfida)
       sfida.catch(() => sfide.delete(id))
     }
@@ -95,10 +117,6 @@ export function creaInterview(radice: string, fileRisultati: string) {
 
     if (cosa === 'GET sfide' && !id) return schede()
     if (cosa === 'GET risultati') return risultati()
-    if (cosa === 'PUT risultati') {
-      const nuovi = leggiRisultati(JSON.parse(await corpo(richiesta)))
-      return modifica(() => nuovi)
-    }
 
     const sfida = await trova(id)
     const percorso = url.searchParams.get('percorso') ?? ''
@@ -126,9 +144,31 @@ export function creaInterview(radice: string, fileRisultati: string) {
         if (versione === null) throw new Rifiuto(409, 'Il file è cambiato fuori da questa pagina.')
         return { versione }
       }
-      default:
-        throw new Rifiuto(404, 'Indirizzo sconosciuto.')
     }
+    if (sfida instanceof SfidaAgent) {
+      switch (cosa) {
+        case 'GET sfide spiegazione':
+          return sfida.spiegazione()
+        case 'POST sfide ticket': {
+          const { spiegazione } = JSON.parse(await corpo(richiesta))
+          return sfida.consegnaTicket(String(spiegazione ?? ''))
+        }
+        case 'POST sfide salta':
+          return sfida.salta()
+        case 'GET sfide finale': {
+          const finale = sfida.vistaFinale()
+          if (!finale) throw new Rifiuto(403, 'Il recap si vede dopo l’ultimo ticket.')
+          return finale
+        }
+        case 'POST sfide risposte': {
+          const { risposte } = JSON.parse(await corpo(richiesta))
+          return sfida.rispondiFinale(Array.isArray(risposte) ? risposte.map(String) : [])
+        }
+        case 'POST sfide riprova':
+          return sfida.riprovaFinale()
+      }
+    }
+    throw new Rifiuto(404, 'Indirizzo sconosciuto.')
   }
 
   async function gestisci(richiesta: IncomingMessage, risposta: ServerResponse) {

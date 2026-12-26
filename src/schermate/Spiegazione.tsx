@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { TestoConCodice } from '../componenti/Codice'
+import { Modifiche } from '../componenti/Modifiche'
 import { leggiSoluzione } from '../db/interview'
-import { differenze, punti, type Riga } from '../logica/differenze'
 import type { Confronto, Soluzione } from '../tipiInterview'
 
 /** Dopo la consegna: i bug spiegati e le tue modifiche accanto a quelle di riferimento. */
@@ -26,26 +26,58 @@ export function Spiegazione() {
   }
   if (!soluzione) return null
 
-  const corretti = soluzione.confronti.filter((c) => c.riferimento !== null)
-  const altri = soluzione.confronti.filter((c) => c.riferimento === null)
-
   return (
     <>
       <title>{`Spiegazione di ${soluzione.titolo}, InterviewPrep`}</title>
       <h1>{soluzione.titolo}: i {soluzione.bug.length} bug</h1>
-      <ol className="mt-8 max-w-prose list-decimal space-y-6 pl-6 marker:font-semibold marker:text-tenue">
-        {soluzione.bug.map((b) => (
-          <li key={b.titolo}>
-            <h2 className="text-lg">
-              <TestoConCodice testo={b.titolo} />
-            </h2>
-            <p className="font-mono text-[0.875rem] text-tenue">{b.file.split('/').at(-1)}</p>
-            <p className="mt-1">
-              <TestoConCodice testo={b.spiegazione} />
-            </p>
-          </li>
-        ))}
-      </ol>
+      <Correzioni soluzione={soluzione} />
+      <Torna />
+    </>
+  )
+}
+
+/** I bug spiegati, poi il tuo codice accanto a quello di riferimento. */
+export function Correzioni({ soluzione }: { soluzione: Soluzione }) {
+  const corretti = soluzione.confronti.filter((c) => c.riferimento !== null)
+  const altri = soluzione.confronti.filter((c) => c.riferimento === null)
+  // Una sfida chatbot ha un ticket solo, già nel README: i suoi bug stanno in un unico elenco.
+  const gruppi =
+    soluzione.ticket.length > 0
+      ? soluzione.ticket.map((testo, i) => ({
+          titolo: `Ticket ${i + 1}`,
+          testo,
+          bug: soluzione.bug.filter((b) => b.ticket === i + 1),
+        }))
+      : [{ titolo: '', testo: '', bug: soluzione.bug }]
+
+  return (
+    <>
+      {gruppi.map((g) => {
+        const Titolo = g.titolo ? 'h4' : 'h2'
+        return (
+        <section key={g.titolo} className="mt-8 max-w-prose">
+          {g.titolo && (
+            <>
+              <h3 className="text-lg">{g.titolo}</h3>
+              <p className="mt-1 mb-4 text-tenue">{g.testo}</p>
+            </>
+          )}
+          <ol className="list-decimal space-y-6 pl-6 marker:font-semibold marker:text-tenue">
+            {g.bug.map((b) => (
+              <li key={b.titolo}>
+                <Titolo className="text-lg font-bold">
+                  <TestoConCodice testo={b.titolo} />
+                </Titolo>
+                <p className="font-mono text-[0.875rem] text-tenue">{b.file.split('/').at(-1)}</p>
+                <p className="mt-1">
+                  <TestoConCodice testo={b.spiegazione} />
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        )
+      })}
 
       <h2 className="mt-12">Le correzioni a confronto</h2>
       <p className="mt-1 max-w-prose text-tenue">
@@ -71,15 +103,15 @@ export function Spiegazione() {
           </div>
         </>
       )}
-      <Torna />
     </>
   )
 }
 
-function Torna() {
+/** `agent`: torna all'elenco delle sfide con l'agente. */
+export function Torna({ agent = false }: { agent?: boolean }) {
   return (
     <p className="mt-10">
-      <Link to="/interview" className="collegamento">
+      <Link to={agent ? '/interview?modalita=agent' : '/interview'} className="collegamento">
         Torna a Interview
       </Link>
     </p>
@@ -102,49 +134,4 @@ function File({ confronto: c }: { confronto: Confronto }) {
       </div>
     </section>
   )
-}
-
-const SEGNO = { uguale: ' ', tolta: '-', aggiunta: '+' }
-
-function Modifiche({ prima, dopo }: { prima: string; dopo: string }) {
-  const gruppi = punti(differenze(prima, dopo))
-  if (gruppi.length === 0) {
-    return <p className="rounded-sm bg-piano px-4 py-3">Nessuna modifica in questo file.</p>
-  }
-  return (
-    <div className="rounded-sm bg-piano py-2 font-mono text-[0.8125rem] leading-relaxed">
-      {gruppi.map((righe, g) => {
-        const margine = rientro(righe)
-        return (
-          <pre
-            key={g}
-            className={`break-words whitespace-pre-wrap ${g > 0 ? 'mt-2 border-t border-linea pt-2' : ''}`}
-          >
-            {righe.map((r, i) => (
-              // Le righe lunghe vanno a capo rientrate, così il cambiamento si vede sempre.
-              <div
-                key={i}
-                className={`pr-4 pl-12 -indent-8 ${
-                  r.tipo === 'aggiunta' ? 'bg-velo font-semibold' : ''
-                }`}
-              >
-                {SEGNO[r.tipo]}{' '}
-                {r.tipo === 'tolta' ? (
-                  <del className="text-tenue decoration-bordo">{r.testo.slice(margine)}</del>
-                ) : (
-                  r.testo.slice(margine)
-                )}
-              </div>
-            ))}
-          </pre>
-        )
-      })}
-    </div>
-  )
-}
-
-/** Gli spazi iniziali comuni a tutte le righe: toglierli lascia più posto al codice. */
-function rientro(righe: Riga[]) {
-  const piene = righe.filter((r) => r.testo.trim())
-  return Math.min(...piene.map((r) => r.testo.length - r.testo.trimStart().length))
 }

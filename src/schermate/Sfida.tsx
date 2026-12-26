@@ -1,19 +1,36 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Link, useParams } from 'react-router'
 import { chiama } from '../db/interview'
-import type { EsitoConsegna } from '../tipiInterview'
+import type { EsitoConsegna, Modo } from '../tipiInterview'
 import { Albero } from './sfida/Albero'
 import { Arrenditi } from './sfida/Arrenditi'
 import { Assistente } from './sfida/Assistente'
 import { Banco } from './sfida/banco'
 import { Centro } from './sfida/Centro'
 import { Consegna } from './sfida/Consegna'
+import { ConsegnaTicket } from './sfida/ConsegnaTicket'
 import { Cronometro } from './sfida/Cronometro'
 import { Divisore, useMisure } from './sfida/Divisore'
 import { Linguetta } from './sfida/Linguetta'
 import { Markdown } from './sfida/Markdown'
 import { PannelloTest } from './sfida/PannelloTest'
+import { PannelloTicket } from './sfida/PannelloTicket'
+import { Pm } from './sfida/Pm'
+import { SaltaTicket } from './sfida/SaltaTicket'
 import { Terminali } from './sfida/Terminali'
+
+type Scheda = 'readme' | 'ticket' | 'pm' | 'ai'
+
+const SCHEDE: [Scheda, string][] = [
+  ['readme', 'README'],
+  ['ai', 'Assistente'],
+]
+const SCHEDE_AGENT: [Scheda, string][] = [
+  ['readme', 'README'],
+  ['ticket', 'Ticket'],
+  ['pm', 'PM'],
+  ['ai', 'Agente'],
+]
 
 /** Il banco di lavoro di una sfida, a tutto schermo. */
 export function Sfida() {
@@ -24,11 +41,17 @@ export function Sfida() {
 function Lavoro({ id }: { id: string }) {
   const [banco] = useState(() => new Banco(id))
   const stato = useSyncExternalStore(banco.ascolta, banco.istantanea)
-  const [destra, setDestra] = useState<'readme' | 'ai'>('readme')
+  const [destra, setDestra] = useState<Scheda | null>(null)
+  const [testoAi, setTestoAi] = useState('')
+  const [testoPm, setTestoPm] = useState('')
+  const [modo, setModo] = useState<Modo>('ask')
   const [consegna, setConsegna] = useState<EsitoConsegna | 'in corso' | { problema: string } | null>(
     null,
   )
   const [arrende, setArrende] = useState(false)
+  const [sulTicket, setSulTicket] = useState<{ azione: 'consegna' | 'salta'; numero: number } | null>(
+    null,
+  )
   const misure = useMisure()
 
   useEffect(() => {
@@ -69,13 +92,19 @@ function Lavoro({ id }: { id: string }) {
 
   const aperta = stato.stato === 'in-corso'
   const consegnando = consegna === 'in corso'
+  const { agent } = stato
+  const schede = agent ? SCHEDE_AGENT : SCHEDE
+  const scheda = destra ?? (agent ? 'ticket' : 'readme')
+  const numero = agent?.ticket.length ?? 0
+  // Finché l'agente lavora il codice può cambiare: il ticket si consegna dopo.
+  const agenteAlLavoro = agent !== null && stato.inArrivo !== null
 
   return (
     <div className="banco flex h-dvh min-w-[60rem] flex-col text-[0.9375rem]">
       <title>{`${stato.titolo}, InterviewPrep`}</title>
       <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-6 border-b border-linea px-4 py-2">
         <div className="flex items-baseline gap-4">
-          <Link to="/interview" className="collegamento">
+          <Link to={agent ? '/interview?modalita=agent' : '/interview'} className="collegamento">
             Interview
           </Link>
           <h1 className="text-base">{stato.titolo}</h1>
@@ -84,14 +113,25 @@ function Lavoro({ id }: { id: string }) {
         <div className="flex justify-end gap-2">
           {aperta ? (
             <>
-              <button
-                type="button"
-                className="bottone bottone-piccolo"
-                disabled={consegnando}
-                onClick={() => setArrende(true)}
-              >
-                Mi arrendo
-              </button>
+              {agent ? (
+                <button
+                  type="button"
+                  className="bottone bottone-piccolo"
+                  disabled={agenteAlLavoro}
+                  onClick={() => setSulTicket({ azione: 'salta', numero })}
+                >
+                  Salta
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="bottone bottone-piccolo"
+                  disabled={consegnando}
+                  onClick={() => setArrende(true)}
+                >
+                  Mi arrendo
+                </button>
+              )}
               <button
                 type="button"
                 className="bottone bottone-piccolo"
@@ -100,18 +140,32 @@ function Lavoro({ id }: { id: string }) {
               >
                 {stato.test.inCorso ? 'Test in corso' : 'Esegui test'}
               </button>
-              <button
-                type="button"
-                className="bottone bottone-pieno bottone-piccolo"
-                disabled={consegnando}
-                onClick={() => void consegnaOra()}
-              >
-                {consegnando ? 'Controllo i test…' : 'Consegna'}
-              </button>
+              {agent ? (
+                <button
+                  type="button"
+                  className="bottone bottone-pieno bottone-piccolo"
+                  disabled={agenteAlLavoro}
+                  onClick={() => setSulTicket({ azione: 'consegna', numero })}
+                >
+                  Consegna ticket
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="bottone bottone-pieno bottone-piccolo"
+                  disabled={consegnando}
+                  onClick={() => void consegnaOra()}
+                >
+                  {consegnando ? 'Controllo i test…' : 'Consegna'}
+                </button>
+              )}
             </>
           ) : (
-            <Link to={`/interview/${id}/soluzione`} className="bottone bottone-piccolo">
-              Vedi la spiegazione
+            <Link
+              to={`/interview/${id}/${agent ? 'fine' : 'soluzione'}`}
+              className="bottone bottone-piccolo"
+            >
+              {agent ? 'Domande e recap' : 'Vedi la spiegazione'}
             </Link>
           )}
         </div>
@@ -134,27 +188,43 @@ function Lavoro({ id }: { id: string }) {
       >
         <Albero banco={banco} elenco={stato.elenco} className="col-start-1 row-start-1" />
         <PannelloTest banco={banco} stato={stato} className="col-start-1 row-start-3" />
-        <Centro banco={banco} anteprima={stato.anteprima} className="col-start-3 row-start-1" />
+        <Centro
+          banco={banco}
+          anteprima={stato.anteprima}
+          proposta={agent?.proposta ?? null}
+          className="col-start-3 row-start-1"
+        />
         <Terminali banco={banco} stato={stato} className="col-start-3 row-start-3" />
 
         <section
-          aria-label={destra === 'readme' ? 'README' : 'Assistente'}
+          aria-label={schede.find(([s]) => s === scheda)![1]}
           className="col-start-5 row-span-3 row-start-1 flex min-h-0 flex-col"
         >
           <div className="flex gap-4 border-b border-linea px-4">
-            <Linguetta attiva={destra === 'readme'} onClick={() => setDestra('readme')}>
-              README
-            </Linguetta>
-            <Linguetta attiva={destra === 'ai'} onClick={() => setDestra('ai')}>
-              Assistente
-            </Linguetta>
+            {schede.map(([valore, nome]) => (
+              <Linguetta key={valore} attiva={scheda === valore} onClick={() => setDestra(valore)}>
+                {nome}
+              </Linguetta>
+            ))}
           </div>
-          {destra === 'readme' ? (
+          {scheda === 'readme' && (
             <div tabIndex={0} className="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-10">
               <Markdown testo={stato.readme} />
             </div>
-          ) : (
-            <Assistente banco={banco} stato={stato} />
+          )}
+          {scheda === 'ticket' && agent && <PannelloTicket agent={agent} />}
+          {scheda === 'pm' && agent && (
+            <Pm banco={banco} stato={stato} testo={testoPm} setTesto={setTestoPm} />
+          )}
+          {scheda === 'ai' && (
+            <Assistente
+              banco={banco}
+              stato={stato}
+              testo={testoAi}
+              setTesto={setTestoAi}
+              modo={modo}
+              setModo={setModo}
+            />
           )}
         </section>
 
@@ -183,6 +253,23 @@ function Lavoro({ id }: { id: string }) {
         />
       </main>
 
+      {sulTicket?.azione === 'consegna' && (
+        <ConsegnaTicket
+          banco={banco}
+          numero={sulTicket.numero}
+          chiudi={() => setSulTicket(null)}
+          avanti={() => setDestra('ticket')}
+        />
+      )}
+      {sulTicket?.azione === 'salta' && (
+        <SaltaTicket
+          banco={banco}
+          numero={sulTicket.numero}
+          ultimo={sulTicket.numero === agent?.totali}
+          chiudi={() => setSulTicket(null)}
+          avanti={() => setDestra('ticket')}
+        />
+      )}
       {arrende && <Arrenditi banco={banco} chiudi={() => setArrende(false)} />}
       {consegna && consegna !== 'in corso' && (
         <Consegna

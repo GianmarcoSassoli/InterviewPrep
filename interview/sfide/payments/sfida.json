@@ -1,0 +1,31 @@
+{
+  "titolo": "Payments",
+  "livello": "H",
+  "descrizione": "Il server che incassa i pagamenti con carta per piccoli negozi: parla con la banca, restituisce i soldi e ogni sera paga i negozi. Quattro ticket su un progetto con più classi.",
+  "tecnologie": [
+    "Java 21",
+    "Spring Boot",
+    "JPA",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 10
+  },
+  "ticket": [
+    "A lady has paid twice for her shoes. She has pressed the button once, she is sure, and the shop believes her. The shop says that our server did not answer and then answered. And another shop has given away a sofa: the customer had paid, but only for a lamp. I am very worried, please look at this first.",
+    "This month we have given back more money than we have received for one payment. It is not a big sum, but I do not know how to explain it to the accountant. The shop says that it has only pressed the button of the refunds as always. Maybe somebody is trying to steal from us.",
+    "The owner of the flower shop is happy: she says that when she gives money back to a customer, we pay it. I checked, and she is right, but only sometimes. And a bookshop got a letter that we are sending them minus three euros. What does it mean? Please fix the transfers of the evening.",
+    "The accountant of a big customer has called again. For him every month there are some cents missing, always a different number, and once we were the ones who had taken less. He is right to be precise, and I would like to be precise too."
+  ]
+}

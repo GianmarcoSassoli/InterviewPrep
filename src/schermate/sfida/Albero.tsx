@@ -8,6 +8,8 @@ interface Props {
   className: string
 }
 
+const POCHI = 20 // sotto questo numero di file le cartelle partono aperte
+
 export function Albero({ banco, elenco, className }: Props) {
   const { attivo, aperti } = useSyncExternalStore(
     banco.documenti.ascolta,
@@ -22,6 +24,7 @@ export function Albero({ banco, elenco, className }: Props) {
         <Contenuto
           cartella={albero}
           livello={0}
+          aperte={elenco.length <= POCHI}
           attivo={attivo}
           daSalvare={new Set(aperti.filter((a) => a.daSalvare).map((a) => a.percorso))}
           apri={(p) => void banco.documenti.apri(p)}
@@ -34,18 +37,19 @@ export function Albero({ banco, elenco, className }: Props) {
 interface PropsContenuto {
   cartella: Cartella
   livello: number
+  aperte: boolean
   attivo: string | null
   daSalvare: Set<string>
   apri: (percorso: string) => void
 }
 
-function Contenuto({ cartella, livello, attivo, daSalvare, apri }: PropsContenuto) {
+function Contenuto({ cartella, livello, aperte, attivo, daSalvare, apri }: PropsContenuto) {
   const rientro = { paddingLeft: `${0.75 + livello * 0.75}rem` }
   return (
     <ul>
       {cartella.cartelle.map((c) => (
         <li key={c.percorso}>
-          <details>
+          <details open={aperte}>
             <summary
               style={rientro}
               className="cursor-pointer py-0.5 pr-3 whitespace-nowrap text-tenue marker:text-bordo hover:text-inchiostro"
@@ -55,6 +59,7 @@ function Contenuto({ cartella, livello, attivo, daSalvare, apri }: PropsContenut
             <Contenuto
               cartella={c}
               livello={livello + 1}
+              aperte={aperte}
               attivo={attivo}
               daSalvare={daSalvare}
               apri={apri}

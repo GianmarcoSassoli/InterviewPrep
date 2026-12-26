@@ -1,0 +1,22 @@
+{
+  "domande": [
+    "Cosa fa il negozio quando non riceve risposta?",
+    "Come riconosciamo che è la stessa richiesta?",
+    "Se la banca non risponde, i soldi sono stati presi o no? Come si scopre?",
+    "Cosa aveva di particolare la richiesta del divano?"
+  ],
+  "casi": [
+    {
+      "cartella": "risposta-persa",
+      "caso": "se si perde la risposta della banca, il cliente paga una volta"
+    },
+    {
+      "cartella": "richiesta-persa",
+      "caso": "se la richiesta non è mai arrivata alla banca, si paga al secondo tentativo"
+    },
+    {
+      "cartella": "altro-importo",
+      "caso": "la stessa chiave con un altro importo si rifiuta"
+    }
+  ]
+}

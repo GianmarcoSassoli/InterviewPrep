@@ -1,0 +1,34 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "I compiti e le verifiche si pesano a gruppi",
+      "file": "src/main/java/com/school/AverageCalculator.java",
+      "spiegazione": "Una verifica vale come due compiti. Il codice faceva prima la media delle verifiche e quella dei compiti, e poi pesava le due medie: con quattro compiti e una verifica, la verifica da sola valeva il doppio di tutti i compiti insieme. Con un voto per tipo il risultato è lo stesso, quindi i test passavano. Il peso va dato a ogni voto."
+    },
+    {
+      "ticket": 1,
+      "titolo": "La pagella arrotonda un numero già arrotondato",
+      "file": "src/main/java/com/school/ReportCards.java",
+      "spiegazione": "Una media di 5,45 mostrata con un decimale diventa 5,5, e 5,5 arrotondato diventa 6. La pagella partiva dal numero mostrato alle famiglie invece che da quello esatto. Si arrotonda una volta sola, alla fine."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Un nuovo tentativo può solo peggiorare le cose",
+      "file": "src/main/java/com/school/Retakes.java",
+      "spiegazione": "Il voto ripetuto usciva sempre dalla media, anche quando il nuovo era più basso. E con più tentativi sullo stesso voto, ognuno restava come un voto in più. Un voto e i suoi tentativi sono una cosa sola: si raggruppano, seguendo anche il tentativo di un tentativo, e del gruppo conta il migliore."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Chi non ha voti vale zero",
+      "file": "src/main/java/com/school/ClassStatistics.java",
+      "spiegazione": "`orElse(0)` trasformava “nessun voto” in uno zero. I due studenti arrivati a gennaio abbassavano la media della classe e finivano tra chi ha bisogno di aiuto. Un valore che manca non è zero: chi non ha voti si lascia fuori, sia dalla media sia dall’elenco."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Chi ha cambiato scuola conta ancora",
+      "file": "src/main/java/com/school/Register.java",
+      "spiegazione": "`leave` segnava lo studente come andato via, ma `students()` lo restituiva lo stesso: i suoi voti restavano nella media della classe. I voti devono rimanere nel registro, ma le domande sulla classe riguardano chi c’è adesso."
+    }
+  ]
+}

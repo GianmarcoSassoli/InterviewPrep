@@ -1,0 +1,22 @@
+{
+  "domande": [
+    "Come si capisce che una macchina non lavora più?",
+    "Quanto dura la conversione di un video lungo?",
+    "Quante volte si prova prima di arrendersi?",
+    "Cosa deve sapere il cliente quando non si riesce?"
+  ],
+  "casi": [
+    {
+      "cartella": "video-lungo",
+      "caso": "un video lungo resta alla sua macchina finché dà segni di vita"
+    },
+    {
+      "cartella": "tre-tentativi",
+      "caso": "dopo tre macchine spente il video è fallito e il cliente lo sa, una volta"
+    },
+    {
+      "cartella": "segno-di-altri",
+      "caso": "il segno di una macchina che ha perso il video non conta"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "domande": [
+    "Se il nuovo voto è più basso, quale conta?",
+    "Con tre tentativi, quanti voti restano?",
+    "Una verifica ripetuta vale ancora come una verifica?"
+  ],
+  "casi": [
+    {
+      "cartella": "peggiore",
+      "caso": "un tentativo andato peggio non cambia nulla"
+    },
+    {
+      "cartella": "tanti-tentativi",
+      "caso": "di tanti tentativi conta solo il migliore, una volta"
+    },
+    {
+      "cartella": "tentativo-di-tentativo",
+      "caso": "il tentativo di un tentativo riguarda lo stesso voto"
+    },
+    {
+      "cartella": "resta-verifica",
+      "caso": "una verifica ripetuta vale ancora come verifica"
+    }
+  ]
+}

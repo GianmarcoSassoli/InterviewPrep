@@ -1,0 +1,40 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Chi è già nella lista non cambia posto",
+      "file": "src/main/java/com/search/PhraseTree.java",
+      "spiegazione": "Ogni nodo dell’albero tiene pronta la sua lista dei migliori. `put` la riordinava solo quando la frase entrava per la prima volta: se poi diventava popolare, restava dov’era. Ogni ricerca può cambiare l’ordine, quindi la lista va rifatta lungo tutto il percorso, dalla foglia alla radice."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Una persona sola vale come tante",
+      "file": "src/main/java/com/search/Phrase.java",
+      "spiegazione": "Contava il numero di ricerche, quindi chi cercava la propria pizzeria cinquanta volte al giorno arrivava in cima. Conta quante persone diverse hanno cercato quella cosa: serve ricordare chi, non solo quanto."
+    },
+    {
+      "ticket": 2,
+      "titolo": "La frase tolta resta nelle liste più corte",
+      "file": "src/main/java/com/search/PhraseTree.java",
+      "spiegazione": "La frase veniva tolta solo dal nodo della sua ultima lettera. Scrivendola tutta spariva, ed è quello che provava il test, ma scrivendo solo l’inizio i nodi precedenti la mostravano ancora. Vanno rifatte tutte le liste del percorso, e così il posto libero viene preso dalla frase seguente."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Il divieto vale solo per una scrittura precisa",
+      "file": "src/main/java/com/search/ForbiddenPhrases.java",
+      "spiegazione": "La frase vietata era ricordata lettera per lettera: scritta con una maiuscola o uno spazio in più tornava tra i suggerimenti. Il confronto deve usare la stessa chiave che si usa per riconoscere due ricerche uguali."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Accenti e spazi doppi fanno due ricerche diverse",
+      "file": "src/main/java/com/search/TextKey.java",
+      "spiegazione": "`TextKey` toglieva le maiuscole ma non gli accenti né gli spazi in più. “Café” e “cafe” diventavano due frasi: doppioni nella lista per qualcuno, nessun risultato per altri. Si normalizza il testo, si tolgono i segni degli accenti e si riducono gli spazi."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Quello che si scrive non passa dalla stessa pulizia",
+      "file": "src/main/java/com/search/SearchBox.java",
+      "spiegazione": "Le frasi erano salvate con la loro chiave, ma le lettere digitate si cercavano così com’erano. Con una maiuscola all’inizio, che il telefono mette da solo, non si trovava niente. Le due parti devono usare la stessa funzione."
+    }
+  ]
+}

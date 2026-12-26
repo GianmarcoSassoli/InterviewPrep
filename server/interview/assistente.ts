@@ -1,7 +1,5 @@
-import { tmpdir } from 'node:os'
 import type { Contesto, MessaggioChat } from '../../src/tipiInterview.ts'
 
-const MODELLO = 'claude-haiku-5-5'
 const RIGHE_TERMINALE = 200
 const FILE_CITATI = 3
 const MESSAGGI_PRECEDENTI = 40
@@ -88,7 +86,10 @@ export function componi({ mappa, chat, domanda, contesto, aperti, citati }: Mate
   if (chat.length > 0) {
     const righe = chat
       .slice(-MESSAGGI_PRECEDENTI)
-      .map((m) => `${m.da === 'tu' ? 'Candidate' : 'You'}: ${m.testo}`)
+      .map(({ da, testo, passi }) => {
+        const fatto = passi?.length ? `(${passi.join('; ')})\n` : ''
+        return `${da === 'tu' ? 'Candidate' : 'You'}: ${fatto}${testo}`
+      })
     parti.push(`<conversation_so_far>\n${righe.join('\n\n')}\n</conversation_so_far>`)
   }
   for (const { percorso, testo } of aperti) {
@@ -107,76 +108,4 @@ export function componi({ mappa, chat, domanda, contesto, aperti, citati }: Mate
   }
   parti.push(`<candidate_message>\n${domanda}\n</candidate_message>`)
   return parti.join('\n\n')
-}
-
-const PROBLEMI: Record<string, string> = {
-  authentication_failed:
-    'Claude non è collegato. Scrivi "claude auth login" in un terminale, accedi con il tuo abbonamento e riprova.',
-  billing_error: 'Il tuo abbonamento Claude non permette questa richiesta.',
-  rate_limit: 'Hai raggiunto il limite del tuo abbonamento Claude. Riprova più tardi.',
-  overloaded: 'Claude è sovraccarico. Riprova tra poco.',
-  server_error: 'Claude non risponde. Riprova tra poco.',
-}
-
-/** Usa sempre l'abbonamento: una chiave API presente sul computer non viene considerata. */
-function accesso() {
-  const pulito = { ...process.env }
-  delete pulito.ANTHROPIC_API_KEY
-  delete pulito.ANTHROPIC_AUTH_TOKEN
-  pulito.CLAUDE_CODE_MAX_RETRIES = '3' // meglio un avviso presto che un'attesa lunga
-  return pulito
-}
-
-/**
- * Manda il messaggio a Claude e restituisce la risposta. `suPezzo` riceve il testo man mano.
- * Nessuno strumento, nessuna impostazione personale, nessuna sessione salvata da Claude Code.
- */
-export async function chiedi(
-  messaggio: string,
-  interruttore: AbortController,
-  suPezzo: (testo: string) => void,
-): Promise<string> {
-  const { query } = await import('@anthropic-ai/claude-agent-sdk')
-  let risposta = ''
-  let problema = ''
-  try {
-    for await (const m of query({
-      prompt: messaggio,
-      options: {
-        model: MODELLO,
-        systemPrompt: REGOLE,
-        tools: [],
-        mcpServers: {},
-        strictMcpConfig: true,
-        settingSources: [],
-        persistSession: false,
-        maxTurns: 1,
-        effort: 'low',
-        title: 'InterviewPrep', // altrimenti chiede a Claude di inventarne uno, a ogni messaggio
-        includePartialMessages: true,
-        cwd: tmpdir(), // non la cartella del progetto: l'AI non deve sapere dove si trova
-        env: accesso(),
-        abortController: interruttore,
-      },
-    })) {
-      if (m.type === 'stream_event') {
-        const e = m.event
-        if (e.type === 'content_block_delta' && e.delta.type === 'text_delta') {
-          risposta += e.delta.text
-          suPezzo(e.delta.text)
-        }
-      } else if (m.type === 'assistant' && m.error) {
-        const testo = m.message.content.map((b) => (b.type === 'text' ? b.text : '')).join('')
-        problema = PROBLEMI[m.error] ?? `Claude non ha risposto: ${testo || m.error}`
-      } else if (m.type === 'result' && m.subtype === 'success' && !m.is_error && !risposta) {
-        risposta = m.result
-      }
-    }
-  } catch (errore) {
-    if (interruttore.signal.aborted) return risposta
-    if (!problema) throw new Error(`Claude non ha risposto: ${(errore as Error).message}`)
-  }
-  if (problema) throw new Error(problema)
-  if (!risposta && !interruttore.signal.aborted) throw new Error('Claude non ha risposto. Riprova.')
-  return risposta
 }

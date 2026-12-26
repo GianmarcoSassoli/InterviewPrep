@@ -1,26 +1,46 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { ALTRI_APERTI } from '../../tipiInterview'
+import {
+  type Dispatch,
+  type SetStateAction,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react'
+import { ALTRI_APERTI, type Modo } from '../../tipiInterview'
 import type { Banco, StatoBanco } from './banco'
-import { Markdown } from './Markdown'
+import { Conversazione } from './Conversazione'
 
 const SUGGERITI = 6
 
-export function Assistente({ banco, stato }: { banco: Banco; stato: StatoBanco }) {
-  const { chat, inArrivo, rifiuto, terminali, terminale } = stato
+const MODI: [Modo, string, string][] = [
+  ['ask', 'Ask', 'Risponde sul codice. Non modifica nulla.'],
+  ['plan', 'Plan', 'Scrive i passi. Non modifica nulla.'],
+  ['agent', 'Agent', 'Scrive i test e le correzioni che descrivi. Ogni modifica la approvi tu.'],
+]
+
+interface Props {
+  banco: Banco
+  stato: StatoBanco
+  /** Ciò che stai scrivendo e la modalità: restano anche se passi a un'altra scheda. */
+  testo: string
+  setTesto: Dispatch<SetStateAction<string>>
+  modo: Modo
+  setModo: (m: Modo) => void
+}
+
+/** La chat con l'AI: l'assistente delle sfide chatbot, oppure l'agente con le sue modalità. */
+export function Assistente({ banco, stato, testo, setTesto, modo, setModo }: Props) {
+  const { chat, inArrivo, rifiuto, terminali, terminale, agent } = stato
+  const aperta = stato.stato === 'in-corso' || !agent
   const { attivo, riga, aperti } = useSyncExternalStore(
     banco.documenti.ascolta,
     banco.documenti.istantanea,
   )
-  const [testo, setTesto] = useState('')
   const [inviata, setInviata] = useState('')
   const [attesa, setAttesa] = useState(false) // spedita, ma il server non l'ha ancora presa
   const campo = useRef<HTMLTextAreaElement>(null)
-  const fondo = useRef<HTMLDivElement>(null)
   const occupata = inArrivo !== null || attesa
 
-  useEffect(() => {
-    fondo.current?.scrollIntoView({ block: 'end' })
-  }, [chat, inArrivo])
   useEffect(() => {
     if (inArrivo !== null) setAttesa(false)
   }, [inArrivo])
@@ -29,7 +49,7 @@ export function Assistente({ banco, stato }: { banco: Banco; stato: StatoBanco }
     if (!rifiuto) return
     setAttesa(false)
     setTesto((t) => t || inviata)
-  }, [rifiuto, inviata])
+  }, [rifiuto, inviata, setTesto])
 
   const nomeTerminale = terminali.find((t) => t.id === terminale)?.nome
   const altri = Math.min(aperti.length - 1, ALTRI_APERTI)
@@ -62,7 +82,7 @@ export function Assistente({ banco, stato }: { banco: Banco; stato: StatoBanco }
     setInviata(domanda)
     setTesto('')
     setAttesa(true)
-    void banco.chiedi(domanda)
+    void banco.chiedi(domanda, agent ? modo : undefined)
   }
 
   function tasto(e: React.KeyboardEvent) {
@@ -78,26 +98,19 @@ export function Assistente({ banco, stato }: { banco: Banco; stato: StatoBanco }
 
   return (
     <>
-      <div tabIndex={0} className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4" aria-live="polite">
-        {chat.length === 0 && !occupata && (
-          <p className="text-tenue">
-            Sa quali file e funzioni ci sono e chi chiama chi. Il codice lo legge solo nei file che
-            hai aperto e in quelli che citi con @. Il ticket glielo spieghi tu.
-          </p>
-        )}
-        {chat.map((m, i) =>
-          m.da === 'tu' ? (
-            <Domanda key={i} testo={m.testo} />
-          ) : (
-            <div key={i}>
-              <Markdown testo={m.testo} />
-            </div>
-          ),
-        )}
-        {attesa && <Domanda testo={inviata} />}
-        {occupata && (inArrivo ? <Markdown testo={inArrivo} /> : <p className="text-tenue">Pensa…</p>)}
-        <div ref={fondo} />
-      </div>
+      <Conversazione
+        messaggi={chat}
+        inviata={attesa ? inviata : null}
+        inArrivo={inArrivo}
+        passi={agent?.passi}
+        attesa={agent?.proposta ? 'Aspetta che tu decida sulla modifica.' : 'Pensa…'}
+      >
+        <p className="text-tenue">
+          {agent
+            ? 'Può leggere tutto il progetto, ma non conosce il ticket né le risposte del PM: glieli spieghi tu. Non trova il bug al posto tuo.'
+            : 'Sa quali file e funzioni ci sono e chi chiama chi. Il codice lo legge solo nei file che hai aperto e in quelli che citi con @. Il ticket glielo spieghi tu.'}
+        </p>
+      </Conversazione>
 
       <div className="border-t border-linea p-3">
         {rifiuto && (
@@ -121,14 +134,39 @@ export function Assistente({ banco, stato }: { banco: Banco; stato: StatoBanco }
             ))}
           </ul>
         )}
+        {agent && aperta && (
+          <fieldset className="mb-2">
+            <legend className="sr-only">Modalità</legend>
+            <div className="flex gap-4">
+              {MODI.map(([valore, nome]) => (
+                <label key={valore} className="flex cursor-pointer items-center gap-1.5">
+                  <input
+                    type="radio"
+                    name="modo"
+                    className="accent-accento"
+                    checked={modo === valore}
+                    onChange={() => setModo(valore)}
+                  />
+                  {nome}
+                </label>
+              ))}
+            </div>
+            <p className="mt-1 text-sm text-tenue">{MODI.find(([m]) => m === modo)![2]}</p>
+          </fieldset>
+        )}
         <p className="mb-1.5 text-sm text-tenue">
-          {legge.length > 0 ? `L'AI legge: ${legge.join('; ')}` : "L'AI non legge file né terminali."}
+          {agent
+            ? legge.length > 0 && `Hai davanti: ${legge.join('; ')}`
+            : legge.length > 0
+              ? `L'AI legge: ${legge.join('; ')}`
+              : "L'AI non legge file né terminali."}
         </p>
         <textarea
           ref={campo}
           rows={3}
-          aria-label="Scrivi all'AI"
-          placeholder="Scrivi all'AI"
+          aria-label={agent ? "Scrivi all'agente" : "Scrivi all'AI"}
+          placeholder={agent ? "Scrivi all'agente" : "Scrivi all'AI"}
+          disabled={!aperta}
           className="campo resize-none"
           value={testo}
           onChange={(e) => setTesto(e.target.value)}
@@ -147,7 +185,7 @@ export function Assistente({ banco, stato }: { banco: Banco; stato: StatoBanco }
             <button
               type="button"
               className="bottone bottone-piccolo"
-              disabled={!testo.trim() || occupata}
+              disabled={!testo.trim() || occupata || !aperta}
               onClick={manda}
             >
               Invia
@@ -156,11 +194,5 @@ export function Assistente({ banco, stato }: { banco: Banco; stato: StatoBanco }
         </div>
       </div>
     </>
-  )
-}
-
-function Domanda({ testo }: { testo: string }) {
-  return (
-    <p className="ml-6 rounded-md bg-velo px-3 py-2 break-words whitespace-pre-wrap">{testo}</p>
   )
 }

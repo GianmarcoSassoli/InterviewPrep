@@ -1,0 +1,31 @@
+{
+  "titolo": "Matchmaking",
+  "livello": "H",
+  "descrizione": "Il server di un gioco per due: sala d’attesa, partite, punti e classifica. Quattro ticket su un progetto con più classi, dove trovare il punto giusto è metà del lavoro.",
+  "tecnologie": [
+    "Java 21",
+    "Spring Boot",
+    "JPA",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 17
+  },
+  "ticket": [
+    "Yesterday evening I saw forty people in the lobby and only one match started. Some of them gave up after ten minutes. People come here to play, not to look at a list of names. Please get them playing.",
+    "Somebody told me that he was in two matches at the same time, and of course he lost one of them. He says he only wanted to play once. I tried with my phone and it works fine, so I cannot tell you when it happens.",
+    "Last night the ranking took ages to open. With a few friends it was quick, but now there are thousands of us. Please make it fast, and be careful: people here take their position very seriously.",
+    "Some players say that their points are wrong after a match. I think the ranking is still showing the old ones, because that is the page we touched last. Not everybody complains: a couple of people look rather happy about it."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "domande": [
+    "Cosa hanno in comune i clienti con la pagina lenta?",
+    "Quanto ci mette il mercato a rispondere?",
+    "Cosa possedeva il cliente a cui la pagina non si apre?",
+    "Come si mostra un titolo senza prezzo?",
+    "Quanto può essere vecchio un prezzo?"
+  ],
+  "casi": [
+    {
+      "cartella": "tanti-titoli",
+      "caso": "la pagina resta veloce con tanti titoli"
+    },
+    {
+      "cartella": "venduto",
+      "caso": "un titolo venduto tutto non conta, anche se non ha più un prezzo"
+    },
+    {
+      "cartella": "senza-prezzo",
+      "caso": "un titolo senza prezzo si vede senza valore, e il resto funziona"
+    },
+    {
+      "cartella": "prezzo-vecchio",
+      "caso": "il valore segue il mercato"
+    }
+  ]
+}

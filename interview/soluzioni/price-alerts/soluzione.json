@@ -1,0 +1,40 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Ogni prezzo nuovo riaccende l’avviso",
+      "file": "src/main/java/com/alerts/AlertService.java",
+      "spiegazione": "Dopo il messaggio l’avviso va spento (`ready` falso) e si riaccende solo quando il prezzo torna indietro. La condizione guardava solo `ready` e non `reached`: il primo prezzo dopo il messaggio lo riaccendeva anche se era ancora oltre la soglia, e quello seguente scriveva di nuovo. Togliere del tutto quel ramo ferma i messaggi, ma anche quelli giusti: se il prezzo torna indietro e ci arriva di nuovo, il cliente vuole saperlo."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Per chi aspetta un ribasso il prezzo esatto non conta",
+      "file": "src/main/java/com/alerts/Alert.java",
+      "spiegazione": "`isReachedBy` usa `>=` per chi aspetta un rialzo ma usava `<` per chi aspetta un ribasso. Con il titolo fermo intorno alla soglia, il prezzo esatto risultava “tornato indietro”: riaccendeva l’avviso e al centesimo sotto partiva un altro messaggio. Era anche un avviso in ritardo, perché arrivare al prezzo esatto vale come raggiunto."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Le ore di silenzio che passano la mezzanotte non valgono mai",
+      "file": "src/main/java/com/alerts/QuietHours.java",
+      "spiegazione": "Con inizio 22:00 e fine 07:00 nessun orario è insieme dopo l’inizio e prima della fine, quindi `includes` diceva sempre no. Quando la fine viene prima dell’inizio le due condizioni vanno unite con `||`. Le ore nello stesso giorno funzionavano, e i test provavano solo quelle."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Dei messaggi trattenuti resta solo l’ultimo",
+      "file": "src/main/java/com/alerts/HeldMessages.java",
+      "spiegazione": "La mappa teneva un messaggio per cliente: `put` sostituiva il precedente, così finito il silenzio ne arrivava uno solo. Serve una lista per cliente, nell’ordine in cui sono nati."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Gli avvisi già partiti non seguono il cambio",
+      "file": "src/main/java/com/alerts/SplitService.java",
+      "spiegazione": "Il filtro su `ready()` saltava gli avvisi che avevano già scritto al cliente: la loro soglia restava quella vecchia e da lì in poi non si riaccendevano più, o si riaccendevano nel momento sbagliato. I clienti nuovi non c’entrano: conta se l’avviso era già partito."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Il nuovo prezzo guarda solo le azioni nuove",
+      "file": "src/main/java/com/alerts/StockSplit.java",
+      "spiegazione": "`adjust` divideva per `newShares` e ignorava `oldShares`. Con “una diventa due” il conto torna, con “due diventano tre” o “quattro diventano una” no. In più la divisione tra interi taglia i centesimi: il PM vuole l’arrotondamento al centesimo più vicino."
+    }
+  ]
+}

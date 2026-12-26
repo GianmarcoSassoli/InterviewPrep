@@ -1,0 +1,46 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Si vendono le ultime azioni comprate, non le prime",
+      "file": "src/main/java/com/portfolio/service/Ledger.java",
+      "spiegazione": "`push` su una `ArrayDeque` mette in testa, e `poll` prende dalla testa: gli acquisti uscivano dal più recente. Con un solo acquisto non si nota, con due sì, sia nelle vendite sia nel guadagno di quello che resta. Gli acquisti vanno in coda (`addLast`), mentre quello che avanza da un acquisto usato in parte torna in testa."
+    },
+    {
+      "ticket": 1,
+      "titolo": "Le operazioni seguono l’ordine di arrivo, non la data",
+      "file": "src/main/java/com/portfolio/repository/TradeRepository.java",
+      "spiegazione": "La query ordinava per `id`, cioè per ordine nel file. Alcune banche mettono in cima le operazioni più recenti: la vendita veniva letta prima dell’acquisto e la pagina rispondeva con un errore. L’ordine giusto è per giorno, poi per `id`."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Il numero di un’operazione non è unico al mondo",
+      "file": "src/main/java/com/portfolio/service/TradeImport.java",
+      "spiegazione": "`existsByNumber` cercava il numero tra tutte le operazioni di tutti. Due clienti, o due banche, possono avere lo stesso numero: la seconda operazione risultava già caricata e spariva senza dirlo. L’operazione si riconosce da cliente, banca e numero insieme. Lo stesso controllo ignorava anche le correzioni: se la banca rimanda un numero con dati diversi, valgono quelli nuovi."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Una domanda al mercato per ogni titolo",
+      "file": "src/main/java/com/portfolio/service/PositionService.java",
+      "spiegazione": "Il mercato risponde in un secondo, per un titolo o per cento. Il ciclo faceva una domanda per titolo, compresi quelli venduti da anni: con trenta titoli, trenta secondi. Prima si decide quali titoli servono, poi si chiede una volta sola."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Un titolo senza prezzo blocca tutta la pagina",
+      "file": "src/main/java/com/portfolio/service/PositionService.java",
+      "spiegazione": "Una società chiusa non è più sul mercato e il suo prezzo manca nella risposta: il `null` finiva in una moltiplicazione e la pagina non si apriva. Succedeva anche se le azioni erano state vendute da anni, perché il prezzo si chiedeva lo stesso. La posizione si mostra senza valore e il totale conta le altre."
+    },
+    {
+      "ticket": 4,
+      "titolo": "Il costo usa il cambio di oggi",
+      "file": "src/main/java/com/portfolio/service/PositionService.java",
+      "spiegazione": "Il guadagno in euro è il valore di oggi meno quello che si è speso allora. Il costo veniva convertito con il cambio di oggi, quindi il guadagno ignorava quanto è cambiato il dollaro nel frattempo. Ogni acquisto va convertito con il cambio del suo giorno, come già faceva `SaleService`."
+    },
+    {
+      "ticket": 4,
+      "titolo": "Nei giorni senza cambio i dollari diventano euro",
+      "file": "src/main/java/com/portfolio/service/EuroConverter.java",
+      "spiegazione": "La banca centrale pubblica il cambio solo nei giorni lavorativi. Se per quel giorno mancava, `orElse(amount)` restituiva i dollari come se fossero euro: ogni sabato il valore saliva. Vale l’ultimo cambio pubblicato prima di quel giorno, mai uno successivo. Un valore di ripiego silenzioso nasconde il problema; se non c’è nessun cambio è meglio un errore."
+    }
+  ]
+}

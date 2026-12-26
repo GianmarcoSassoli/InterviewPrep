@@ -1,0 +1,28 @@
+{
+  "titolo": "Gradebook",
+  "livello": "M",
+  "descrizione": "Il registro di una classe: voti, medie, pagelle e i numeri per la preside. Tre ticket su conti che famiglie e insegnanti contestano.",
+  "tecnologie": [
+    "Java 21",
+    "JUnit"
+  ],
+  "anteprima": null,
+  "terminali": [
+    {
+      "nome": "progetto",
+      "cartella": "."
+    }
+  ],
+  "test": {
+    "cartella": ".",
+    "comando": "./mvnw test",
+    "sorgenti": "src/test",
+    "rapporti": "target/surefire-reports",
+    "quanti": 6
+  },
+  "ticket": [
+    "Two families came to school with a calculator. One says that the average of their daughter is too low, the other has a son who passed and should not have, and they are honest people. I did the numbers for my own class and they were right. Maybe they do not know how we count. Please check before the meeting of Friday.",
+    "A boy took a test again to improve his grade, and his average went down. He cried in my office. We tell the students that they can only win by trying again. Another girl tried three times, and now she has more grades than the others.",
+    "The head of the school says that my class is the worst of all, and it is only since January. I know my students, they are good. She also has a list of those who need help, and there are two names of students that I have hardly met. I think she is reading the numbers of another class."
+  ]
+}

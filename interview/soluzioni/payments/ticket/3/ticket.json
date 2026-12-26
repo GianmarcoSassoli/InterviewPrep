@@ -1,0 +1,21 @@
+{
+  "domande": [
+    "Quando era stato fatto il rimborso, prima o dopo il bonifico?",
+    "Da dove si toglie un rimborso di un pagamento già trasferito?",
+    "Cosa succede se una sera il totale è sotto zero?"
+  ],
+  "casi": [
+    {
+      "cartella": "rimborso-dopo",
+      "caso": "un rimborso arrivato dopo il bonifico si toglie da quello seguente"
+    },
+    {
+      "cartella": "sotto-zero",
+      "caso": "se il totale non è positivo si aspetta la sera dopo"
+    },
+    {
+      "cartella": "dimenticato",
+      "caso": "quello che il negozio deve non si dimentica"
+    }
+  ]
+}

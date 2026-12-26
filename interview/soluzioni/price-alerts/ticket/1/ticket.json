@@ -1,0 +1,21 @@
+{
+  "domande": [
+    "Se il prezzo resta oltre la soglia, quanti messaggi deve ricevere?",
+    "Se torna indietro e poi raggiunge di nuovo la soglia, va avvisato ancora?",
+    "Arrivare al prezzo esatto vale come raggiunto?"
+  ],
+  "casi": [
+    {
+      "cartella": "ripete",
+      "caso": "finché il prezzo resta oltre la soglia arriva un solo messaggio"
+    },
+    {
+      "cartella": "mai-piu",
+      "caso": "se il prezzo torna indietro e ci arriva di nuovo, si riscrive"
+    },
+    {
+      "cartella": "esatto",
+      "caso": "il prezzo esatto vale come raggiunto, anche per chi aspetta un ribasso"
+    }
+  ]
+}

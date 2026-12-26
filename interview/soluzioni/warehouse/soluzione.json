@@ -1,0 +1,34 @@
+{
+  "bug": [
+    {
+      "ticket": 1,
+      "titolo": "Le scatole escono in ordine di arrivo",
+      "file": "src/main/java/com/warehouse/service/StockService.java",
+      "spiegazione": "`usable` prendeva le scatole nell’ordine in cui erano arrivate e non guardava mai la scadenza. Il cibo che scade prima restava sullo scaffale, e quello già troppo vecchio partiva lo stesso. Si esclude ciò che non ha più abbastanza giorni, si ordina per scadenza e si decide dove mettere le scatole senza data: un `null` in un ordinamento non va lasciato al caso. Il numero di scatole libere usa lo stesso metodo, quindi si corregge da solo."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Le scatole tornano tutte sullo stesso scaffale",
+      "file": "src/main/java/com/warehouse/service/PickingService.java",
+      "spiegazione": "Un ordine può prendere scatole da più posti, ma annullandolo tornavano tutte nel primo. Il totale era giusto, per questo nessun test se ne accorgeva, ma ogni scaffale era sbagliato. Ogni prelievo sa da dove viene e quante scatole ha: si restituisce prelievo per prelievo."
+    },
+    {
+      "ticket": 2,
+      "titolo": "Chi vuole meno scatole non le restituisce",
+      "file": "src/main/java/com/warehouse/service/OrderService.java",
+      "spiegazione": "Diminuendo un ordine cambiava solo il numero sulla riga. Le scatole in più restavano messe da parte per un ordine che non le voleva: ci sono, ma nessuno può venderle. Quando la quantità scende bisogna restituire la differenza."
+    },
+    {
+      "ticket": 3,
+      "titolo": "Due ordini vedono le stesse scatole libere",
+      "file": "src/main/java/com/warehouse/service/OrderService.java",
+      "spiegazione": "Ogni ordine leggeva quante scatole c’erano, controllava e poi scriveva il nuovo numero. Due ordini nello stesso momento leggevano lo stesso numero e lo stesso posto veniva promesso due volte. Bisogna far passare un ordine alla volta per ogni prodotto, per esempio bloccando la riga del prodotto fino alla fine. Con più prodotti i blocchi vanno presi sempre nello stesso ordine: due ordini che li prendono al contrario si aspettano a vicenda, e uno finisce in errore."
+    },
+    {
+      "ticket": 4,
+      "titolo": "Il conteggio cancella ciò che è successo dopo",
+      "file": "src/main/java/com/warehouse/service/CountService.java",
+      "spiegazione": "Le scatole si contano la mattina e il numero si scrive ore dopo. `setQuantity(counted)` riportava lo scaffale a com’era al momento del conteggio e dimenticava gli ordini usciti nel frattempo. Conta la differenza tra le scatole contate e quelle che il computer credeva ci fossero in quel momento, e si ricava dai movimenti. La correzione va scritta tra i movimenti con l’ora del conteggio, altrimenti il conteggio seguente la conta di nuovo."
+    }
+  ]
+}

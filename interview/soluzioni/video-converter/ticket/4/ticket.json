@@ -1,0 +1,26 @@
+{
+  "domande": [
+    "Quel video era stato caricato più di una volta?",
+    "Lo stesso file può essere di clienti diversi?",
+    "Da quando partono i trenta giorni?",
+    "Quando un file si può cancellare davvero?"
+  ],
+  "casi": [
+    {
+      "cartella": "stesso-cliente",
+      "caso": "lo stesso file caricato due volte resta finché serve"
+    },
+    {
+      "cartella": "altro-cliente",
+      "caso": "il file usato anche da un altro cliente resta"
+    },
+    {
+      "cartella": "ultimo",
+      "caso": "quando nessuno lo usa più, il file si cancella"
+    },
+    {
+      "cartella": "trenta-giorni",
+      "caso": "caricando di nuovo un file i trenta giorni ripartono"
+    }
+  ]
+}

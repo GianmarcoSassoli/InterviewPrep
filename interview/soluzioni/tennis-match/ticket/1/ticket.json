@@ -1,0 +1,22 @@
+{
+  "domande": [
+    "Qual era il punteggio quando il tabellone ha scelto il vincitore?",
+    "Quando finisce un tie-break?",
+    "Come cambia il servizio durante il tie-break?",
+    "Chi serve nel primo gioco del set dopo?"
+  ],
+  "casi": [
+    {
+      "cartella": "due-punti",
+      "caso": "il tie-break si vince con due punti di vantaggio"
+    },
+    {
+      "cartella": "primo-punto",
+      "caso": "nel tie-break si cambia dopo il primo punto, poi ogni due"
+    },
+    {
+      "cartella": "set-dopo",
+      "caso": "dopo il tie-break inizia a servire chi non lo aveva iniziato"
+    }
+  ]
+}
